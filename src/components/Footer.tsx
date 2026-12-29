@@ -129,11 +129,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
                 </a>
               </li>
               <li>
-                <a href="#sponsors-showcase" className="hover:text-cyan-400 transition-colors">
-                  Sponsors &amp; Partners
-                </a>
-              </li>
-              <li>
                 <a href="#venue-blueprint" className="hover:text-cyan-400 transition-colors">
                   Venue &amp; Accessibility
                 </a>
@@ -243,10 +238,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
           <button
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer border border-slate-700/80"
+            title="Back to top"
+            className="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer border border-slate-700/80 shrink-0"
           >
-            <span>Back to Top</span>
-            <ArrowUp className="w-3.5 h-3.5 text-cyan-400" />
+            <ArrowUp className="w-4 h-4" />
           </button>
         </div>
 

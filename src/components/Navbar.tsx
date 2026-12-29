@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sparkles, ExternalLink, MapPin, Calendar } from 'lucide-react';
+import { Menu, X, ExternalLink, MapPin, Calendar } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { SBGLogo } from './SBGLogo';
 import { TICKETING_CONFIG } from '../config/ticketing';
@@ -61,7 +61,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onRegisterClick, onReplayGate })
     { name: 'Stage & Agenda', href: '#stage-program' },
     { name: 'Passes', href: '#ticket-dispenser' },
     { name: 'Memories', href: '#community-memories' },
-    { name: 'Sponsors', href: '#sponsors-showcase' },
     { name: 'Venue', href: '#venue-blueprint' },
     { name: 'FAQ', href: '#faq-studio' },
   ];
@@ -127,7 +126,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onRegisterClick, onReplayGate })
                 className="relative group hidden sm:inline-flex items-center gap-2 px-6 py-2.5 rounded-full font-bold text-sm sm:text-base text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 shadow-[0_0_20px_rgba(56,189,248,0.45)] hover:shadow-[0_0_30px_rgba(56,189,248,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 border border-cyan-300/60 cursor-pointer overflow-hidden"
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
-                <Sparkles className="w-4 h-4 text-slate-950 animate-pulse" />
                 <span>Register Now</span>
                 <ExternalLink className="w-4 h-4 text-slate-950/70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
@@ -161,7 +159,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onRegisterClick, onReplayGate })
                   className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-base text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-500 shadow-[0_0_20px_rgba(56,189,248,0.4)] cursor-pointer"
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  <Sparkles className="w-4 h-4" />
                   <span>Register Now</span>
                   <ExternalLink className="w-4 h-4" />
                 </button>

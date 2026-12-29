@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Calendar,
   Mic2,
-  Sparkles,
   ArrowRight,
   Coffee,
   Terminal,
@@ -75,17 +74,12 @@ export const StageProgramSection: React.FC<StageProgramSectionProps> = ({ onOpen
   ];
 
   return (
-    <section id="stage-program" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid border-b border-white/5">
+    <section id="stage-program" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
       <div className="max-w-5xl mx-auto">
 
         {/* Section Header */}
         <div ref={headerRef} className="sr-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-cyan-400 mb-2 uppercase font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-              <span className="text-slate-500">//</span>
-              <span>Summit Schedule &amp; CFP</span>
-            </div>
             <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
               SUMMIT <span className="text-cyan-400">AGENDA</span> &amp; TIMELINE
             </h2>
@@ -179,7 +173,6 @@ export const StageProgramSection: React.FC<StageProgramSectionProps> = ({ onOpen
                   onClick={handleOpenCFP}
                   className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-black text-sm font-mono flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(56,189,248,0.4)] cursor-pointer transition-all hover:scale-105"
                 >
-                  <Sparkles className="w-4 h-4" />
                   <span>Submit Talk Proposal (CFP)</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>

@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { ChevronDown, Sparkles, Loader2, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { ChevronDown, Loader2, ArrowRight } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
 interface ShutterGateHeroProps {
@@ -312,22 +312,7 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
       <div className="absolute inset-0 bg-gradient-to-t from-purple-950/70 via-transparent to-purple-950/60 pointer-events-none" />
       <div className="absolute inset-0 bg-radial from-transparent via-purple-950/20 to-purple-950/70 pointer-events-none" />
 
-      {/* Directional Door Chevrons (matching user screenshot) */}
-      <div
-        style={{ opacity: textOpacity }}
-        className="absolute inset-y-0 left-4 sm:left-10 flex items-center pointer-events-none z-20 text-white/40 sm:text-white/60"
-      >
-        <ChevronLeft className="w-10 h-10 sm:w-16 sm:h-16 stroke-[1.5] animate-pulse" />
-      </div>
-
-      <div
-        style={{ opacity: textOpacity }}
-        className="absolute inset-y-0 right-4 sm:right-10 flex items-center pointer-events-none z-20 text-white/40 sm:text-white/60"
-      >
-        <ChevronRight className="w-10 h-10 sm:w-16 sm:h-16 stroke-[1.5] animate-pulse" />
-      </div>
-
-      {/* 2. Centered Ethereal Portal Typography (matching user screenshot) */}
+      {/* 2. Centered Ethereal Portal Typography */}
       <div
         style={{
           opacity: textOpacity,
@@ -335,27 +320,12 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
         }}
         className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center z-20 transition-opacity duration-150"
       >
-        <div className="max-w-3xl mx-auto space-y-3 sm:space-y-4">
-
-          {/* Summit Badge Pill */}
-          <div className="flex items-center justify-center gap-2 text-xs font-mono tracking-widest text-cyan-400 mb-2 uppercase font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse" />
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            <span>AWS Student Community Day // Pune</span>
-          </div>
+        <div className="max-w-3xl mx-auto">
 
           {/* Large Bold Heading */}
           <h1 className="font-anton text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)] leading-tight">
-            Welcome to{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-white to-sky-400 drop-shadow-[0_0_40px_rgba(56,189,248,0.6)]">
-              Cloud City
-            </span>
+            Welcome to Cloud City
           </h1>
-
-          {/* Subtitle */}
-          <p className="text-xs sm:text-sm md:text-base font-semibold text-purple-200/90 tracking-[0.15em] sm:tracking-widest uppercase drop-shadow-md">
-            Sunday, 07 February 2027 • Dakkhan Banquet Hall
-          </p>
 
         </div>
       </div>

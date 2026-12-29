@@ -8,13 +8,11 @@ import { CloudCityMap } from './components/CloudCityMap';
 import { StageProgramSection } from './components/StageProgramSection';
 import { TicketDispenser } from './components/TicketDispenser';
 import { PolaroidFlashbackGallery } from './components/PolaroidFlashbackGallery';
-import { SponsorShowcase } from './components/SponsorShowcase';
 import { VenueBlueprint } from './components/VenueBlueprint';
 import { FAQStudio } from './components/FAQStudio';
 import { Footer } from './components/Footer';
 import { RegistrationModal } from './components/RegistrationModal';
 import { SpeakerRegistrationModal } from './components/SpeakerRegistrationModal';
-import { SponsorRegistrationModal } from './components/SponsorRegistrationModal';
 import { CodeOfConductModal } from './components/CodeOfConductModal';
 import { TICKETING_CONFIG } from './config/ticketing';
 
@@ -22,7 +20,6 @@ export function App() {
   const [isGateUnlocked, setIsGateUnlocked] = useState(false);
   const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
   const [isCFPModalOpen, setIsCFPModalOpen] = useState(false);
-  const [isSponsorModalOpen, setIsSponsorModalOpen] = useState(false);
   const [isCodeOfConductOpen, setIsCodeOfConductOpen] = useState(false);
   const [selectedPass, setSelectedPass] = useState<string>('Early Bird Pass (₹299)');
 
@@ -94,9 +91,6 @@ export function App() {
         {/* Compact Authentic Community Flashback Reel (SCD 2026 Archive) */}
         <PolaroidFlashbackGallery />
 
-        {/* Sponsors & Ecosystem Partners Showcase */}
-        <SponsorShowcase onOpenSponsorModal={() => setIsSponsorModalOpen(true)} />
-
         {/* Venue Blueprint & Embedded Google Maps Visual (Single Hall Reality) */}
         <VenueBlueprint />
 
@@ -120,12 +114,6 @@ export function App() {
       <SpeakerRegistrationModal
         isOpen={isCFPModalOpen}
         onClose={() => setIsCFPModalOpen(false)}
-      />
-
-      {/* Sponsor Inquiry Registration Modal */}
-      <SponsorRegistrationModal
-        isOpen={isSponsorModalOpen}
-        onClose={() => setIsSponsorModalOpen(false)}
       />
 
       {/* Code of Conduct Compliance Modal */}

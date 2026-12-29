@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Sparkles,
   Check,
   ShieldCheck,
   Package,
@@ -39,7 +38,7 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
       tag: 'ACTIVE // PHASE 1',
       price: '₹299',
       originalPrice: '₹499',
-      status: 'LIVE NOW',
+      status: '',
       isLive: true,
       featured: true,
       perks: [
@@ -84,17 +83,11 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
   ];
 
   return (
-    <section id="ticket-dispenser" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid border-b border-white/5">
+    <section id="ticket-dispenser" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
         <div ref={headerRef} className="sr-reveal text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <div className="flex items-center justify-center gap-2 text-xs font-mono tracking-widest text-cyan-400 mb-2 uppercase font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-            <span className="text-slate-500">//</span>
-            <span>Summit Admissions</span>
-          </div>
-
           <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
             CLAIM YOUR <span className="text-cyan-400">SUMMIT</span> PASS
           </h2>
@@ -127,12 +120,14 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
                   <span className="text-[10px] font-mono font-bold tracking-wider text-cyan-400">
                     {tier.tag}
                   </span>
-                  <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${tier.isLive
-                    ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                    : 'bg-white/5 text-slate-400 border border-white/10'
-                    }`}>
-                    {tier.status}
-                  </span>
+                  {tier.status && (
+                    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${tier.isLive
+                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                      : 'bg-white/5 text-slate-400 border border-white/10'
+                      }`}>
+                      {tier.status}
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="font-anton text-2xl text-white tracking-tight mb-2">
@@ -172,7 +167,6 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
                 >
                   {tier.isLive ? (
                     <>
-                      <Sparkles className="w-4 h-4" />
                       <span>Book Early Bird — {tier.price}</span>
                       <ArrowRight className="w-4 h-4" />
                     </>

@@ -5,7 +5,6 @@ import {
   MapPin, 
   Layers, 
   Ticket,
-  Sparkles,
   CheckCircle2
 } from 'lucide-react';
 
@@ -36,7 +35,7 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
   }, []);
 
   return (
-    <section id="hero-studio" className="relative pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-white/5">
+    <section id="hero-studio" className="relative pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
       
       <div className="max-w-7xl mx-auto relative z-10">
         
@@ -51,11 +50,6 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
           <div className="flex items-center gap-1.5 text-slate-300">
             <MapPin className="w-3.5 h-3.5 text-cyan-400" />
             <span>Dakkhan Banquet Hall, Pune</span>
-          </div>
-          <span className="text-white/20 hidden sm:inline">|</span>
-          <div className="flex items-center gap-1.5 text-purple-300">
-            <span className="text-slate-500">//</span>
-            <span>Western India Cloud Summit</span>
           </div>
         </div>
 
@@ -127,27 +121,15 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
 
               {/* Pass Tier Header */}
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/5">
-                <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400 block">
-                    CURRENT ACTIVE TIER
-                  </span>
-                  <h3 className="font-anton text-2xl text-white uppercase tracking-tight">
-                    Early Bird Pass
-                  </h3>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold uppercase flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  LIVE NOW
-                </span>
+                <h3 className="font-anton text-2xl text-white uppercase tracking-tight">
+                  Early Bird Pass
+                </h3>
               </div>
 
               {/* Price */}
               <div className="flex items-baseline gap-2.5 mb-5">
                 <span className="text-4xl sm:text-5xl font-black text-white font-mono">₹299</span>
                 <span className="text-sm line-through text-slate-500 font-mono">₹499</span>
-                <span className="px-2 py-0.5 rounded-lg bg-cyan-400/20 text-cyan-300 text-[10px] font-mono font-bold uppercase border border-cyan-400/30">
-                  SAVE 40%
-                </span>
               </div>
 
               {/* Countdown Grid */}
@@ -180,7 +162,6 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
                 onClick={() => onRegisterClick('Early Bird Pass (₹299)')}
                 className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:from-cyan-300 hover:to-sky-400 text-slate-950 font-mono font-black text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(56,189,248,0.35)] transition-all hover:scale-[1.02] cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-slate-950" />
                 <span>Book Early Bird (₹299)</span>
               </button>
 

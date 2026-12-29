@@ -36,7 +36,7 @@ export const SponsorShowcase: React.FC<SponsorShowcaseProps> = ({ onOpenSponsorM
   ];
 
   return (
-    <section id="sponsors-showcase" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid border-b border-white/5">
+    <section id="sponsors-showcase" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}

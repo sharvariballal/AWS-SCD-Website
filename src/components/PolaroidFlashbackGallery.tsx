@@ -71,17 +71,12 @@ export const PolaroidFlashbackGallery: React.FC = () => {
   const activePhoto = flashbackPhotos[currentIndex];
 
   return (
-    <section id="community-memories" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid border-b border-white/5">
+    <section id="community-memories" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
       <div className="max-w-5xl mx-auto">
 
         {/* Section Header */}
         <div ref={headerRef} className="sr-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-cyan-400 mb-2 uppercase font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-              <span className="text-slate-500">//</span>
-              <span>SCD Archive</span>
-            </div>
             <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
               COMMUNITY SCALE &amp; <span className="text-cyan-400">MEMORIES</span>
             </h2>

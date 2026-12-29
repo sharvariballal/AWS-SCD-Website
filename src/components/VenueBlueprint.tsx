@@ -3,13 +3,7 @@ import {
   Navigation, 
   Bus, 
   Train, 
-  Plane, 
-  Wifi, 
-  Building2, 
-  Car, 
-  ShieldCheck, 
-  Clock, 
-  Calendar
+  Plane
 } from 'lucide-react';
 import { playSound } from '../utils/audio';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -24,25 +18,12 @@ export const VenueBlueprint: React.FC = () => {
     { title: 'Pune Airport (PNQ)', time: '~45-55 Mins', icon: Plane },
   ];
 
-  const specs = [
-    { label: '1,000 Mbps High-Speed Wi-Fi', icon: Wifi },
-    { label: '1,000+ Seated Main Hall', icon: Building2 },
-    { label: 'Free 2 & 4-Wheeler Parking', icon: Car },
-    { label: 'Secured Baggage Cloakroom', icon: ShieldCheck },
-  ];
-
   return (
-    <section id="venue-blueprint" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid border-b border-white/5">
+    <section id="venue-blueprint" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
         <div ref={headerRef} className="sr-reveal text-center max-w-2xl mx-auto mb-8">
-          <div className="flex items-center justify-center gap-2 text-xs font-mono tracking-widest text-cyan-400 mb-2 uppercase font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-            <span className="text-slate-500">//</span>
-            <span>Summit Location &amp; Travel</span>
-          </div>
-
           <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
             VENUE &amp; <span className="text-cyan-400">ACCESSIBILITY</span>
           </h2>
@@ -53,45 +34,35 @@ export const VenueBlueprint: React.FC = () => {
         </div>
 
         {/* Unified Venue & Map Grid */}
-        <div ref={venueRef} className="sr-reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-6">
+        <div ref={venueRef} className="sr-reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           
           {/* Left Column: Venue Details (6 cols) */}
           <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-[#0D1B2A]/90 border border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.4)] backdrop-blur-xl flex flex-col justify-between">
             <div>
-              <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 uppercase">
-                OFFICIAL DESTINATION
-              </span>
-              <h3 className="font-anton text-2xl sm:text-3xl text-white mt-3">
+              <h3 className="font-anton text-2xl sm:text-3xl text-white">
                 Dakkhan Banquet Hall
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>
                 Ambegaon | Katraj Corridor, Pune, Maharashtra
               </p>
 
-              {/* Date & Time Chips */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-mono pt-4 mt-4 border-t border-white/10">
-                <div className="flex items-center gap-2 text-slate-200 bg-white/5 p-2.5 rounded-xl border border-white/5">
-                  <Calendar className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <span>Sunday, 07 Feb 2027</span>
-                </div>
-                <div className="flex items-center gap-2 text-slate-200 bg-white/5 p-2.5 rounded-xl border border-white/5">
-                  <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <span>08:30 AM – 06:00 PM</span>
-                </div>
-              </div>
-
-              {/* Specs Grid */}
-              <div className="grid grid-cols-2 gap-2 mt-4">
-                {specs.map((item, idx) => {
-                  const Icon = item.icon;
+              {/* Transit Benchmarks */}
+              <div className="space-y-2.5 pt-5 mt-5 border-t border-white/10">
+                {transitOptions.map((opt, idx) => {
+                  const Icon = opt.icon;
                   return (
                     <div
                       key={idx}
-                      className="p-2.5 rounded-xl bg-white/5 border border-white/5 flex items-center gap-2"
+                      className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5"
                     >
-                      <Icon className="w-4 h-4 text-cyan-400 shrink-0" />
-                      <span className="text-[11px] text-slate-300" style={{ fontFamily: "'Inter', sans-serif" }}>
-                        {item.label}
+                      <div className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4 text-cyan-400 shrink-0" />
+                        <span className="text-xs font-semibold text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+                          {opt.title}
+                        </span>
+                      </div>
+                      <span className="text-[10px] font-mono font-bold text-cyan-300 bg-cyan-400/10 px-2 py-0.5 rounded border border-cyan-400/30">
+                        {opt.time}
                       </span>
                     </div>
                   );
@@ -129,31 +100,6 @@ export const VenueBlueprint: React.FC = () => {
             />
           </div>
 
-        </div>
-
-        {/* Minimal Transit Benchmarks Row (Zero Clutter) */}
-        <div className="p-4 rounded-2xl bg-[#0D1B2A]/60 border border-white/5 backdrop-blur-md">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {transitOptions.map((opt, idx) => {
-              const Icon = opt.icon;
-              return (
-                <div
-                  key={idx}
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Icon className="w-4 h-4 text-cyan-400" />
-                    <span className="text-xs font-semibold text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
-                      {opt.title}
-                    </span>
-                  </div>
-                  <span className="text-[10px] font-mono font-bold text-cyan-300 bg-cyan-400/10 px-2 py-0.5 rounded border border-cyan-400/30">
-                    {opt.time}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
         </div>
 
       </div>

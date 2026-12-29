@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Mic2, Check, ArrowRight, Sparkles } from 'lucide-react';
+import { X, Mic2, Check, ArrowRight } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
 interface SpeakerRegistrationModalProps {
@@ -199,7 +199,6 @@ export const SpeakerRegistrationModal: React.FC<SpeakerRegistrationModalProps> =
                   rel="noreferrer"
                   className="text-[11px] font-mono text-purple-700 hover:underline flex items-center justify-center gap-1"
                 >
-                  <Sparkles className="w-3 h-3" />
                   <span>Prefer Google Forms? Click here to submit via external form</span>
                 </a>
               </div>

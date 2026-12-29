@@ -55,17 +55,11 @@ export const FAQStudio: React.FC = () => {
   };
 
   return (
-    <section id="faq-studio" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid border-b border-white/5">
+    <section id="faq-studio" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
       <div className="max-w-3xl mx-auto">
         
         {/* Header */}
         <div ref={headerRef} className="sr-reveal text-center max-w-xl mx-auto mb-8 sm:mb-10">
-          <div className="flex items-center justify-center gap-2 text-xs font-mono tracking-widest text-cyan-400 mb-2 uppercase font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
-            <span className="text-slate-500">//</span>
-            <span>Got Questions?</span>
-          </div>
-
           <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
             FREQUENTLY ASKED <span className="text-cyan-400">QUESTIONS</span>
           </h2>
