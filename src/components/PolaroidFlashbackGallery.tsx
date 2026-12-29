@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { playSound } from '../utils/audio';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -58,15 +57,12 @@ export const PolaroidFlashbackGallery: React.FC = () => {
   const headerRef = useScrollReveal();
   const galleryRef = useScrollReveal();
 
-  const handleNextPhoto = () => {
-    playSound('click');
-    setCurrentIndex((prev) => (prev + 1) % flashbackPhotos.length);
-  };
-
-  const handlePrevPhoto = () => {
-    playSound('click');
-    setCurrentIndex((prev) => (prev - 1 + flashbackPhotos.length) % flashbackPhotos.length);
-  };
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % flashbackPhotos.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [currentIndex]);
 
   const activePhoto = flashbackPhotos[currentIndex];
 
@@ -104,53 +100,6 @@ export const PolaroidFlashbackGallery: React.FC = () => {
                 className="w-full h-full object-cover"
               />
             </AnimatePresence>
-
-            {/* Gradient Overlay for Text Readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070415] via-transparent to-black/30 pointer-events-none" />
-
-            {/* Top Stat Badge */}
-            <div className="absolute top-4 right-4 z-10">
-              <span className="px-3 py-1 rounded-full bg-[#070415]/80 backdrop-blur-md border border-cyan-400/30 text-cyan-400 font-mono text-xs font-bold shadow-lg">
-                {activePhoto.stat}
-              </span>
-            </div>
-
-            {/* Bottom Caption */}
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div className="max-w-xl">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400 mb-1 block">
-                  {activePhoto.tag}
-                </span>
-                <h3 className="font-anton text-xl sm:text-3xl text-white tracking-tight leading-tight">
-                  {activePhoto.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1 line-clamp-1 sm:line-clamp-none" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  {activePhoto.caption}
-                </p>
-              </div>
-
-              {/* Prev / Next Controls */}
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={handlePrevPhoto}
-                  aria-label="Previous photo"
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-md active:scale-95"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleNextPhoto}
-                  aria-label="Next photo"
-                  className="w-10 h-10 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 flex items-center justify-center transition-all cursor-pointer shadow-[0_0_15px_rgba(56,189,248,0.4)] active:scale-95"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
           </div>
 
           {/* Dot Indicators */}

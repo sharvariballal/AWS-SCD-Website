@@ -12,14 +12,12 @@ import { VenueBlueprint } from './components/VenueBlueprint';
 import { FAQStudio } from './components/FAQStudio';
 import { Footer } from './components/Footer';
 import { RegistrationModal } from './components/RegistrationModal';
-import { SpeakerRegistrationModal } from './components/SpeakerRegistrationModal';
 import { CodeOfConductModal } from './components/CodeOfConductModal';
 import { TICKETING_CONFIG } from './config/ticketing';
 
 export function App() {
   const [isGateUnlocked, setIsGateUnlocked] = useState(false);
   const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
-  const [isCFPModalOpen, setIsCFPModalOpen] = useState(false);
   const [isCodeOfConductOpen, setIsCodeOfConductOpen] = useState(false);
   const [selectedPass, setSelectedPass] = useState<string>('Early Bird Pass (₹299)');
 
@@ -72,7 +70,7 @@ export function App() {
 
       {/* 5. Main Content Area: The Home Page (Unlocked after gate sequence finishes) */}
       <main
-        className={`relative z-10 transition-opacity duration-700 ${
+        className={`relative z-10 sm:pr-[76px] min-[1400px]:pr-0 transition-opacity duration-700 ${
           !isGateUnlocked ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
         }`}
       >
@@ -82,8 +80,8 @@ export function App() {
         {/* Living Isometric Metropolis Vector Map & 4 Experience Districts */}
         <CloudCityMap />
 
-        {/* Unified Stage & Program: Single-Stage Schedule + Curated Speakers & Open CFP */}
-        <StageProgramSection onOpenCFPModal={() => setIsCFPModalOpen(true)} />
+        {/* Single-Stage Summit Schedule */}
+        <StageProgramSection />
 
         {/* Pass Dispensary & Everything Included In Every Pass (Unified Layout) */}
         <TicketDispenser onRegisterClick={(pass) => handleOpenRegistration(pass)} />
@@ -108,12 +106,6 @@ export function App() {
         isOpen={isRegistrationModalOpen}
         onClose={handleCloseRegistration}
         selectedPass={selectedPass}
-      />
-
-      {/* Call for Speakers (CFP) Proposal Modal */}
-      <SpeakerRegistrationModal
-        isOpen={isCFPModalOpen}
-        onClose={() => setIsCFPModalOpen(false)}
       />
 
       {/* Code of Conduct Compliance Modal */}

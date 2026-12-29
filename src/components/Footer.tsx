@@ -12,10 +12,9 @@ import {
 import confetti from 'canvas-confetti';
 import {
   LinkedInIcon,
+  MeetupIcon,
   InstagramIcon,
-  TwitterXIcon,
-  DiscordIcon,
-  GitHubIcon
+  LinktreeIcon
 } from './BrandIcons';
 import { SBGLogo } from './SBGLogo';
 import { playSound } from '../utils/audio';
@@ -59,7 +58,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-violet-500/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10 relative z-10">
+      <div className="relative z-10 sm:pr-[76px] min-[1400px]:pr-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
 
           {/* Col 1 & 2: Brand & Mission */}
@@ -74,11 +74,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
             {/* Social Media Links */}
             <div className="flex items-center gap-3 pt-2">
               {[
-                { icon: LinkedInIcon, href: 'https://linkedin.com/company/aws-cloud-club', label: 'LinkedIn' },
-                { icon: InstagramIcon, href: 'https://instagram.com/awscloudclub', label: 'Instagram' },
-                { icon: TwitterXIcon, href: 'https://x.com/awscloudclub', label: 'Twitter / X' },
-                { icon: DiscordIcon, href: 'https://discord.gg/awscloudclub', label: 'Discord' },
-                { icon: GitHubIcon, href: 'https://github.com/aws-cloud-clubs', label: 'GitHub' },
+                { icon: LinkedInIcon, href: 'https://www.linkedin.com/company/aws-cloud-club-pict/posts/', label: 'LinkedIn' },
+                { icon: MeetupIcon, href: 'https://www.meetup.com/aws-sbg-at-pune-institute-of-computer-technology/', label: 'Meetup' },
+                { icon: InstagramIcon, href: 'https://www.instagram.com/awssbg.pict', label: 'Instagram' },
+                { icon: LinktreeIcon, href: 'https://linktr.ee/awssbgpict', label: 'Linktree' },
               ].map((s, i) => {
                 const Icon = s.icon;
                 return (
@@ -90,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
                     aria-label={s.label}
                     className="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition-all duration-200 border border-slate-700/60 hover:shadow-[0_0_12px_rgba(34,211,238,0.6)]"
                   >
-                    <Icon className="w-4 h-4 fill-current" />
+                    <Icon className="w-4 h-4" />
                   </a>
                 );
               })}
@@ -245,6 +244,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
           </button>
         </div>
 
+      </div>
       </div>
     </footer>
   );
