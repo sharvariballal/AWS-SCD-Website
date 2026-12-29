@@ -88,11 +88,11 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
 
         {/* Header */}
         <div ref={headerRef} className="sr-reveal text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
-            CLAIM YOUR <span className="text-cyan-400">SUMMIT</span> PASS
+          <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
+            CLAIM YOUR <span className="text-brand">SUMMIT</span> PASS
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-300 mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <p className="text-sm sm:text-base text-plum mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
             Subsidized student admission. Every pass includes full masterclasses, hot meals, and official swag.
           </p>
         </div>
@@ -103,53 +103,53 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
             <div
               key={tier.id}
               className={`relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 backdrop-blur-xl ${tier.featured
-                ? 'bg-[#0D1B2A]/95 border-2 border-cyan-400 shadow-[0_0_35px_rgba(34,211,238,0.2)] md:-translate-y-2'
-                : 'bg-[#0D1B2A]/70 border border-white/10 hover:border-white/20'
+                ? 'bg-glow/95 border-2 border-brand shadow-[0_0_35px_rgba(124,75,201,0.2)] md:-translate-y-2'
+                : 'bg-glow/70 border border-brand/20 hover:border-brand/50'
                 }`}
             >
               {/* Featured Badge */}
               {tier.featured && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-cyan-400 text-slate-950 font-mono text-[10px] font-black uppercase tracking-wider shadow-md">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-brand text-glow font-mono text-[10px] font-black uppercase tracking-wider shadow-md">
                   RECOMMENDED
                 </div>
               )}
 
               <div>
                 {/* Tier Meta */}
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-                  <span className="text-[10px] font-mono font-bold tracking-wider text-cyan-400">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-brand/20">
+                  <span className="text-[10px] font-mono font-bold tracking-wider text-brand">
                     {tier.tag}
                   </span>
                   {tier.status && (
                     <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${tier.isLive
-                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                      : 'bg-white/5 text-slate-400 border border-white/10'
+                      ? 'bg-lilac/20 text-brand border border-brand/25'
+                      : 'bg-lilac/10 text-dusk border border-brand/20'
                       }`}>
                       {tier.status}
                     </span>
                   )}
                 </div>
 
-                <h3 className="font-anton text-2xl text-white tracking-tight mb-2">
+                <h3 className="font-anton text-2xl text-ink tracking-tight mb-2">
                   {tier.name}
                 </h3>
 
                 {/* Price Display */}
                 <div className="flex items-baseline gap-2 mb-6">
-                  <span className="font-mono text-3xl sm:text-4xl font-black text-cyan-400">
+                  <span className="font-mono text-3xl sm:text-4xl font-black text-brand">
                     {tier.price}
                   </span>
-                  <span className="font-mono text-sm text-slate-500 line-through">
+                  <span className="font-mono text-sm text-dusk line-through">
                     {tier.originalPrice}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-400">/ attendee</span>
+                  <span className="text-[11px] font-mono text-dusk">/ attendee</span>
                 </div>
 
                 {/* Inclusions List */}
                 <div className="space-y-2.5 mb-6">
                   {tier.perks.map((perk, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs text-slate-300" style={{ fontFamily: "'Inter', sans-serif" }}>
-                      <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                    <div key={i} className="flex items-start gap-2.5 text-xs text-plum" style={{ fontFamily: "'Inter', sans-serif" }}>
+                      <Check className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                       <span>{perk}</span>
                     </div>
                   ))}
@@ -161,8 +161,8 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
                 <button
                   onClick={() => handleBook(`${tier.name} (${tier.price})`, tier.isLive)}
                   className={`w-full py-3.5 rounded-xl font-mono text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${tier.isLive
-                    ? 'bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.4)] hover:scale-[1.02]'
-                    : 'bg-white/5 text-slate-400 border border-white/10 hover:bg-white/10'
+                    ? 'bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow shadow-[0_0_20px_rgba(124,75,201,0.4)] hover:scale-[1.02]'
+                    : 'bg-lilac/10 text-dusk border border-brand/20 hover:bg-lilac/20'
                     }`}
                 >
                   {tier.isLive ? (
@@ -183,7 +183,7 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
         </div>
 
         {/* Minimal Inclusions Strip (Spacious & Clean) */}
-        <div className="p-4 rounded-2xl bg-[#0D1B2A]/60 border border-white/5 backdrop-blur-md">
+        <div className="p-4 rounded-2xl bg-glow/60 border border-brand/20 backdrop-blur-md">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
             {[
               { icon: Award, label: 'All-Day Pass & Workshops' },
@@ -191,8 +191,8 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
               { icon: Package, label: 'Official Swag Kit & Badge' },
               { icon: ShieldCheck, label: 'Verifiable Digital Certificate' },
             ].map(({ icon: Icon, label }, idx) => (
-              <div key={idx} className="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-slate-300">
-                <Icon className="w-4 h-4 text-cyan-400 shrink-0" />
+              <div key={idx} className="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-plum">
+                <Icon className="w-4 h-4 text-brand shrink-0" />
                 <span style={{ fontFamily: "'Inter', sans-serif" }}>{label}</span>
               </div>
             ))}

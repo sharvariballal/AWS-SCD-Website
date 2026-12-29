@@ -45,10 +45,10 @@ export const SBGLogo: React.FC<SBGLogoProps> = ({
         />
       </div>
       <div className="flex flex-col leading-tight">
-        <span className={`font-black tracking-tight text-[#260B49] ${currentSize.text}`}>
+        <span className={`font-black tracking-tight text-ink ${currentSize.text}`}>
           Cloud City
         </span>
-        <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-purple-700">
+        <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-brand-deep">
           PICT Pune
         </span>
       </div>

@@ -40,11 +40,11 @@ export function App() {
 
   return (
     <div
-      className={`min-h-screen bg-[#070415] text-[#F8FAFC] font-sans selection:bg-amber-400 selection:text-slate-950 relative ${
+      className={`min-h-screen bg-mist text-ink font-sans selection:bg-lilac selection:text-ink relative ${
         !isGateUnlocked ? 'h-screen overflow-hidden' : 'overflow-x-hidden'
       }`}
     >
-      {/* 1. Animated Night Sky Skyline Canvas from main */}
+      {/* 1. Animated Poster Sky Canvas from main */}
       <CitySkylineCanvas />
 
       {/* 2. Cinematic Shutter Portal Gate */}

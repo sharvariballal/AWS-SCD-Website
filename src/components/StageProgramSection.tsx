@@ -63,10 +63,10 @@ export const StageProgramSection: React.FC = () => {
 
         {/* Section Header */}
         <div ref={headerRef} className="sr-reveal mb-8">
-          <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
-            SUMMIT <span className="text-cyan-400">AGENDA</span> &amp; TIMELINE
+          <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
+            SUMMIT <span className="text-brand">AGENDA</span> &amp; TIMELINE
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-xl" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <p className="text-sm sm:text-base text-plum mt-2 max-w-xl" style={{ fontFamily: "'Inter', sans-serif" }}>
             A curated single-track masterclass program engineered with zero scheduling conflicts.
           </p>
         </div>
@@ -78,18 +78,18 @@ export const StageProgramSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="group relative p-4 sm:p-5 rounded-2xl bg-[#0D1B2A]/80 hover:bg-[#0D1B2A] border border-white/10 hover:border-cyan-400/40 transition-all duration-300 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="group relative p-4 sm:p-5 rounded-2xl bg-glow/80 hover:bg-glow border border-brand/20 hover:border-brand/60 transition-all duration-300 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 {/* Left: Time & Icon */}
                 <div className="flex items-center gap-3.5 sm:w-56 shrink-0">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:shadow-[0_0_12px_rgba(34,211,238,0.3)] transition-all">
+                  <div className="w-10 h-10 rounded-xl bg-lilac/20 border border-brand/25 text-brand flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:shadow-[0_0_12px_rgba(124,75,201,0.3)] transition-all">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-mono text-sm font-black text-cyan-400 tracking-tight">
+                    <div className="font-mono text-sm font-black text-brand tracking-tight">
                       {item.time}
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-dusk">
                       {item.tag}
                     </span>
                   </div>
@@ -97,10 +97,10 @@ export const StageProgramSection: React.FC = () => {
 
                 {/* Middle: Title & 1-line Description */}
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-anton text-lg sm:text-xl text-white tracking-tight mb-1 group-hover:text-cyan-300 transition-colors">
+                  <h3 className="font-anton text-lg sm:text-xl text-ink tracking-tight mb-1 group-hover:text-brand-deep transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 line-clamp-2 leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <p className="text-xs sm:text-sm text-plum line-clamp-2 leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
                     {item.desc}
                   </p>
                 </div>

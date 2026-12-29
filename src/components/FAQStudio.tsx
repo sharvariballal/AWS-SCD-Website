@@ -60,11 +60,11 @@ export const FAQStudio: React.FC = () => {
         
         {/* Header */}
         <div ref={headerRef} className="sr-reveal text-center max-w-xl mx-auto mb-8 sm:mb-10">
-          <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
-            FREQUENTLY ASKED <span className="text-cyan-400">QUESTIONS</span>
+          <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
+            FREQUENTLY ASKED <span className="text-brand">QUESTIONS</span>
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-300 mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <p className="text-sm sm:text-base text-plum mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
             Key details regarding passes, venue logistics, hackathons, and student admissions.
           </p>
         </div>
@@ -76,18 +76,18 @@ export const FAQStudio: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-white/10 bg-[#0D1B2A]/80 overflow-hidden shadow-sm transition-all hover:border-cyan-400/30 backdrop-blur-md"
+                className="rounded-2xl border border-brand/20 bg-glow/80 overflow-hidden shadow-sm transition-all hover:border-brand/60 backdrop-blur-md"
               >
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer hover:bg-white/5 transition-colors"
+                  className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer hover:bg-lilac/10 transition-colors"
                 >
                   <div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 uppercase inline-block mb-1.5">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-lilac/20 text-brand-deep border border-brand/25 uppercase inline-block mb-1.5">
                       {faq.tag}
                     </span>
-                    <h3 className="font-anton text-base sm:text-lg text-white leading-snug">
+                    <h3 className="font-anton text-base sm:text-lg text-ink leading-snug">
                       {faq.q}
                     </h3>
                   </div>
@@ -95,8 +95,8 @@ export const FAQStudio: React.FC = () => {
                   <div
                     className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 mt-1 transition-all duration-200 ${
                       isOpen 
-                        ? 'rotate-180 bg-cyan-400 text-slate-950 shadow-[0_0_10px_rgba(34,211,238,0.5)]' 
-                        : 'bg-white/5 text-slate-300'
+                        ? 'rotate-180 bg-brand text-glow shadow-[0_0_10px_rgba(124,75,201,0.5)]' 
+                        : 'bg-lilac/10 text-plum'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -105,7 +105,7 @@ export const FAQStudio: React.FC = () => {
 
                 {isOpen && (
                   <div 
-                    className="px-5 pb-5 pt-2 text-xs sm:text-sm text-slate-300 leading-relaxed font-normal border-t border-white/10 bg-white/5" 
+                    className="px-5 pb-5 pt-2 text-xs sm:text-sm text-plum leading-relaxed font-normal border-t border-brand/20 bg-lilac/10" 
                     style={{ fontFamily: "'Inter', sans-serif" }}
                   >
                     {faq.a}

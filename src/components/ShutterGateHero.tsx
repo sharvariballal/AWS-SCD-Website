@@ -290,7 +290,7 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
         opacity: portalOpacity,
         transform: `scale(${portalScale})`,
       }}
-      className="fixed inset-0 z-50 w-screen h-screen overflow-hidden bg-[#0A0314] select-none pointer-events-auto transition-transform duration-75"
+      className="fixed inset-0 z-50 w-screen h-screen overflow-hidden bg-night select-none pointer-events-auto transition-transform duration-75"
     >
       {/* 1. Canvas Frame Scrub Player (True 60fps Hardware-Accelerated) */}
       <canvas
@@ -300,8 +300,8 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
 
       {/* Loading state indicator before first frame renders */}
       {!isFirstFrameLoaded && (
-        <div className="absolute inset-0 bg-[#160628] flex flex-col items-center justify-center text-purple-200 gap-3 z-0">
-          <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
+        <div className="absolute inset-0 bg-gradient-to-b from-sky via-mist to-blush flex flex-col items-center justify-center text-brand-deep gap-3 z-0">
+          <Loader2 className="w-8 h-8 animate-spin text-brand" />
           <span className="text-xs font-mono uppercase tracking-[0.25em]">
             Connecting to Portal...
           </span>
@@ -309,8 +309,8 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
       )}
 
       {/* Ambient ethereal tints & vignette */}
-      <div className="absolute inset-0 bg-gradient-to-t from-purple-950/70 via-transparent to-purple-950/60 pointer-events-none" />
-      <div className="absolute inset-0 bg-radial from-transparent via-purple-950/20 to-purple-950/70 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/60 via-transparent to-brand-deep/40 pointer-events-none" />
+      <div className="absolute inset-0 bg-radial from-transparent via-brand-deep/15 to-brand-deep/50 pointer-events-none" />
 
       {/* 2. Centered Ethereal Portal Typography */}
       <div
@@ -323,7 +323,7 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
         <div className="max-w-3xl mx-auto">
 
           {/* Large Bold Heading */}
-          <h1 className="font-anton text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)] leading-tight">
+          <h1 className="font-anton text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-glow drop-shadow-[0_4px_30px_rgba(1,0,2,0.85)] leading-tight">
             Welcome to Cloud City
           </h1>
 
@@ -342,16 +342,16 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
           onClick={handleAutoEnter}
           className="group flex flex-col items-center gap-2 cursor-pointer bg-transparent border-0 outline-none p-2"
         >
-          <span className="text-xs sm:text-sm font-mono font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase text-purple-200 group-hover:text-cyan-400 transition-colors drop-shadow">
+          <span className="text-xs sm:text-sm font-mono font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase text-glow group-hover:text-blush transition-colors drop-shadow">
             Scroll down to enter
           </span>
 
-          <div className="w-8 h-8 rounded-full bg-purple-900/70 border border-purple-400/40 flex items-center justify-center text-cyan-400 shadow-lg group-hover:bg-cyan-400 group-hover:text-purple-950 transition-all animate-bounce">
+          <div className="w-8 h-8 rounded-full bg-brand/80 border border-lilac/60 flex items-center justify-center text-glow shadow-lg group-hover:bg-glow group-hover:text-brand-deep transition-all animate-bounce">
             <ChevronDown className="w-4 h-4" />
           </div>
         </button>
 
-        <span className="text-[10px] font-mono text-purple-300/60 mt-0.5">
+        <span className="text-[10px] font-mono text-mist/80 mt-0.5">
           (or click to enter directly)
         </span>
       </div>
@@ -360,7 +360,7 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30">
         <button
           onClick={handleDirectSkip}
-          className="px-3.5 sm:px-4 py-1.5 rounded-full bg-purple-950/70 hover:bg-purple-900/90 border border-purple-400/30 text-purple-200 hover:text-cyan-400 text-xs font-mono tracking-wider cursor-pointer backdrop-blur-md transition-all shadow-md inline-flex items-center gap-1.5"
+          className="px-3.5 sm:px-4 py-1.5 rounded-full bg-brand-deep/80 hover:bg-brand border border-lilac/50 text-glow text-xs font-mono tracking-wider cursor-pointer backdrop-blur-md transition-all shadow-md inline-flex items-center gap-1.5"
         >
           <span>Skip Intro</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -368,16 +368,16 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
       </div>
 
       {/* 5. Subtle Progress Bar along Bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-purple-950/40 z-30 pointer-events-none">
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-brand-deep/40 z-30 pointer-events-none">
         <div
           style={{ width: `${displayProgress * 100}%` }}
-          className="h-full bg-gradient-to-r from-purple-400 via-cyan-400 to-purple-300 transition-all duration-75"
+          className="h-full bg-gradient-to-r from-brand via-lilac to-blush transition-all duration-75"
         />
       </div>
 
       {/* Background Frame Preload Tracker (subtle, non-intrusive) */}
       {loadProgress < 100 && (
-        <div className="absolute bottom-1.5 right-4 z-30 pointer-events-none text-[9px] font-mono text-purple-400/40 tracking-wider">
+        <div className="absolute bottom-1.5 right-4 z-30 pointer-events-none text-[9px] font-mono text-mist/50 tracking-wider">
           STREAMING PORTAL: {loadProgress}%
         </div>
       )}

@@ -73,18 +73,18 @@ export const PolaroidFlashbackGallery: React.FC = () => {
         {/* Section Header */}
         <div ref={headerRef} className="sr-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
-              COMMUNITY SCALE &amp; <span className="text-cyan-400">MEMORIES</span>
+            <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
+              COMMUNITY SCALE &amp; <span className="text-brand">MEMORIES</span>
             </h2>
           </div>
 
-          <div className="text-xs font-mono text-slate-400">
+          <div className="text-xs font-mono text-dusk">
             {currentIndex + 1} of {flashbackPhotos.length}
           </div>
         </div>
 
         {/* Clean Modern Cinematic Photo Card */}
-        <div ref={galleryRef} className="sr-reveal relative rounded-3xl overflow-hidden bg-[#0D1B2A]/90 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+        <div ref={galleryRef} className="sr-reveal relative rounded-3xl overflow-hidden bg-glow/90 border border-brand/20 shadow-[0_20px_50px_rgba(92,84,170,0.25)] backdrop-blur-xl">
 
           {/* Main Visual */}
           <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-black">
@@ -103,7 +103,7 @@ export const PolaroidFlashbackGallery: React.FC = () => {
           </div>
 
           {/* Dot Indicators */}
-          <div className="p-3 bg-[#070415]/80 border-t border-white/5 flex items-center justify-center gap-2">
+          <div className="p-3 bg-glow/80 border-t border-brand/20 flex items-center justify-center gap-2">
             {flashbackPhotos.map((_, i) => (
               <button
                 key={i}
@@ -111,7 +111,7 @@ export const PolaroidFlashbackGallery: React.FC = () => {
                   playSound('click');
                   setCurrentIndex(i);
                 }}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${currentIndex === i ? 'w-6 bg-cyan-400 shadow-[0_0_8px_#22d3ee]' : 'w-2 bg-slate-700 hover:bg-slate-500'
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${currentIndex === i ? 'w-6 bg-brand shadow-[0_0_8px_#B97BF4]' : 'w-2 bg-lilac/50 hover:bg-lilac'
                   }`}
                 aria-label={`Go to photo ${i + 1}`}
               />

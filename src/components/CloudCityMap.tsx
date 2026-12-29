@@ -56,7 +56,7 @@ const districts: DistrictData[] = [
       '11:30 AM - Serverless Resiliency at Enterprise Scale',
       '02:30 PM - GenAI Deep Dive: Multimodal Agents with Bedrock',
     ],
-    color: '#818CF8',
+    color: '#5C54AA',
   },
   {
     id: 'district-hackathon',
@@ -81,7 +81,7 @@ const districts: DistrictData[] = [
       '01:30 PM - Sprint Checkpoint 1 & Mentor Review',
       '04:30 PM - Final Demos & Winner Celebrations',
     ],
-    color: '#38BDF8',
+    color: '#7C4BC9',
   },
   {
     id: 'district-welcome',
@@ -106,7 +106,7 @@ const districts: DistrictData[] = [
       '09:00 AM - Morning Breakfast & Builder Networking',
       '10:30 AM - Check-in Closes for Main Keynote',
     ],
-    color: '#A855F7',
+    color: '#59239C',
   },
   {
     id: 'district-cafe',
@@ -131,7 +131,7 @@ const districts: DistrictData[] = [
       '01:00 PM - Multi-Course Banquet Buffet Lunch',
       '04:30 PM - High-Tea & Sundown Snack Concourse',
     ],
-    color: '#FB7185',
+    color: '#333363',
   },
 ];
 
@@ -154,17 +154,17 @@ export const CloudCityMap: React.FC = () => {
         {/* Section Header */}
         <div ref={headerRef} className="sr-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
-              CLOUD CITY <span className="text-cyan-400">DISTRICT</span> MAP
+            <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
+              CLOUD CITY <span className="text-brand">DISTRICT</span> MAP
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-xl" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <p className="text-sm sm:text-base text-plum mt-2 max-w-xl" style={{ fontFamily: "'Inter', sans-serif" }}>
               Explore the four core districts of our tech metropolis. Tap any district to inspect agendas and venue details.
             </p>
           </div>
         </div>
 
         {/* Master Cityscape & Inspector Layout: Fills 100% Edge-to-Edge with Zero Letterbox */}
-        <div ref={mapRef} className="sr-reveal relative w-full aspect-[1024/765] min-h-[460px] sm:min-h-[580px] lg:min-h-[700px] rounded-3xl overflow-hidden border border-white/10 shadow-[0_25px_60px_rgba(76,29,149,0.25)] bg-gradient-to-b from-[#2A114B] to-[#120422] select-none hover:border-cyan-500/30 transition-all duration-300">
+        <div ref={mapRef} className="sr-reveal relative w-full aspect-[1024/765] min-h-[460px] sm:min-h-[580px] lg:min-h-[700px] rounded-3xl overflow-hidden border border-brand/20 shadow-[0_25px_60px_rgba(124,75,201,0.25)] bg-gradient-to-b from-sky to-blush select-none hover:border-brand/60 transition-all duration-300">
           
           {/* Cloud City Isometric Artwork: 100% Full-Bleed Edge-to-Edge Fill */}
           <img
@@ -181,11 +181,11 @@ export const CloudCityMap: React.FC = () => {
                 animate={{ x: 0, opacity: 1 }}
                 exit={{ x: '-100%', opacity: 0 }}
                 transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-                className="absolute top-0 left-0 bottom-0 z-40 w-full sm:w-[420px] bg-[#16082B]/95 backdrop-blur-xl border-r border-cyan-500/30 p-6 flex flex-col justify-between shadow-2xl text-white overflow-y-auto"
+                className="absolute top-0 left-0 bottom-0 z-40 w-full sm:w-[420px] bg-glow/95 backdrop-blur-xl border-r border-brand/25 p-6 flex flex-col justify-between shadow-2xl text-ink overflow-y-auto"
               >
                 <div>
                   {/* Drawer Header */}
-                  <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+                  <div className="flex items-center justify-between pb-4 border-b border-brand/20 mb-5">
                     <span 
                       style={{ color: selectedDistrict.color }}
                       className="text-xs font-mono font-black tracking-widest uppercase flex items-center gap-1.5"
@@ -196,42 +196,42 @@ export const CloudCityMap: React.FC = () => {
 
                     <button
                       onClick={() => setIsDrawerOpen(false)}
-                      className="w-8 h-8 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-8 h-8 rounded-full bg-lilac/10 border border-brand/20 text-plum hover:text-brand-deep hover:bg-lilac/20 flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
 
                   {/* Title & Tagline */}
-                  <h3 className="font-anton text-2xl text-white tracking-tight mb-1">
+                  <h3 className="font-anton text-2xl text-ink tracking-tight mb-1">
                     {selectedDistrict.name}
                   </h3>
-                  <p className="text-xs font-medium text-cyan-300 mb-4 font-mono">
+                  <p className="text-xs font-medium text-brand-deep mb-4 font-mono">
                     {selectedDistrict.tagline}
                   </p>
 
-                  <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  <p className="text-xs text-plum leading-relaxed mb-6 font-normal" style={{ fontFamily: "'Inter', sans-serif" }}>
                     {selectedDistrict.description}
                   </p>
 
                   {/* Quick Specs Cards */}
                   <div className="grid grid-cols-2 gap-2.5 mb-6 text-xs font-mono">
-                    <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                      <div className="flex items-center gap-1.5 text-cyan-400 mb-1 text-[10px] uppercase">
+                    <div className="p-3 rounded-xl bg-lilac/10 border border-brand/20">
+                      <div className="flex items-center gap-1.5 text-brand mb-1 text-[10px] uppercase">
                         <Clock className="w-3 h-3" />
                         <span>Hours</span>
                       </div>
-                      <div className="font-bold text-white text-[11px] leading-tight">
+                      <div className="font-bold text-ink text-[11px] leading-tight">
                         {selectedDistrict.timing}
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                      <div className="flex items-center gap-1.5 text-purple-400 mb-1 text-[10px] uppercase">
+                    <div className="p-3 rounded-xl bg-lilac/10 border border-brand/20">
+                      <div className="flex items-center gap-1.5 text-brand mb-1 text-[10px] uppercase">
                         <Users className="w-3 h-3" />
                         <span>Format</span>
                       </div>
-                      <div className="font-bold text-white text-[11px] leading-tight">
+                      <div className="font-bold text-ink text-[11px] leading-tight">
                         {selectedDistrict.capacity}
                       </div>
                     </div>
@@ -239,8 +239,8 @@ export const CloudCityMap: React.FC = () => {
 
                   {/* District Highlights */}
                   <div className="space-y-3 mb-6">
-                    <h4 className="text-[11px] font-mono font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
-                      <Gift className="w-3.5 h-3.5 text-cyan-400" />
+                    <h4 className="text-[11px] font-mono font-bold text-brand-deep uppercase tracking-wider flex items-center gap-1.5">
+                      <Gift className="w-3.5 h-3.5 text-brand" />
                       <span>District Amenities &amp; Swag</span>
                     </h4>
 
@@ -248,9 +248,9 @@ export const CloudCityMap: React.FC = () => {
                       {selectedDistrict.perks.map((perk, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/5 text-xs text-slate-200"
+                          className="flex items-center gap-2 p-2.5 rounded-xl bg-lilac/10 border border-brand/20 text-xs text-plum"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" />
                           <span>{perk}</span>
                         </div>
                       ))}
@@ -259,15 +259,15 @@ export const CloudCityMap: React.FC = () => {
                 </div>
 
                 {/* Footer Action */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <div className="text-[10px] font-mono text-slate-400">
-                    <MapPin className="w-3 h-3 inline mr-1 text-cyan-400" />
+                <div className="pt-4 border-t border-brand/20 flex items-center justify-between">
+                  <div className="text-[10px] font-mono text-dusk">
+                    <MapPin className="w-3 h-3 inline mr-1 text-brand" />
                     <span>Dakkhan Banquet Hall, Pune</span>
                   </div>
                   <a
                     href="#ticket-dispenser"
                     onClick={() => setIsDrawerOpen(false)}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold text-xs font-mono flex items-center gap-1.5 shadow-[0_0_15px_rgba(56,189,248,0.4)] transition-all"
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow font-bold text-xs font-mono flex items-center gap-1.5 shadow-[0_0_15px_rgba(124,75,201,0.4)] transition-all"
                   >
                     <span>Reserve Pass</span>
                   </a>
@@ -300,16 +300,16 @@ export const CloudCityMap: React.FC = () => {
                 <button
                   onClick={() => handleSelectDistrict(district)}
                   aria-label={`Inspect ${district.name}`}
-                  className={`relative flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl cursor-pointer transition-all duration-200 backdrop-blur-md shadow-[0_8px_25px_rgba(0,0,0,0.5)] ${
+                  className={`relative flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl sm:rounded-2xl cursor-pointer transition-all duration-200 backdrop-blur-md shadow-[0_8px_25px_rgba(92,84,170,0.25)] ${
                     isSelected
-                      ? 'bg-cyan-400 text-slate-950 font-black shadow-[0_0_30px_rgba(34,211,238,0.7)] scale-105 sm:scale-110 z-30 ring-2 ring-white'
-                      : 'bg-[#180933]/92 hover:bg-[#2A114B] text-white border border-purple-400/50 hover:border-cyan-400 hover:scale-105'
+                      ? 'bg-brand text-glow font-black shadow-[0_0_30px_rgba(124,75,201,0.7)] scale-105 sm:scale-110 z-30 ring-2 ring-glow'
+                      : 'bg-glow/92 hover:bg-glow text-ink border border-brand/25 hover:border-brand hover:scale-105'
                   }`}
                 >
                   {/* Circular Icon Pin */}
                   <div 
-                    style={{ backgroundColor: isSelected ? '#003366' : district.color }}
-                    className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-white shrink-0 shadow-sm transition-colors"
+                    style={{ backgroundColor: isSelected ? '#59239C' : district.color }}
+                    className="w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-glow shrink-0 shadow-sm transition-colors"
                   >
                     <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.2]" />
                   </div>
@@ -325,12 +325,12 @@ export const CloudCityMap: React.FC = () => {
           })}
 
           {/* Bottom Metadata Bar */}
-          <div className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-purple-200/90 bg-[#070415]/85 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-white/10 pointer-events-none shadow-lg">
+          <div className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-plum bg-glow/85 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-brand/20 pointer-events-none shadow-lg">
             <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
               <span className="truncate">Cloud City Metropolis Grid • 4 Active Districts</span>
             </span>
-            <span className="hidden sm:inline text-slate-300">
+            <span className="hidden sm:inline text-plum">
               Interactive Metropolis Map
             </span>
           </div>
@@ -348,16 +348,16 @@ export const CloudCityMap: React.FC = () => {
                 onClick={() => handleSelectDistrict(district)}
                 className={`p-3 rounded-2xl border text-left flex items-center gap-2.5 transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-cyan-400 border-cyan-400 text-slate-950 shadow-[0_0_15px_rgba(34,211,238,0.4)] font-black'
-                    : 'bg-[#0D1B2A]/90 border-white/10 text-white hover:bg-[#0D1B2A] font-bold'
+                    ? 'bg-brand border-brand text-glow shadow-[0_0_15px_rgba(124,75,201,0.4)] font-black'
+                    : 'bg-glow/90 border-brand/20 text-ink hover:bg-glow font-bold'
                 }`}
               >
-                <div className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-slate-950 text-cyan-300' : 'bg-white/10 text-cyan-400'}`}>
+                <div className={`p-2 rounded-xl shrink-0 ${isSelected ? 'bg-brand-deep text-glow' : 'bg-lilac/20 text-brand'}`}>
                   <Icon className="w-4 h-4" />
                 </div>
                 <div className="leading-tight overflow-hidden">
                   <div className="text-xs font-black truncate">{district.name}</div>
-                  <div className={`text-[10px] font-mono ${isSelected ? 'text-slate-900/80' : 'text-slate-400'}`}>
+                  <div className={`text-[10px] font-mono ${isSelected ? 'text-glow' : 'text-dusk'}`}>
                     Tap to inspect
                   </div>
                 </div>

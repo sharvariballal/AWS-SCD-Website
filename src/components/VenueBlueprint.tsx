@@ -24,11 +24,11 @@ export const VenueBlueprint: React.FC = () => {
         
         {/* Header */}
         <div ref={headerRef} className="sr-reveal text-center max-w-2xl mx-auto mb-8">
-          <h2 className="font-anton text-3xl sm:text-5xl text-white tracking-tight">
-            VENUE &amp; <span className="text-cyan-400">ACCESSIBILITY</span>
+          <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
+            VENUE &amp; <span className="text-brand">ACCESSIBILITY</span>
           </h2>
 
-          <p className="text-sm sm:text-base text-slate-300 mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <p className="text-sm sm:text-base text-plum mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
             Located on the southern bypass highway with rapid access across Pune transit corridors.
           </p>
         </div>
@@ -37,31 +37,31 @@ export const VenueBlueprint: React.FC = () => {
         <div ref={venueRef} className="sr-reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           
           {/* Left Column: Venue Details (6 cols) */}
-          <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-[#0D1B2A]/90 border border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.4)] backdrop-blur-xl flex flex-col justify-between">
+          <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-glow/90 border border-brand/20 shadow-[0_12px_35px_rgba(92,84,170,0.25)] backdrop-blur-xl flex flex-col justify-between">
             <div>
-              <h3 className="font-anton text-2xl sm:text-3xl text-white">
+              <h3 className="font-anton text-2xl sm:text-3xl text-ink">
                 Dakkhan Banquet Hall
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>
+              <p className="text-xs sm:text-sm text-plum mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>
                 Ambegaon | Katraj Corridor, Pune, Maharashtra
               </p>
 
               {/* Transit Benchmarks */}
-              <div className="space-y-2.5 pt-5 mt-5 border-t border-white/10">
+              <div className="space-y-2.5 pt-5 mt-5 border-t border-brand/20">
                 {transitOptions.map((opt, idx) => {
                   const Icon = opt.icon;
                   return (
                     <div
                       key={idx}
-                      className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/5"
+                      className="flex items-center justify-between p-3 rounded-xl bg-lilac/10 border border-brand/20"
                     >
                       <div className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 text-cyan-400 shrink-0" />
-                        <span className="text-xs font-semibold text-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+                        <Icon className="w-4 h-4 text-brand shrink-0" />
+                        <span className="text-xs font-semibold text-ink" style={{ fontFamily: "'Inter', sans-serif" }}>
                           {opt.title}
                         </span>
                       </div>
-                      <span className="text-[10px] font-mono font-bold text-cyan-300 bg-cyan-400/10 px-2 py-0.5 rounded border border-cyan-400/30">
+                      <span className="text-[10px] font-mono font-bold text-brand-deep bg-lilac/20 px-2 py-0.5 rounded border border-brand/25">
                         {opt.time}
                       </span>
                     </div>
@@ -71,13 +71,13 @@ export const VenueBlueprint: React.FC = () => {
             </div>
 
             {/* Directions Button */}
-            <div className="pt-6 mt-6 border-t border-white/10">
+            <div className="pt-6 mt-6 border-t border-brand/20">
               <a
                 href="https://maps.google.com/?q=Dakkhan+Banquet+Hall+Katraj+Pune"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playSound('click')}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(56,189,248,0.35)] cursor-pointer transition-transform hover:scale-[1.01]"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(124,75,201,0.35)] cursor-pointer transition-transform hover:scale-[1.01]"
               >
                 <Navigation className="w-4 h-4" />
                 <span>Open in Google Maps</span>
@@ -86,7 +86,7 @@ export const VenueBlueprint: React.FC = () => {
           </div>
 
           {/* Right Column: Google Maps Embed (6 cols) */}
-          <div className="lg:col-span-6 relative rounded-3xl overflow-hidden border border-white/10 shadow-[0_12px_35px_rgba(0,0,0,0.4)] bg-[#0D1B2A]/90 min-h-[340px]">
+          <div className="lg:col-span-6 relative rounded-3xl overflow-hidden border border-brand/20 shadow-[0_12px_35px_rgba(92,84,170,0.25)] bg-glow/90 min-h-[340px]">
             <iframe
               title="Dakkhan Banquet Hall Location"
               src="https://maps.google.com/maps?q=Dakkhan+Banquet+Hall+Katraj+Ambegaon+Pune&t=&z=15&ie=UTF8&iwloc=&output=embed"
