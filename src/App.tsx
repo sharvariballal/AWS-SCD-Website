@@ -25,7 +25,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-amber-400 selection:text-slate-950 relative overflow-x-hidden">
+    <div className="min-h-screen bg-mist text-ink font-sans selection:bg-lilac selection:text-ink relative overflow-x-hidden">
       {/* Interactive Skyline Canvas Background */}
       <CitySkylineCanvas />
 

@@ -54,20 +54,20 @@ export const FAQSection: React.FC = () => {
   };
 
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section className="py-24 bg-glow relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-700 text-xs font-bold uppercase tracking-wider mb-4">
-            <HelpCircle className="w-3.5 h-3.5 text-violet-500" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lilac/20 border border-brand/25 text-brand-deep text-xs font-bold uppercase tracking-wider mb-4">
+            <HelpCircle className="w-3.5 h-3.5 text-brand" />
             <span>Got Questions?</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight mb-4">
             Frequently Asked Questions
           </h2>
 
-          <p className="text-base text-slate-600">
+          <p className="text-base text-dusk">
             Everything you need to know about tickets, venue, schedule, and participation.
           </p>
         </div>
@@ -81,22 +81,22 @@ export const FAQSection: React.FC = () => {
                 key={index}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? 'bg-slate-50/90 border-amber-400/80 shadow-md'
-                    : 'bg-white border-slate-200/90 hover:border-slate-300'
+                    ? 'bg-mist border-brand/60 shadow-md'
+                    : 'bg-glow border-brand/25 hover:border-brand/60'
                 }`}
               >
                 <button
                   onClick={() => toggle(index)}
                   className="w-full py-5 px-6 flex items-center justify-between text-left gap-4 focus:outline-none cursor-pointer"
                 >
-                  <span className="font-bold text-base sm:text-lg text-slate-900">
+                  <span className="font-bold text-base sm:text-lg text-ink">
                     {faq.question}
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen
-                        ? 'bg-amber-500 text-slate-950 rotate-180 shadow-[0_0_10px_rgba(255,153,0,0.5)]'
-                        : 'bg-slate-100 text-slate-600'
+                        ? 'bg-brand text-white rotate-180 shadow-[0_0_10px_rgba(124,75,201,0.5)]'
+                        : 'bg-lilac/20 text-dusk'
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -104,9 +104,9 @@ export const FAQSection: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-200/50 animate-in fade-in">
+                  <div className="px-6 pb-6 pt-1 text-sm text-dusk leading-relaxed border-t border-brand/25 animate-in fade-in">
                     <p>{faq.answer}</p>
-                    <div className="mt-3 inline-block text-[11px] font-bold text-amber-700 uppercase tracking-wider bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                    <div className="mt-3 inline-block text-[11px] font-bold text-brand-deep uppercase tracking-wider bg-lilac/20 px-2.5 py-0.5 rounded-full border border-brand/25">
                       Tag: {faq.category}
                     </div>
                   </div>
@@ -117,14 +117,14 @@ export const FAQSection: React.FC = () => {
         </div>
 
         {/* Still have questions? */}
-        <div className="mt-12 text-center p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 text-center p-6 rounded-2xl bg-mist border border-brand/25 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-left">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-lilac/20 text-brand flex items-center justify-center shrink-0">
               <MessageCircle className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-sm font-bold text-slate-900">Have a specific question?</div>
-              <div className="text-xs text-slate-500">
+              <div className="text-sm font-bold text-ink">Have a specific question?</div>
+              <div className="text-xs text-dusk">
                 Join our Discord community or reach out to the PICT organizing team.
               </div>
             </div>
@@ -134,7 +134,7 @@ export const FAQSection: React.FC = () => {
             href="https://discord.gg/awscloudclub"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-xl font-bold text-xs bg-slate-900 hover:bg-slate-800 text-white transition-colors"
+            className="px-5 py-2.5 rounded-xl font-bold text-xs bg-brand-deep hover:bg-brand text-white transition-colors"
           >
             Ask on Discord
           </a>

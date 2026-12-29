@@ -50,11 +50,11 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
     const container = containerRef.current;
     if (!container) return;
 
-    // 1. Scene & Fog Setup (Night sky atmospheric fog in deep violet-navy)
+    // 1. Scene & Fog Setup (transparent sky, lilac atmospheric haze)
     const scene = new THREE.Scene();
     sceneRef.current = scene;
-    scene.background = new THREE.Color(0x080417);
-    scene.fog = new THREE.FogExp2(0x0c0724, 0.016);
+    scene.background = null; // the poster sky gradient on the wrapper shows through
+    scene.fog = new THREE.FogExp2(0xead9fc, 0.008);
 
     // 2. Camera Setup
     const width = container.clientWidth || 800;
@@ -82,35 +82,35 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
     cityGroupRef.current = cityGroup;
     scene.add(cityGroup);
 
-    // 5. Lighting Setup (Dramatic Night Sky with Purple & Blue hues)
-    // Ambient light - deep royal indigo
-    const ambientLight = new THREE.AmbientLight(0x281654, 2.2);
+    // 5. Lighting Setup (soft poster daylight with violet and pink hues)
+    // Ambient light - pale lavender
+    const ambientLight = new THREE.AmbientLight(0xded8fd, 2.2);
     scene.add(ambientLight);
 
-    // Moon / Key light - cool ice-blue moonlight
-    const moonLight = new THREE.DirectionalLight(0xa5c4ff, 3.2);
+    // Key light - warm white glow
+    const moonLight = new THREE.DirectionalLight(0xfef3fe, 2.6);
     moonLight.position.set(30, 60, 40);
     scene.add(moonLight);
 
     // Cyber Rim light - vibrant violet
-    const rimLight = new THREE.DirectionalLight(0xc084fc, 2.8);
+    const rimLight = new THREE.DirectionalLight(0xf8cce6, 2.2);
     rimLight.position.set(-40, 25, -35);
     scene.add(rimLight);
 
     // Point lights for city glow
-    const corePurpleLight = new THREE.PointLight(0xa855f7, 4.5, 45, 1.2);
+    const corePurpleLight = new THREE.PointLight(0xb97bf4, 4.5, 45, 1.2);
     corePurpleLight.position.set(0, 14, 0);
     cityGroup.add(corePurpleLight);
 
-    const coreBlueLight = new THREE.PointLight(0x38bdf8, 3.5, 50, 1.2);
+    const coreBlueLight = new THREE.PointLight(0xf8cce6, 3.5, 50, 1.2);
     coreBlueLight.position.set(0, 4, 12);
     cityGroup.add(coreBlueLight);
 
-    const underCloudLight = new THREE.PointLight(0x7c3aed, 5.0, 60, 1.4);
+    const underCloudLight = new THREE.PointLight(0xb97bf4, 5.0, 60, 1.4);
     underCloudLight.position.set(0, -4, 0);
     cityGroup.add(underCloudLight);
 
-    // 6. Night Sky Starfield
+    // 6. Sky Sparkles
     const starCount = 1400;
     const starGeometry = new THREE.BufferGeometry();
     const starPositions = new Float32Array(starCount * 3);
@@ -118,10 +118,10 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
 
     const starColorPalette = [
       new THREE.Color(0xffffff),
-      new THREE.Color(0xc4b5fd), // soft violet
-      new THREE.Color(0x93c5fd), // soft blue
-      new THREE.Color(0xe9d5ff), // lavender
-      new THREE.Color(0x38bdf8), // cyan spark
+      new THREE.Color(0xfef3fe), // glow white
+      new THREE.Color(0xf8cce6), // blush
+      new THREE.Color(0xb97bf4), // lilac
+      new THREE.Color(0xffffff), // white spark
     ];
 
     for (let i = 0; i < starCount; i++) {
@@ -151,43 +151,43 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
     const starField = new THREE.Points(starGeometry, starMaterial);
     scene.add(starField);
 
-    // 7. Procedural Futuristic Skyscraper Materials (Purple & Blue Aesthetics)
+    // 7. Procedural Futuristic Skyscraper Materials (poster violet and periwinkle)
     const facadeMaterialA = new THREE.MeshStandardMaterial({
-      color: 0x1b133d,
-      roughness: 0.25,
-      metalness: 0.85,
+      color: 0x5c54aa,
+      roughness: 0.45,
+      metalness: 0.2,
     });
 
     const facadeMaterialB = new THREE.MeshStandardMaterial({
-      color: 0x141a38,
-      roughness: 0.2,
-      metalness: 0.9,
+      color: 0x6b63cb,
+      roughness: 0.4,
+      metalness: 0.2,
     });
 
     const glassTowerMaterial = new THREE.MeshStandardMaterial({
-      color: 0x241d52,
-      roughness: 0.1,
-      metalness: 0.95,
+      color: 0x7c4bc9,
+      roughness: 0.35,
+      metalness: 0.25,
       transparent: true,
       opacity: 0.92,
     });
 
     const glowingWindowMaterialPurple = new THREE.MeshBasicMaterial({
-      color: 0xc084fc,
+      color: 0xfef3fe,
     });
 
     const glowingWindowMaterialCyan = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xf8cce6,
     });
 
     const spireMaterial = new THREE.MeshStandardMaterial({
-      color: 0xe2e8f0,
-      metalness: 0.95,
+      color: 0x8373db,
+      metalness: 0.3,
       roughness: 0.15,
     });
 
     const beaconLightMaterial = new THREE.MeshBasicMaterial({
-      color: 0xa855f7,
+      color: 0x7c4bc9,
     });
 
     // 8. Generate Cloud City Skyscraper Clusters matching Reference Image 3
@@ -318,21 +318,21 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
     const floatingCubes: THREE.Mesh[] = [];
     const cubeCount = 28;
     const cubeMatCyan = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0284c7,
-      emissiveIntensity: 0.7,
-      roughness: 0.2,
-      metalness: 0.8,
+      color: 0xf3d1f3,
+      emissive: 0xb97bf4,
+      emissiveIntensity: 0.35,
+      roughness: 0.3,
+      metalness: 0.2,
       transparent: true,
       opacity: 0.88,
     });
 
     const cubeMatPurple = new THREE.MeshStandardMaterial({
-      color: 0xc084fc,
-      emissive: 0x7c3aed,
-      emissiveIntensity: 0.8,
-      roughness: 0.2,
-      metalness: 0.8,
+      color: 0xb97bf4,
+      emissive: 0x7c4bc9,
+      emissiveIntensity: 0.5,
+      roughness: 0.3,
+      metalness: 0.2,
       transparent: true,
       opacity: 0.88,
     });
@@ -374,12 +374,12 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
     }
     floatingCubesRef.current = floatingCubes;
 
-    // 10. Glowing Volumetric Purple & Violet Clouds at City Base (Reference Image 3 Cloud Sea)
+    // 10. Glowing Volumetric White & Lilac Clouds at City Base (Reference Image 3 Cloud Sea)
     const cloudClusterGroup = new THREE.Group();
     const cloudMat = new THREE.MeshStandardMaterial({
-      color: 0x8b5cf6,
-      emissive: 0x4c1d95,
-      emissiveIntensity: 0.35,
+      color: 0xe4ccfe,
+      emissive: 0xb97bf4,
+      emissiveIntensity: 0.3,
       roughness: 0.9,
       metalness: 0.1,
       transparent: true,
@@ -405,9 +405,9 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
     // 11. Reflective Cloud Platform Rim
     const platformGeo = new THREE.CylinderGeometry(20, 22, 1.2, 32);
     const platformMat = new THREE.MeshStandardMaterial({
-      color: 0x180f3d,
-      roughness: 0.3,
-      metalness: 0.85,
+      color: 0xa38cea,
+      roughness: 0.4,
+      metalness: 0.2,
       transparent: true,
       opacity: 0.6,
     });
@@ -589,7 +589,7 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
 
   return (
     <div
-      className={`relative w-full rounded-3xl overflow-hidden select-none border border-purple-500/30 bg-[#080417] shadow-[0_20px_60px_-15px_rgba(139,92,246,0.3)] ${className}`}
+      className={`relative w-full rounded-3xl overflow-hidden select-none border border-brand/25 bg-gradient-to-b from-sky via-mist to-blush shadow-[0_20px_60px_-15px_rgba(124,75,201,0.3)] ${className}`}
       style={{ height }}
     >
       {/* 3D WebGL Canvas Container */}
@@ -601,19 +601,19 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
         style={{ touchAction: 'none' }}
       />
 
-      {/* Top Left Badge - 360 Night Sky Cloud City */}
-      <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#110A2E]/85 backdrop-blur-md border border-purple-500/40 text-xs font-semibold text-purple-200 shadow-lg pointer-events-none">
-        <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-        <span className="font-bold text-white tracking-wide">360° Cloud City</span>
-        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-        <span className="text-[11px] text-purple-300 font-mono">Night Sky</span>
+      {/* Top Left Badge - 360 Cloud City */}
+      <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-glow/85 backdrop-blur-md border border-brand/25 text-xs font-semibold text-plum shadow-lg pointer-events-none">
+        <Sparkles className="w-3.5 h-3.5 text-brand animate-pulse" />
+        <span className="font-bold text-ink tracking-wide">360° Cloud City</span>
+        <span className="w-1.5 h-1.5 rounded-full bg-lilac" />
+        <span className="text-[11px] text-brand-deep font-mono">Lavender Sky</span>
       </div>
 
       {/* Bottom Floating Control Bar */}
       <div className="absolute bottom-4 inset-x-4 z-20 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
         {/* Interaction Hint */}
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0F0828]/90 backdrop-blur-md border border-purple-500/30 text-xs text-purple-200 shadow-md">
-          <Compass className="w-4 h-4 text-cyan-400 animate-spin" style={{ animationDuration: '8s' }} />
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-glow/90 backdrop-blur-md border border-brand/25 text-xs text-plum shadow-md">
+          <Compass className="w-4 h-4 text-brand animate-spin" style={{ animationDuration: '8s' }} />
           <span>Drag with cursor to rotate 360° • Scroll to zoom</span>
         </div>
 
@@ -624,7 +624,7 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
             onClick={handleZoomIn}
             title="Zoom In"
             aria-label="Zoom in on 360 Cloud City"
-            className="p-2 rounded-xl bg-[#130B33]/90 hover:bg-purple-600/40 border border-purple-500/40 text-white hover:text-cyan-300 transition-all shadow-md cursor-pointer"
+            className="p-2 rounded-xl bg-glow/90 hover:bg-lilac/25 border border-brand/25 text-ink hover:text-brand transition-all shadow-md cursor-pointer"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -632,7 +632,7 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
             onClick={handleZoomOut}
             title="Zoom Out"
             aria-label="Zoom out of 360 Cloud City"
-            className="p-2 rounded-xl bg-[#130B33]/90 hover:bg-purple-600/40 border border-purple-500/40 text-white hover:text-cyan-300 transition-all shadow-md cursor-pointer"
+            className="p-2 rounded-xl bg-glow/90 hover:bg-lilac/25 border border-brand/25 text-ink hover:text-brand transition-all shadow-md cursor-pointer"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
@@ -642,7 +642,7 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
             onClick={handleResetView}
             title="Reset 360 View"
             aria-label="Reset Cloud City angle"
-            className="px-2.5 py-1.5 rounded-xl bg-[#130B33]/90 hover:bg-purple-600/40 border border-purple-500/40 text-xs font-semibold text-purple-200 hover:text-white transition-all shadow-md cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-glow/90 hover:bg-lilac/25 border border-brand/25 text-xs font-semibold text-plum hover:text-brand-deep transition-all shadow-md cursor-pointer"
           >
             Reset
           </button>
@@ -654,8 +654,8 @@ export const CloudCity360: React.FC<CloudCity360Props> = ({
             aria-label="Toggle Auto-Rotation"
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-md cursor-pointer ${
               isAutoRotating
-                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 border-purple-400 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)]'
-                : 'bg-[#130B33]/90 border-purple-500/40 text-purple-300 hover:text-white'
+                ? 'bg-gradient-to-r from-brand-deep to-brand border-brand/25 text-white shadow-[0_0_15px_rgba(124,75,201,0.4)]'
+                : 'bg-glow/90 border-brand/25 text-brand-deep hover:text-brand-deep'
             }`}
           >
             <RotateCw className={`w-3.5 h-3.5 ${isAutoRotating ? 'animate-spin' : ''}`} style={{ animationDuration: '4s' }} />

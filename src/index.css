@@ -5,6 +5,19 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Poster palette: sampled from the AWS Student Community Day Pune poster */
+  --color-ink: #010002;         /* headline black */
+  --color-plum: #3D2C41;        /* body text */
+  --color-dusk: #5C54AA;        /* secondary text, railing shadow */
+  --color-night: #333363;       /* deepest foliage shadow, overlays */
+  --color-brand: #7C4BC9;       /* logo violet */
+  --color-brand-deep: #59239C;  /* "07 FEB" violet */
+  --color-lilac: #B97BF4;       /* hoodie, soft accents */
+  --color-sky: #DED8FD;         /* upper sky */
+  --color-mist: #EAD9FC;        /* main background */
+  --color-blush: #F8CCE6;       /* pink horizon */
+  --color-glow: #FEF3FE;        /* light strips, cards */
 }
 
 :root {
@@ -39,16 +52,10 @@
   --sidebar-border: oklch(0.5 0 0);
   --sidebar-ring: oklch(0 0 0 / 0.2);
 
-  /* Theme tokens: Night Sky, Purple, Blue, Cyan */
-  --night-bg: #070415;
-  --night-deep: #0D0826;
-  --tech-purple: #8B5CF6;
-  --tech-violet: #A855F7;
-  --tech-blue: #3B82F6;
-  --tech-cyan: #38BDF8;
-  --neon-glow: rgba(139, 92, 246, 0.45);
-  --glass-border: rgba(139, 92, 246, 0.25);
-  --glass-bg: rgba(18, 12, 42, 0.75);
+  /* Glass and glow tokens in the poster palette */
+  --neon-glow: rgba(124, 75, 201, 0.45);
+  --glass-border: rgba(124, 75, 201, 0.25);
+  --glass-bg: rgba(254, 243, 254, 0.75);
 }
 
 .dark {
@@ -90,14 +97,14 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
     margin: 0;
     padding: 0;
-    background-color: #070415;
-    color: #F8FAFC;
+    background-color: #EAD9FC;
+    color: #010002;
     overflow-x: hidden;
   }
 }
@@ -107,31 +114,31 @@
   width: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #090518;
+  background: #EAD9FC;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A1D54;
+  background: #B97BF4;
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B5CF6;
+  background: #7C4BC9;
 }
 
-/* Glassmorphism Classes for Purple/Blue Night Theme */
+/* Glassmorphism Classes for the poster theme */
 .glass-panel {
-  background: rgba(18, 12, 42, 0.75);
+  background: rgba(254, 243, 254, 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(139, 92, 246, 0.25);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(124, 75, 201, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(92, 84, 170, 0.3);
 }
 
 .glass-panel-dark {
-  background: rgba(11, 7, 28, 0.88);
+  background: rgba(254, 243, 254, 0.88);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(124, 75, 201, 0.3);
+  box-shadow: 0 20px 40px -15px rgba(92, 84, 170, 0.35);
 }
 
 .glass-card-hover {
@@ -139,29 +146,29 @@
 }
 .glass-card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 35px -10px rgba(139, 92, 246, 0.35), 0 0 20px rgba(59, 130, 246, 0.3);
-  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 20px 35px -10px rgba(124, 75, 201, 0.35), 0 0 20px rgba(185, 123, 244, 0.3);
+  border-color: rgba(124, 75, 201, 0.55);
 }
 
-/* Glow effects in purple & blue */
+/* Glow effects in violet, lilac & blush */
 .glow-purple {
-  box-shadow: 0 0 25px rgba(139, 92, 246, 0.45);
+  box-shadow: 0 0 25px rgba(124, 75, 201, 0.45);
 }
 
 .glow-purple-lg {
-  box-shadow: 0 0 45px rgba(139, 92, 246, 0.6), 0 0 20px rgba(192, 132, 252, 0.4);
+  box-shadow: 0 0 45px rgba(124, 75, 201, 0.6), 0 0 20px rgba(185, 123, 244, 0.4);
 }
 
 .glow-blue {
-  box-shadow: 0 0 25px rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 25px rgba(185, 123, 244, 0.45);
 }
 
 .glow-cyan {
-  box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 25px rgba(248, 204, 230, 0.45);
 }
 
 .glow-text {
-  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  text-shadow: 0 0 20px rgba(124, 75, 201, 0.5);
 }
 
 /* Continuous Marquee Animation */
@@ -188,11 +195,11 @@
 @keyframes subtlePulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 0 25px rgba(139, 92, 246, 0.35);
+    box-shadow: 0 0 25px rgba(124, 75, 201, 0.35);
   }
   50% {
     transform: scale(1.03);
-    box-shadow: 0 0 45px rgba(168, 85, 247, 0.65), 0 0 25px rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 45px rgba(124, 75, 201, 0.65), 0 0 25px rgba(185, 123, 244, 0.5);
   }
 }
 

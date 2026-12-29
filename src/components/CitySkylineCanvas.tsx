@@ -55,7 +55,7 @@ export const CitySkylineCanvas: React.FC = () => {
 
     // 1. Generate Starfield
     let stars: Star[] = [];
-    const starPalette = ['#FFFFFF', '#C4B5FD', '#A78BFA', '#93C5FD', '#38BDF8', '#E9D5FF'];
+    const starPalette = ['#FFFFFF', '#FEF3FE', '#FFFFFF', '#B97BF4', '#F8CCE6', '#FEF3FE'];
 
     const initStars = () => {
       stars = [];
@@ -74,14 +74,14 @@ export const CitySkylineCanvas: React.FC = () => {
       }
     };
 
-    // 2. Generate Ethereal Nebula Clouds in Purple & Blue
+    // 2. Generate Ethereal Nebula Clouds in Lilac & Pink
     let nebulas: NebulaCloud[] = [];
     const initNebula = () => {
       nebulas = [
-        { x: width * 0.2, y: height * 0.25, radius: width * 0.35, color: 'rgba(124, 58, 237, 0.12)', vx: 0.08, phase: 0 },
-        { x: width * 0.8, y: height * 0.35, radius: width * 0.4, color: 'rgba(99, 102, 241, 0.10)', vx: -0.06, phase: 2 },
-        { x: width * 0.5, y: height * 0.7, radius: width * 0.45, color: 'rgba(168, 85, 247, 0.09)', vx: 0.05, phase: 4 },
-        { x: width * 0.15, y: height * 0.85, radius: width * 0.3, color: 'rgba(56, 189, 248, 0.08)', vx: -0.04, phase: 1.5 },
+        { x: width * 0.2, y: height * 0.25, radius: width * 0.35, color: 'rgba(254, 243, 254, 0.55)', vx: 0.08, phase: 0 },
+        { x: width * 0.8, y: height * 0.35, radius: width * 0.4, color: 'rgba(248, 204, 230, 0.55)', vx: -0.06, phase: 2 },
+        { x: width * 0.5, y: height * 0.7, radius: width * 0.45, color: 'rgba(185, 123, 244, 0.16)', vx: 0.05, phase: 4 },
+        { x: width * 0.15, y: height * 0.85, radius: width * 0.3, color: 'rgba(254, 243, 254, 0.50)', vx: -0.04, phase: 1.5 },
       ];
     };
 
@@ -99,12 +99,12 @@ export const CitySkylineCanvas: React.FC = () => {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Deep Night Sky Gradient (Reference Image 3 deep night palette)
+      // Soft Sky Gradient (colors sampled from the event poster)
       const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-      skyGrad.addColorStop(0, '#060312'); // Deep space
-      skyGrad.addColorStop(0.35, '#0C0724'); // Cosmic indigo
-      skyGrad.addColorStop(0.7, '#140D36'); // Midnight violet
-      skyGrad.addColorStop(1, '#080518');
+      skyGrad.addColorStop(0, '#DED8FD'); // Pale lavender
+      skyGrad.addColorStop(0.35, '#EAD9FC'); // Lilac haze
+      skyGrad.addColorStop(0.7, '#F3D1F3'); // Pink sky
+      skyGrad.addColorStop(1, '#F8CCE6'); // Blush horizon
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, width, height);
 
@@ -124,7 +124,7 @@ export const CitySkylineCanvas: React.FC = () => {
           n.radius + pulse
         );
         grad.addColorStop(0, n.color);
-        grad.addColorStop(1, 'rgba(6, 3, 18, 0)');
+        grad.addColorStop(1, n.color.replace(/[\d.]+\)$/, '0)'));
 
         ctx.fillStyle = grad;
         ctx.beginPath();
@@ -158,7 +158,7 @@ export const CitySkylineCanvas: React.FC = () => {
         const sy = height * 0.15 + t * 140;
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(196, 181, 253, 0.75)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
         ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
@@ -182,8 +182,8 @@ export const CitySkylineCanvas: React.FC = () => {
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none select-none z-0">
       <canvas ref={canvasRef} className="w-full h-full block" />
-      {/* Seamless cosmic dark overlay */}
-      <div className="absolute inset-0 bg-radial from-transparent via-[#070415]/30 to-[#070415]/70 pointer-events-none" />
+      {/* Seamless soft light overlay */}
+      <div className="absolute inset-0 bg-radial from-transparent via-glow/10 to-glow/30 pointer-events-none" />
     </div>
   );
 };
