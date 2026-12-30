@@ -80,9 +80,8 @@ All summit passes provide 100% universal access to all stage programs, workshops
 
 | Pass Tier | Price (INR) | Status | What Is Included |
 | :--- | :--- | :--- | :--- |
-| **Early Bird Pass** | ₹299 | **ACTIVE (Phase 1)** | Universal Summit Access, Hot Breakfast, Lunch Buffet, High Tea, Heavyweight Swag Kit, Digital Credential |
-| **Regular Pass** | ₹369 | Phase 2 (Coming Soon) | Universal Summit Access, Hot Breakfast, Lunch Buffet, High Tea, Heavyweight Swag Kit, Digital Credential |
-| **Group Discount Pass** | ₹330 / person | Phase 2 (Teams of 3+) | Universal Summit Access for all squad members, Hot Breakfast, Lunch Buffet, Swag Kits, Digital Credentials |
+| **Regular Pass** | ₹369 | **ACTIVE** | Universal Summit Access, Hot Breakfast, Lunch Buffet, High Tea, Heavyweight Swag Kit, Digital Credential |
+| **Group Pass** | ₹330 / person | **ACTIVE** (Teams of 3+) | Universal Summit Access for all squad members, Hot Breakfast, Lunch Buffet, Swag Kits, Digital Credentials |
 
 ### Universal Perks Included with Every Pass
 1. **Full Day Summit Admission:** Access to all keynotes, stage deep-dives, and panels with zero schedule clashes.

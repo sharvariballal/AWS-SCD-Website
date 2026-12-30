@@ -19,7 +19,7 @@ export function App() {
   const [isGateUnlocked, setIsGateUnlocked] = useState(false);
   const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
   const [isCodeOfConductOpen, setIsCodeOfConductOpen] = useState(false);
-  const [selectedPass, setSelectedPass] = useState<string>('Early Bird Pass (₹299)');
+  const [selectedPass, setSelectedPass] = useState<string>('Regular Pass (₹369)');
 
   const handleOpenRegistration = (passType?: string) => {
     // If KonfHub is configured, redirect directly to KonfHub checkout
@@ -57,7 +57,7 @@ export function App() {
       {/* 3. Sticky Glassmorphic Navigation Bar from main */}
       {isGateUnlocked && (
         <Navbar
-          onRegisterClick={() => handleOpenRegistration('Early Bird Pass (₹299)')}
+          onRegisterClick={() => handleOpenRegistration('Regular Pass (₹369)')}
           onReplayGate={() => {
             setIsGateUnlocked(false);
             window.scrollTo({ top: 0, behavior: 'instant' });
@@ -75,7 +75,7 @@ export function App() {
         }`}
       >
         {/* Summit Announcement Billboard & Countdown */}
-        <InteractiveHeroStudio onRegisterClick={(pass) => handleOpenRegistration(pass || 'Early Bird Pass (₹299)')} />
+        <InteractiveHeroStudio onRegisterClick={(pass) => handleOpenRegistration(pass || 'Regular Pass (₹369)')} />
 
         {/* Living Isometric Metropolis Vector Map & 4 Experience Districts */}
         <CloudCityMap />

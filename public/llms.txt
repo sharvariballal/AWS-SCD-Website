@@ -28,9 +28,8 @@ Cloud City 2027 gathers 1,000+ student developers, cloud architects, DevOps engi
 
 Every ticket pass includes full-day access, South Indian breakfast, buffet lunch, high tea, heavyweight t-shirt, smart badge, sticker kit, and verifiable certificate:
 
-- [Early Bird Pass](https://konfhub.com/aws-scd-pune-2027): ₹299 — Active Phase 1 live pass with complete universal summit access.
-- [Regular Pass](https://konfhub.com/aws-scd-pune-2027): ₹369 — Phase 2 regular admission pass.
-- [Group Discount Pass](https://konfhub.com/aws-scd-pune-2027): ₹330 per person — Squad booking for teams of 3 or more builders.
+- [Regular Pass](https://konfhub.com/aws-scd-pune-2027): ₹369 — Individual admission pass with complete universal summit access.
+- [Group Pass](https://konfhub.com/aws-scd-pune-2027): ₹330 per person — Squad booking for teams of 3 or more builders.
 
 ## Key Program Highlights
 

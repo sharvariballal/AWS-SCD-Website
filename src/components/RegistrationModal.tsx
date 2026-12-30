@@ -17,7 +17,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   onClose,
   selectedPass 
 }) => {
-  const [ticketType, setTicketType] = useState<string>(selectedPass || 'Early Bird Pass (₹299)');
+  const [ticketType, setTicketType] = useState<string>(selectedPass || 'Regular Pass (₹369)');
   const [prevPass, setPrevPass] = useState(selectedPass);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -104,9 +104,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   onChange={(e) => setTicketType(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-brand/20 bg-lilac/10 text-ink font-semibold text-xs sm:text-sm focus:border-brand focus:bg-glow focus:outline-none transition-colors"
                 >
-                  <option value="Early Bird Pass (₹299)">Early Bird Pass — ₹299 (Active)</option>
-                  <option value="Regular Pass (Phase 2)">Regular Pass — (Phase 2)</option>
-                  <option value="Group Discount Pass (Teams of 3+)">Group Discount Pass (Teams of 3+)</option>
+                  <option value="Regular Pass (₹369)">Regular Pass — ₹369</option>
+                  <option value="Group Pass (₹330)">Group Pass — ₹330 / person (Teams of 3+)</option>
                 </select>
               </div>
 

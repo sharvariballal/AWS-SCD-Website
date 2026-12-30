@@ -90,8 +90,8 @@ const districts: DistrictData[] = [
     tagline: 'Registration, RFID Badge Ingress & Holographic Swag Vault',
     codename: 'ZONE C // CHECK-IN',
     icon: DoorOpen,
-    x: 24,
-    y: 68,
+    x: 62,
+    y: 78,
     timing: '08:30 AM - 10:30 AM IST',
     capacity: 'Continuous Flow',
     description:
@@ -115,8 +115,8 @@ const districts: DistrictData[] = [
     tagline: 'Multi-course Buffet Lunch, Artisanal High-Tea & Networking',
     codename: 'ZONE D // DINING',
     icon: Coffee,
-    x: 62,
-    y: 78,
+    x: 24,
+    y: 68,
     timing: '08:30 AM - 05:30 PM IST',
     capacity: 'Full Summit Catering',
     description:
@@ -168,7 +168,7 @@ export const CloudCityMap: React.FC = () => {
           
           {/* Cloud City Isometric Artwork: 100% Full-Bleed Edge-to-Edge Fill */}
           <img
-            src="/posters/cloud-city-map.png"
+            src="/posters/cloud-city-map.jpeg"
             alt="Cloud City Metropolis Map"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
           />
@@ -290,12 +290,6 @@ export const CloudCityMap: React.FC = () => {
                 }}
                 className="absolute -translate-x-1/2 -translate-y-1/2 z-20 group"
               >
-                {/* Subtle Pulsing Radar Beacon */}
-                <div 
-                  style={{ borderColor: district.color }}
-                  className="absolute -inset-2.5 rounded-full border-2 border-dashed animate-ping pointer-events-none opacity-40" 
-                />
-
                 {/* Labelled District Button */}
                 <button
                   onClick={() => handleSelectDistrict(district)}

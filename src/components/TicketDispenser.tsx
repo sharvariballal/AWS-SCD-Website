@@ -21,7 +21,7 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
 
   const handleBook = (tier: string, isLive: boolean) => {
     if (!isLive) {
-      alert('This tier launches in Phase 2! Please claim the active Early Bird pass (₹299).');
+      alert('This pass tier is opening soon! Please check back shortly.');
       return;
     }
     if (TICKETING_CONFIG.provider === 'konfhub' && TICKETING_CONFIG.konfhubEventUrl) {
@@ -33,30 +33,14 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
 
   const passTiers = [
     {
-      id: 'early-bird',
-      name: 'Early Bird Pass',
-      tag: 'ACTIVE // PHASE 1',
-      price: '₹299',
-      originalPrice: '₹499',
+      id: 'regular',
+      name: 'Regular Pass',
+      tag: 'INDIVIDUAL',
+      price: '₹369',
+      originalPrice: '₹549',
       status: '',
       isLive: true,
       featured: true,
-      perks: [
-        'Full Day All-District Summit Access',
-        'Multi-Course Banquet Buffet & Breakfast',
-        'Official Cloud City Builder Swag Kit',
-        'Verifiable Digital Certificate of Attendance',
-      ],
-    },
-    {
-      id: 'regular',
-      name: 'Regular Pass',
-      tag: 'PHASE 2',
-      price: '₹369',
-      originalPrice: '₹549',
-      status: 'OPENS SOON',
-      isLive: false,
-      featured: false,
       perks: [
         'Full Day All-District Summit Access',
         'Multi-Course Banquet Buffet & Breakfast',
@@ -70,8 +54,8 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
       tag: 'SQUAD // 3+ BUILDERS',
       price: '₹330',
       originalPrice: '₹499',
-      status: 'OPENS SOON',
-      isLive: false,
+      status: '',
+      isLive: true,
       featured: false,
       perks: [
         'Discounted Team Admission (3+ Members)',
@@ -97,8 +81,8 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
           </p>
         </div>
 
-        {/* Clean 3-Card Pass Layout */}
-        <div ref={cardsRef} className="sr-reveal grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-8">
+        {/* Clean 2-Card Pass Layout */}
+        <div ref={cardsRef} className="sr-reveal grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto mb-8">
           {passTiers.map((tier) => (
             <div
               key={tier.id}
@@ -167,13 +151,13 @@ export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClic
                 >
                   {tier.isLive ? (
                     <>
-                      <span>Book Early Bird — {tier.price}</span>
+                      <span>Book {tier.name} — {tier.price}</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   ) : (
                     <>
                       <Lock className="w-3.5 h-3.5" />
-                      <span>Phase 2 Release</span>
+                      <span>Opens Soon</span>
                     </>
                   )}
                 </button>

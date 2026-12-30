@@ -77,12 +77,12 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
               <button
-                onClick={() => onRegisterClick('Early Bird Pass (₹299)')}
+                onClick={() => onRegisterClick('Regular Pass (₹369)')}
                 className="px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2.5 cursor-pointer bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow shadow-[0_0_25px_rgba(124,75,201,0.45)] hover:shadow-[0_0_35px_rgba(124,75,201,0.65)] hover:scale-105 active:scale-95 transition-all"
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
                 <Ticket className="w-4 h-4 text-glow" />
-                <span>Claim Early Bird Pass — ₹299</span>
+                <span>Claim Regular Pass — ₹369</span>
                 <ArrowRight className="w-4 h-4 text-glow" />
               </button>
 
@@ -122,14 +122,14 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
               {/* Pass Tier Header */}
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-brand/20">
                 <h3 className="font-anton text-2xl text-ink uppercase tracking-tight">
-                  Early Bird Pass
+                  Regular Pass
                 </h3>
               </div>
 
               {/* Price */}
               <div className="flex items-baseline gap-2.5 mb-5">
-                <span className="text-4xl sm:text-5xl font-black text-ink font-mono">₹299</span>
-                <span className="text-sm line-through text-dusk font-mono">₹499</span>
+                <span className="text-4xl sm:text-5xl font-black text-ink font-mono">₹369</span>
+                <span className="text-sm line-through text-dusk font-mono">₹549</span>
               </div>
 
               {/* Countdown Grid */}
@@ -159,10 +159,10 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
 
               {/* CTA */}
               <button
-                onClick={() => onRegisterClick('Early Bird Pass (₹299)')}
+                onClick={() => onRegisterClick('Regular Pass (₹369)')}
                 className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow font-mono font-black text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(124,75,201,0.35)] transition-all hover:scale-[1.02] cursor-pointer"
               >
-                <span>Book Early Bird (₹299)</span>
+                <span>Book Regular Pass (₹369)</span>
               </button>
 
             </div>

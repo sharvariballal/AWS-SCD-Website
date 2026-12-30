@@ -1,15 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Mail,
-  Send,
   ArrowUp,
-  Check,
   ShieldCheck,
   FileText,
   Calendar,
   MapPin
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import {
   LinkedInIcon,
   MeetupIcon,
@@ -24,26 +21,6 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes('@')) return;
-    playSound('coin');
-    setSubscribed(true);
-    try {
-      confetti({
-        particleCount: 50,
-        spread: 50,
-        origin: { y: 0.9 },
-        colors: ['#59239C', '#7C4BC9', '#B97BF4', '#F8CCE6', '#FEF3FE'],
-      });
-    } catch {
-      // ignore
-    }
-  };
-
   const scrollToTop = () => {
     playSound('click');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -60,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
 
       <div className="relative z-10 sm:pr-[76px] min-[1400px]:pr-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
 
           {/* Col 1 & 2: Brand & Mission */}
           <div className="lg:col-span-2 space-y-4">
@@ -180,43 +157,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCodeOfConduct }) => {
                 </span>
               </li>
             </ul>
-          </div>
-
-          {/* Col 5: Newsletter */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-brand-deep mb-4" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Stay Updated
-            </h4>
-            <p className="text-xs text-dusk mb-4" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Get schedule releases, speaker drops, and hackathon prompts sent to your inbox.
-            </p>
-
-            {subscribed ? (
-              <div className="p-3 rounded-xl bg-lilac/20 border border-brand/25 text-brand-deep text-xs flex items-center gap-2">
-                <Check className="w-4 h-4 text-brand shrink-0" />
-                <span>Subscribed! Check your inbox soon.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="space-y-2">
-                <div className="relative">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="builder@domain.com"
-                    required
-                    className="w-full pl-3 pr-10 py-2.5 rounded-xl bg-glow border border-brand/20 text-xs text-ink placeholder:text-dusk focus:outline-none focus:ring-1 focus:ring-brand focus:border-brand"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Subscribe to newsletter"
-                    className="absolute right-1 top-1 bottom-1 px-3 rounded-lg bg-brand text-glow hover:bg-brand-deep transition-colors cursor-pointer flex items-center justify-center shadow-[0_0_10px_rgba(124,75,201,0.4)]"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </form>
-            )}
           </div>
 
         </div>
