@@ -221,3 +221,64 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Cloud City map: sky backdrop, drifting clouds and road lights */
+.city-sky {
+  background: linear-gradient(180deg, #DED8FD 0%, #CFC0F6 30%, #DCC8F8 58%, #F3D1F3 82%, #F8CCE6 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.city-viewport {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
+}
+
+/* Keep the whole city on one laptop screen; let it run past the edges on phones.
+   76px is the gutter that main leaves for the social sidebar. */
+.city-stage {
+  width: 120%;
+}
+@media (min-width: 640px) {
+  .city-stage {
+    width: min(100% - 76px, 1240px, max(720px, 128svh));
+  }
+}
+
+.city-dusk {
+  -webkit-mask: url('/posters/cloud-city-map.webp') 0 0 / 100% 100% no-repeat;
+  mask: url('/posters/cloud-city-map.webp') 0 0 / 100% 100% no-repeat;
+}
+
+.city-cloud {
+  position: absolute;
+  max-width: none;
+  animation: cityDrift 26s ease-in-out infinite alternate;
+}
+.city-cloud-slow {
+  animation-duration: 38s;
+  animation-direction: alternate-reverse;
+}
+@keyframes cityDrift {
+  from { transform: translateX(-5%); }
+  to { transform: translateX(7%); }
+}
+
+.city-light {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 105;
+  filter: drop-shadow(0 0 4px #B97BF4) drop-shadow(0 0 8px #7C4BC9);
+  animation: cityLight 8s linear infinite;
+}
+@keyframes cityLight {
+  from { stroke-dashoffset: 5; }
+  to { stroke-dashoffset: -105; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .city-cloud { animation: none; }
+  .city-light { display: none; }
+}
