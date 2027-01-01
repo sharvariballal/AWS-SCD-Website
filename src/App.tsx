@@ -7,7 +7,7 @@ import { InteractiveHeroStudio } from './components/InteractiveHeroStudio';
 import { CloudCityMap } from './components/CloudCityMap';
 import { StageProgramSection } from './components/StageProgramSection';
 import { TicketDispenser } from './components/TicketDispenser';
-import { PolaroidFlashbackGallery } from './components/PolaroidFlashbackGallery';
+import { MemoriesFlashback } from './components/MemoriesFlashback';
 import { VenueBlueprint } from './components/VenueBlueprint';
 import { FAQStudio } from './components/FAQStudio';
 import { Footer } from './components/Footer';
@@ -86,8 +86,8 @@ export function App() {
         {/* Pass Dispensary & Everything Included In Every Pass (Unified Layout) */}
         <TicketDispenser onRegisterClick={(pass) => handleOpenRegistration(pass)} />
 
-        {/* Compact Authentic Community Flashback Reel (SCD 2026 Archive) */}
-        <PolaroidFlashbackGallery />
+        {/* SCD 2026 Memories Flashback — local assets, auto-carousel, thumbnail strip */}
+        <MemoriesFlashback />
 
         {/* Venue Blueprint & Embedded Google Maps Visual (Single Hall Reality) */}
         <VenueBlueprint />
