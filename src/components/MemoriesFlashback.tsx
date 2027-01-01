@@ -74,10 +74,10 @@ const slideVariants = {
 
 const captionVariants = {
   hidden: { opacity: 0, y: 14 },
-  visible: {
+  show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, delay: 0.25, ease: 'easeOut' },
+    transition: { duration: 0.4, delay: 0.25, ease: [0.16, 1, 0.3, 1] as number[] },
   },
   exit: { opacity: 0, y: -8, transition: { duration: 0.2 } },
 };
@@ -220,7 +220,7 @@ export const MemoriesFlashback: React.FC = () => {
                 key={current.id + '-cap'}
                 variants={captionVariants}
                 initial="hidden"
-                animate="visible"
+                animate="show"
                 exit="exit"
                 className="absolute bottom-0 left-0 right-0 p-4 sm:p-6"
               >
