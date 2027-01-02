@@ -1,247 +1,129 @@
 @import "tailwindcss";
 
-/* Poster palette: sampled from the AWS Student Community Day Pune poster */
+/* Cloud City Twilight Palette: one plum-tinted neutral ramp + one violet accent */
 @theme inline {
-  --color-ink: #010002;         /* headline black */
-  --color-plum: #3D2C41;        /* body text */
-  --color-dusk: #5C54AA;        /* secondary text, railing shadow */
-  --color-night: #333363;       /* deepest foliage shadow, overlays */
-  --color-brand: #7C4BC9;       /* logo violet */
-  --color-brand-deep: #59239C;  /* "07 FEB" violet */
-  --color-lilac: #B97BF4;       /* hoodie, soft accents */
-  --color-sky: #DED8FD;         /* upper sky */
-  --color-mist: #EAD9FC;        /* main background */
-  --color-blush: #F8CCE6;       /* pink horizon */
-  --color-glow: #FEF3FE;        /* light strips, cards */
+  --color-ink: #160D2A;         /* primary text on light ticket cards */
+  --color-plum: #43355E;        /* secondary text on light ticket cards */
+  --color-dusk: #64577E;        /* muted text on light ticket cards */
+  --color-night: #120C24;       /* deepest twilight surface (header/footer) */
+  --color-sky: #18102E;         /* page background */
+  --color-mist: #18102E;        /* page background alias */
+  --color-surface: #20163B;     /* raised dark surface */
+  --color-blush: #2C1F4A;       /* horizon tint */
+  --color-brand: #7C4BC9;       /* primary brand violet */
+  --color-brand-deep: #59239C;  /* high-contrast violet CTA on light surfaces */
+  --color-lilac: #B97BF4;       /* accent ink/highlight on dark surfaces */
+  --color-glow: #F9F6FD;        /* crisp ticket-paper card surface */
+  --color-paper-muted: #EFEAF7; /* subtle inner step on light cards */
+  --color-sky-ink: #F4EFFC;     /* primary text on dark sky */
+  --color-sky-muted: #C7BEDA;   /* secondary text on dark sky */
+  --color-sky-dim: #9D91B8;     /* muted text/icons on dark sky */
 }
 
 :root {
-  /* Glass and glow tokens in the poster palette */
-  --neon-glow: rgba(124, 75, 201, 0.45);
-  --glass-border: rgba(124, 75, 201, 0.25);
-  --glass-bg: rgba(254, 243, 254, 0.75);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hairline-dark: rgba(244, 239, 252, 0.12);
+  --hairline-light: rgba(22, 13, 42, 0.10);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   body {
     margin: 0;
     padding: 0;
-    background-color: #EAD9FC;
-    color: #010002;
+    background-color: #18102E;
+    color: #F4EFFC;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B97BF4;
+    outline-offset: 2px;
   }
 }
 
-/* Custom Scrollbar from main */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #EAD9FC;
+  background: #120C24;
 }
 ::-webkit-scrollbar-thumb {
-  background: #B97BF4;
-  border-radius: 5px;
+  background: #43355E;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #7C4BC9;
+  background: #59239C;
 }
 
-/* Glassmorphism Classes for the poster theme */
-.glass-panel {
-  background: rgba(254, 243, 254, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(124, 75, 201, 0.25);
-  box-shadow: 0 10px 30px -10px rgba(92, 84, 170, 0.3);
-}
-
-.glass-panel-dark {
-  background: rgba(254, 243, 254, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(124, 75, 201, 0.3);
-  box-shadow: 0 20px 40px -15px rgba(92, 84, 170, 0.35);
-}
-
-.glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.glass-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 35px -10px rgba(124, 75, 201, 0.35), 0 0 20px rgba(185, 123, 244, 0.3);
-  border-color: rgba(124, 75, 201, 0.55);
-}
-
-/* Glow effects in violet, lilac & blush */
-.glow-purple {
-  box-shadow: 0 0 25px rgba(124, 75, 201, 0.45);
-}
-
-.glow-purple-lg {
-  box-shadow: 0 0 45px rgba(124, 75, 201, 0.6), 0 0 20px rgba(185, 123, 244, 0.4);
-}
-
-.glow-blue {
-  box-shadow: 0 0 25px rgba(185, 123, 244, 0.45);
-}
-
-.glow-cyan {
-  box-shadow: 0 0 25px rgba(185, 123, 244, 0.45);
-}
-
-.glow-sky {
-  box-shadow: 0 0 25px rgba(185, 123, 244, 0.55);
-}
-
-.glow-text {
-  text-shadow: 0 0 20px rgba(124, 75, 201, 0.5);
-}
-
-/* Continuous Marquee Animation */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 35s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Subtle Pulse animation */
-@keyframes subtlePulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 25px rgba(124, 75, 201, 0.35);
-  }
-  50% {
-    transform: scale(1.03);
-    box-shadow: 0 0 45px rgba(124, 75, 201, 0.65), 0 0 25px rgba(185, 123, 244, 0.5);
-  }
-}
-
-.pulse-badge {
-  animation: subtlePulse 3s ease-in-out infinite;
-}
-
-/* Ethereal Cyber Grid over Canvas */
+/* Subtle uniform dot texture over canvas */
 .bg-blueprint-grid {
-  background-color: transparent !important;
-  background-image: radial-gradient(rgba(124, 75, 201, 0.14) 1.25px, transparent 1.25px) !important;
-  background-size: 24px 24px;
+  background-color: transparent;
+  background-image: radial-gradient(rgba(199, 190, 218, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .bg-dark-grid {
-  background-color: #EAD9FC;
-  background-image: radial-gradient(rgba(124, 75, 201, 0.15) 1.2px, transparent 1.2px);
-  background-size: 24px 24px;
-}
-
-/* Poster Card & Text Adaptations for Piyush Branch Components */
-.bg-blueprint-grid .bg-white,
-.bg-blueprint-grid .bg-white\/95,
-.bg-blueprint-grid .bg-white\/90 {
-  background-color: rgba(254, 243, 254, 0.85) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-color: rgba(124, 75, 201, 0.28) !important;
-  color: #010002 !important;
-}
-
-.bg-blueprint-grid .text-\[\#260B49\],
-.bg-blueprint-grid .text-\[\#1F0B38\],
-.bg-blueprint-grid .text-purple-950 {
-  color: #010002 !important;
-}
-
-.bg-blueprint-grid .text-purple-900,
-.bg-blueprint-grid .text-purple-800 {
-  color: #59239C !important;
-}
-
-.bg-blueprint-grid .text-purple-950\/80,
-.bg-blueprint-grid .text-purple-950\/75,
-.bg-blueprint-grid .text-purple-800\/80,
-.bg-blueprint-grid .text-purple-700 {
-  color: #3D2C41 !important;
-}
-
-.bg-blueprint-grid .bg-purple-100,
-.bg-blueprint-grid .bg-purple-100\/80 {
-  background-color: rgba(124, 75, 201, 0.18) !important;
-  color: #59239C !important;
-  border-color: rgba(124, 75, 201, 0.35) !important;
-}
-
-.bg-blueprint-grid .border-purple-200,
-.bg-blueprint-grid .border-purple-200\/90,
-.bg-blueprint-grid .border-purple-100 {
-  border-color: rgba(124, 75, 201, 0.25) !important;
-}
-
-.bg-blueprint-grid .border-purple-900\/10 {
-  border-color: rgba(124, 75, 201, 0.2) !important;
+  background-color: #120C24;
+  background-image: radial-gradient(rgba(199, 190, 218, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 @layer utilities {
   .font-anton {
     font-family: 'Anton', sans-serif;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+  .font-gate {
+    font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Scroll Reveal Animations */
+/* Scroll Reveal */
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(32px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-.animate-fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
-.animate-delay-100 { animation-delay: 0.1s; opacity: 0; }
-.animate-delay-200 { animation-delay: 0.2s; opacity: 0; }
-.animate-delay-300 { animation-delay: 0.3s; opacity: 0; }
-
-/* Scroll Reveal � Elements stay visible with zero blank voids */
-.sr-reveal {
-  opacity: 1;
-  transform: translateY(0);
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Cloud City map: sky backdrop, drifting clouds and road lights */
+/* Cloud City map: seamless full-width sky backdrop */
 .city-sky {
-  background: linear-gradient(180deg, #DED8FD 0%, #CFC0F6 30%, #DCC8F8 58%, #F3D1F3 82%, #F8CCE6 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
 }
 
 .city-viewport {
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
 }
 
-/* Keep the whole city on one laptop screen; let it run past the edges on phones.
-   76px is the gutter that main leaves for the social sidebar. */
+/* Keep the whole city visible on laptop screens; let it run slightly wide on phones. */
 .city-stage {
   width: 120%;
 }
 @media (min-width: 640px) {
   .city-stage {
-    width: min(100% - 76px, 1240px, max(720px, 128svh));
+    width: min(100% - 72px, 1240px, max(720px, 128svh));
   }
 }
 
@@ -253,32 +135,71 @@
 .city-cloud {
   position: absolute;
   max-width: none;
-  animation: cityDrift 26s ease-in-out infinite alternate;
+  animation: cityDrift 32s ease-in-out infinite alternate;
 }
 .city-cloud-slow {
-  animation-duration: 38s;
+  animation-duration: 44s;
   animation-direction: alternate-reverse;
 }
 @keyframes cityDrift {
-  from { transform: translateX(-5%); }
-  to { transform: translateX(7%); }
+  from { transform: translateX(-4%); }
+  to { transform: translateX(5%); }
 }
 
 .city-light {
   fill: none;
-  stroke: #FFFFFF;
-  stroke-width: 4;
+  stroke: #F4EFFC;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 5 105;
-  filter: drop-shadow(0 0 4px #B97BF4) drop-shadow(0 0 8px #7C4BC9);
-  animation: cityLight 8s linear infinite;
+  opacity: 0.72;
+  animation: cityLight 9s linear infinite;
 }
 @keyframes cityLight {
   from { stroke-dashoffset: 5; }
   to { stroke-dashoffset: -105; }
 }
 
+/* Perforated boarding-pass notches */
+.ticket-notch-top,
+.ticket-notch-bottom {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #18102E;
+  z-index: 20;
+  pointer-events: none;
+}
+.ticket-notch-top {
+  top: -10px;
+  box-shadow: inset 0 -1px 0 rgba(22, 13, 42, 0.12);
+}
+.ticket-notch-bottom {
+  bottom: -10px;
+  box-shadow: inset 0 1px 0 rgba(22, 13, 42, 0.12);
+}
+
+/* Accessible FAQ accordion height reveal without animating height directly */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+}
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.faq-panel > div {
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .city-cloud { animation: none; }
   .city-light { display: none; }
+  .animate-fade-in-up { animation: none; opacity: 1; transform: none; }
+  .faq-panel { transition: none; }
 }
+
+/* Keep the wide-margin gate full-bleed on all aspect ratios (its safe top/bottom margins prevent cropping the archway) */

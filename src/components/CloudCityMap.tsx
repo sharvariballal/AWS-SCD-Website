@@ -7,7 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { DoorOpen, Mic2, Coffee, Gamepad2, MapPin, Clock, Users, X } from 'lucide-react';
+import { DoorOpen, Mic2, Coffee, Gamepad2, MapPin, X } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
 interface DistrictData {
@@ -18,110 +18,79 @@ interface DistrictData {
   icon: React.FC<{ className?: string }>;
   x: number; // where the pin touches the building, as a % of the artwork width
   y: number; // same, as a % of the artwork height
-  timing: string;
-  capacity: string;
   description: string;
   perks: string[];
-  scheduleSnippet: string[];
   color: string;
 }
 
 const districts: DistrictData[] = [
   {
     id: 'district-keynote',
-    name: 'Keynote & Main Auditorium',
-    shortName: 'Grand Stage',
-    tagline: 'Grand Hall • Keynotes, Architecture deep dives & Firesides',
+    name: 'Keynote Plaza',
+    shortName: 'Keynote Plaza',
+    tagline: 'Keynotes, architecture deep dives, and firesides',
     icon: Mic2,
     x: 50,
     y: 29.2,
-    timing: '09:30 AM - 06:00 PM IST',
-    capacity: '1,000 Seated Builders',
     description:
-      'The central arena of Cloud City featuring inspiring keynotes from AWS Heroes, Principal Solutions Architects, and pioneering student founders.',
+      'The central stage district of Cloud City, where AWS Community Heroes, Solutions Architects, and student speakers take the main stage for technical deep dives.',
     perks: [
-      'Keynotes from AWS Community Heroes & SA Leaders',
-      'Live generative AI & serverless demonstrations',
-      'Exclusive Stage-Front Swag Drops & AMA sessions',
+      'Keynotes from AWS Community Heroes and Solutions Architects',
+      'Live generative AI and serverless architecture demonstrations',
+      'Interactive stage Q&A and AMA sessions',
     ],
-    scheduleSnippet: [
-      '09:30 AM - Opening Keynote: Architecting Next-Gen Cloud',
-      '11:30 AM - Serverless Resiliency at Enterprise Scale',
-      '02:30 PM - GenAI Deep Dive: Multimodal Agents with Bedrock',
-    ],
-    color: '#5C54AA',
+    color: '#59239C',
   },
   {
-    id: 'district-hackathon',
-    name: 'Arcade Alley & Challenge Arena',
-    shortName: 'Arcade Zone',
-    tagline: 'Live Hackathon, Cloud Challenges & Hands-on Terminal Labs',
+    id: 'district-arcade',
+    name: 'Cloud Arcade',
+    shortName: 'Cloud Arcade',
+    tagline: 'Cloud sandboxes, quizzes, and mentor stalls',
     icon: Gamepad2,
     x: 66.6,
     y: 41,
-    timing: '11:00 AM - 05:00 PM IST',
-    capacity: '350 Active Builders',
     description:
-      'The competitive heart of Cloud City where teams battle in live architectural rescue sprints, debugging gauntlets, and AWS Bedrock agent hackathons.',
+      'An interactive tech zone inside Cloud City featuring live AWS demos, cloud challenge booths, and architecture conversations with mentors.',
     perks: [
-      'Bounties, trophies, and AWS cloud credit rewards',
-      'High-speed 1 Gbps wired & Wi-Fi builder tables',
-      'On-floor mentorship from Solutions Architects',
-    ],
-    scheduleSnippet: [
-      '11:00 AM - Hackathon Briefing & Problem Statement Release',
-      '01:30 PM - Sprint Checkpoint 1 & Mentor Review',
-      '04:30 PM - Final Demos & Winner Celebrations',
+      'Hands-on AWS cloud sandboxes and interactive service demos',
+      'Architecture quizzes, cloud puzzles, and challenge stalls',
+      'On-floor mentorship and project reviews with Solutions Architects',
     ],
     color: '#7C4BC9',
   },
   {
     id: 'district-welcome',
-    name: 'Welcome Portal & Swag Dispensary',
-    shortName: 'Check-In Gate',
-    tagline: 'Registration, RFID Badge Ingress & Holographic Swag Vault',
+    name: 'Welcome Gate',
+    shortName: 'Welcome Gate',
+    tagline: 'QR pass check-in and attendee badging',
     icon: DoorOpen,
     x: 50,
     y: 65,
-    timing: '08:30 AM - 10:30 AM IST',
-    capacity: 'Continuous Flow',
     description:
-      'The gateway to Cloud City. Scan your QR pass, claim your physical builder kit (heavyweight cotton tee, holographic sticker pack, smart badge).',
+      'Your arrival gateway into Cloud City. Scan your digital pass to verify entry, pick up your event badge, and collect your builder swag kit at the end of the event.',
     perks: [
-      'Zero-wait QR code check-in & badge dispensing',
-      'Heavyweight cotton Cloud City 2027 tee & stickers',
-      'Direct bag-drop cloakroom & helpdesk support',
+      'Fast QR code check-in and attendee badge pickup at entry',
+      'On-site registration helpdesk and volunteer wayfinding',
+      'Official Cloud City builder swag kit distributed at closing',
     ],
-    scheduleSnippet: [
-      '08:30 AM - Gates & Welcome Lounge Open',
-      '09:00 AM - Morning Breakfast & Builder Networking',
-      '10:30 AM - Check-in Closes for Main Keynote',
-    ],
-    color: '#59239C',
+    color: '#43355E',
   },
   {
     id: 'district-cafe',
-    name: 'Compute Café & Dining Concourse',
-    shortName: 'Dining Hall',
-    tagline: 'Multi-course Buffet Lunch, Artisanal High-Tea & Networking',
+    name: 'Dining Commons',
+    shortName: 'Dining Commons',
+    tagline: 'Complimentary lunch and community networking',
     icon: Coffee,
     x: 16,
     y: 42.6,
-    timing: '08:30 AM - 05:30 PM IST',
-    capacity: 'Full Summit Catering',
     description:
-      'All passes include complete summit hospitality: welcome South Indian breakfast, lavish buffet lunch at Dakkhan Banquet Hall, and high-tea coffee sessions.',
+      'Step away from the sessions to recharge over a complimentary lunch break and connect with fellow student builders and speakers before the afternoon track.',
     perks: [
-      'Hot South Indian morning breakfast spread',
-      'Lavish multi-course banquet buffet lunch',
-      'All-day artisanal coffee & Masala Chai breaks',
+      'Complimentary lunch break included with every summit pass',
+      'Relaxed open seating to take a breather between talks',
+      'Casual networking tables with speakers and community peers',
     ],
-    scheduleSnippet: [
-      '08:30 AM - Morning Welcome Breakfast & Filter Coffee',
-      '01:00 PM - Multi-Course Banquet Buffet Lunch',
-      '04:30 PM - High-Tea & Sundown Snack Concourse',
-    ],
-    color: '#333363',
+    color: '#2C1F4A',
   },
 ];
 
@@ -158,44 +127,27 @@ const DistrictPanel: React.FC<DistrictPanelProps> = ({ district, onClose }) => {
       <div className="flex items-start justify-between gap-4">
         <div
           style={{ backgroundColor: district.color }}
-          className="w-11 h-11 rounded-full flex items-center justify-center text-glow shrink-0"
+          className="w-10 h-10 rounded-xl flex items-center justify-center text-glow shrink-0"
         >
           <Icon className="w-5 h-5" />
         </div>
         <button
           onClick={onClose}
           aria-label="Close district details"
-          className="w-10 h-10 -mr-2 -mt-1 rounded-full text-plum hover:text-brand-deep hover:bg-lilac/20 flex items-center justify-center transition-colors cursor-pointer"
+          className="w-9 h-9 -mr-1 -mt-1 rounded-lg text-plum hover:text-ink hover:bg-paper-muted flex items-center justify-center transition-colors duration-150 cursor-pointer"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" strokeWidth={1.5} />
         </button>
       </div>
 
-      <h3 className="font-anton text-2xl sm:text-3xl text-ink leading-tight mt-4">{district.name}</h3>
-      <p className="text-sm font-semibold text-brand-deep mt-1.5">{district.tagline}</p>
+      <h3 className="font-anton text-3xl text-ink leading-tight mt-4">{district.name}</h3>
+      <p className="text-sm font-medium text-brand-deep mt-1.5">{district.tagline}</p>
       <p className="text-sm text-plum leading-relaxed mt-4">{district.description}</p>
 
-      <dl className="mt-5 space-y-2 text-sm">
-        <div className="flex items-center gap-2.5">
-          <dt>
-            <Clock className="w-4 h-4 text-brand" aria-hidden="true" />
-            <span className="sr-only">Hours</span>
-          </dt>
-          <dd className="font-semibold text-ink">{district.timing}</dd>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <dt>
-            <Users className="w-4 h-4 text-brand" aria-hidden="true" />
-            <span className="sr-only">Format</span>
-          </dt>
-          <dd className="font-semibold text-ink">{district.capacity}</dd>
-        </div>
-      </dl>
-
-      <ul className="mt-5 pt-5 border-t border-brand/20 space-y-2.5 text-sm text-plum">
+      <ul className="mt-5 pt-5 border-t border-ink/10 space-y-2.5 text-sm text-plum">
         {district.perks.map((perk) => (
           <li key={perk} className="flex gap-2.5 leading-snug">
-            <span className="w-1.5 h-1.5 mt-1.5 rounded-full bg-brand shrink-0" />
+            <span className="w-1.5 h-1.5 mt-2 rounded-full bg-brand shrink-0" />
             {perk}
           </li>
         ))}
@@ -203,15 +155,15 @@ const DistrictPanel: React.FC<DistrictPanelProps> = ({ district, onClose }) => {
 
       <div className="mt-6 flex items-center justify-between gap-3">
         <span className="text-xs text-dusk flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-brand shrink-0" />
+          <MapPin className="w-3.5 h-3.5 text-dusk shrink-0" strokeWidth={1.5} />
           Dakkhan Banquet Hall, Pune
         </span>
         <a
           href="#ticket-dispenser"
           onClick={onClose}
-          className="px-4 py-2.5 rounded-xl bg-brand-deep hover:bg-brand text-glow font-bold text-sm whitespace-nowrap transition-colors"
+          className="h-9 px-4 inline-flex items-center rounded-lg bg-brand-deep hover:bg-brand text-glow font-medium text-sm whitespace-nowrap transition-colors duration-150"
         >
-          Reserve Pass
+          Reserve pass
         </a>
       </div>
     </>
@@ -274,31 +226,41 @@ export const CloudCityMap: React.FC = () => {
     : { scale: 1, x: '0%', y: '0%' };
   const flight = reduceMotion
     ? { duration: 0 }
-    : { duration: 1.1, ease: [0.3, 0, 0.15, 1] as [number, number, number, number] };
+    : { duration: 0.9, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] };
 
   return (
     <section
       id="city-interactive-map"
       onPointerMove={handlePointerMove}
-      className="relative scroll-mt-8 pt-20 pb-12 sm:pb-16"
+      className="relative scroll-mt-16 pt-20 pb-16 sm:pb-24 bg-blueprint-grid"
     >
-      {/* Sky behind the city: runs edge to edge, under the social sidebar gutter too */}
+      {/* Full-width panoramic lavender cloud sky behind the city */}
       <div
         aria-hidden="true"
-        className="city-sky absolute inset-y-0 left-0 right-0 sm:-right-[76px] overflow-hidden pointer-events-none"
+        className="city-sky absolute inset-0 sm:-right-[72px] overflow-hidden pointer-events-none"
       >
-        <img src="/clouds/cloud-3.webp" alt="" className="city-cloud w-[46%] -left-[12%] top-[16%] opacity-80" />
-        <img src="/clouds/cloud-2.webp" alt="" className="city-cloud city-cloud-slow w-[44%] -right-[10%] top-[12%] opacity-80" />
-        <img src="/clouds/cloud-1.webp" alt="" className="city-cloud city-cloud-slow w-[42%] -left-[14%] top-[52%] opacity-70" />
-        <img src="/clouds/cloud-3.webp" alt="" className="city-cloud w-[50%] -right-[16%] top-[56%] opacity-90" />
+        <img
+          src="/posters/cloud-city-panorama-bg.jpg"
+          alt=""
+          draggable={false}
+          className="absolute inset-0 w-full h-full object-cover object-[50%_58%] brightness-[1.08] contrast-[0.96] opacity-95"
+        />
+        {/* Soft top & bottom fade into the site's twilight plum sky */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #18102E 0%, rgba(24,16,46,0.55) 14%, rgba(24,16,46,0) 32%, rgba(24,16,46,0) 76%, rgba(24,16,46,0.6) 90%, #18102E 100%)',
+          }}
+        />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
-          CLOUD CITY <span className="text-brand">DISTRICT</span> MAP
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="font-anton text-4xl sm:text-5xl text-sky-ink tracking-[-0.01em] leading-[1.08]">
+          Explore <span className="text-lilac">Cloud City</span> districts
         </h2>
-        <p className="text-sm sm:text-base text-plum mt-2 max-w-md">
-          Four districts, one day. Pick a building to fly in and see what happens there.
+        <p className="text-sm sm:text-base text-sky-muted mt-3 max-w-lg">
+          Four dedicated zones inside Dakkhan Banquet Hall. Select a pin to zoom in and see what awaits
         </p>
       </div>
 
@@ -306,9 +268,9 @@ export const CloudCityMap: React.FC = () => {
         {/* Camera viewport */}
         <div
           onClick={() => selected && closeDistrict()}
-          className="city-viewport relative sm:-mr-[76px] overflow-hidden select-none"
+          className="city-viewport relative sm:-mr-[72px] overflow-hidden select-none"
         >
-          <div className="city-stage relative left-1/2 sm:left-[calc(50%-38px)] -translate-x-1/2 aspect-[1156/864]">
+          <div className="city-stage relative left-1/2 sm:left-[calc(50%-36px)] -translate-x-1/2 aspect-[1156/864]">
             <motion.div style={{ x: cityX, y: cityY }} className="absolute inset-0">
               <motion.div
                 initial={false}
@@ -319,17 +281,29 @@ export const CloudCityMap: React.FC = () => {
               >
                 <img
                   src="/posters/cloud-city-map.webp"
-                  alt="Illustrated map of Cloud City, a lavender city floating above the clouds"
+                  alt="Illustrated map of Cloud City floating above the clouds"
                   width={2312}
                   height={1728}
                   loading="lazy"
                   draggable={false}
+                  style={{
+                    WebkitMaskImage:
+                      'radial-gradient(ellipse 46% 52% at 50% 50%, #000 66%, rgba(0,0,0,0.65) 80%, transparent 96%)',
+                    maskImage:
+                      'radial-gradient(ellipse 46% 52% at 50% 50%, #000 66%, rgba(0,0,0,0.65) 80%, transparent 96%)',
+                  }}
                   className="absolute inset-0 w-full h-full pointer-events-none"
                 />
 
                 <svg
                   viewBox="0 0 1156 864"
                   aria-hidden="true"
+                  style={{
+                    WebkitMaskImage:
+                      'radial-gradient(ellipse 46% 52% at 50% 50%, #000 66%, rgba(0,0,0,0.65) 80%, transparent 96%)',
+                    maskImage:
+                      'radial-gradient(ellipse 46% 52% at 50% 50%, #000 66%, rgba(0,0,0,0.65) 80%, transparent 96%)',
+                  }}
                   className="absolute inset-0 w-full h-full pointer-events-none"
                 >
                   {LIGHT_PATHS.map(({ d, duration, delay }) => (
@@ -349,7 +323,7 @@ export const CloudCityMap: React.FC = () => {
                   style={{
                     opacity: selected ? 1 : 0,
                     background: selected
-                      ? `radial-gradient(circle at ${selected.x}% ${selected.y + 6}%, transparent 12%, rgba(51,51,99,0.5) 34%)`
+                      ? `radial-gradient(circle at ${selected.x}% ${selected.y + 6}%, transparent 12%, rgba(22,14,43,0.6) 34%)`
                       : undefined,
                   }}
                   className="city-dusk absolute inset-0 pointer-events-none transition-opacity duration-700"
@@ -377,19 +351,19 @@ export const CloudCityMap: React.FC = () => {
                         className="group absolute bottom-0 left-0 -translate-x-1/2 flex flex-col items-center cursor-pointer outline-none"
                       >
                         <span
-                          className={`flex items-center gap-2 h-10 px-1.5 lg:pr-4 rounded-full border-2 whitespace-nowrap shadow-[0_6px_18px_rgba(51,51,99,0.35)] transition-colors group-focus-visible:ring-4 group-focus-visible:ring-brand/50 ${
+                          className={`flex items-center gap-2 h-10 px-1.5 lg:pr-4 rounded-xl border whitespace-nowrap shadow-[0_8px_20px_rgba(12,6,30,0.35)] transition-colors duration-150 group-focus-visible:outline-2 group-focus-visible:outline-lilac ${
                             isSelected
-                              ? 'bg-brand-deep border-glow text-glow'
-                              : 'bg-glow border-glow text-ink group-hover:bg-brand-deep group-hover:text-glow'
+                              ? 'bg-brand-deep border-glow/80 text-glow'
+                              : 'bg-glow border-ink/10 text-ink group-hover:bg-brand-deep group-hover:text-glow'
                           }`}
                         >
                           <span
                             style={{ backgroundColor: district.color }}
-                            className="w-7 h-7 rounded-full flex items-center justify-center text-glow"
+                            className="w-7 h-7 rounded-lg flex items-center justify-center text-glow"
                           >
                             <Icon className="w-4 h-4" />
                           </span>
-                          <span className="hidden lg:inline text-sm font-bold">{district.shortName}</span>
+                          <span className="hidden lg:inline text-sm font-medium">{district.shortName}</span>
                         </span>
                         <span className="w-0.5 h-4 lg:h-6 bg-glow" />
                         <span className="w-2.5 h-2.5 -mb-1 rounded-full bg-glow ring-2 ring-brand-deep" />
@@ -401,20 +375,20 @@ export const CloudCityMap: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Clouds between the viewer and the city */}
+          {/* Gentle mist clouds drifting in the lower foreground */}
           <motion.div
             aria-hidden="true"
             style={{ x: cloudX, y: cloudY }}
             className="absolute inset-0 pointer-events-none"
           >
-            <img src="/clouds/cloud-3.webp" alt="" className="city-cloud w-[44%] left-[-8%] bottom-[-7%]" />
-            <img src="/clouds/cloud-2.webp" alt="" className="city-cloud city-cloud-slow w-[40%] left-[30%] bottom-[-7%]" />
-            <img src="/clouds/cloud-3.webp" alt="" className="city-cloud city-cloud-slow w-[46%] right-[-8%] bottom-[-9%]" />
+            <img src="/clouds/cloud-3.webp" alt="" className="city-cloud w-[44%] left-[-8%] bottom-[-8%] opacity-40" />
+            <img src="/clouds/cloud-2.webp" alt="" className="city-cloud city-cloud-slow w-[40%] left-[30%] bottom-[-8%] opacity-35" />
+            <img src="/clouds/cloud-3.webp" alt="" className="city-cloud city-cloud-slow w-[46%] right-[-8%] bottom-[-10%] opacity-40" />
           </motion.div>
         </div>
 
         {/* Phone and tablet: name every district, since the pins there are icons only */}
-        <div className="lg:hidden grid grid-cols-2 gap-2 px-4 sm:px-6 mt-2">
+        <div className="lg:hidden grid grid-cols-2 gap-2 px-4 sm:px-6 mt-4">
           {districts.map((district) => {
             const Icon = district.icon;
             const isSelected = selected?.id === district.id;
@@ -423,18 +397,18 @@ export const CloudCityMap: React.FC = () => {
                 key={district.id}
                 onClick={(e) => openDistrict(district, e.currentTarget)}
                 aria-expanded={isSelected}
-                className={`min-h-12 px-3 rounded-full flex items-center gap-2.5 text-sm font-bold cursor-pointer ${
+                className={`h-11 px-3 rounded-xl flex items-center gap-2 text-sm font-medium cursor-pointer transition-colors duration-150 ${
                   isSelected ? 'bg-brand-deep text-glow' : 'bg-glow text-ink'
                 }`}
               >
-                <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-glow' : 'text-brand'}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-glow' : 'text-brand-deep'}`} />
                 {district.shortName}
               </button>
             );
           })}
         </div>
 
-        <div className="lg:absolute lg:inset-0 lg:pointer-events-none max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:flex lg:items-center">
+        <div className="lg:absolute lg:inset-0 lg:pointer-events-none max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 lg:flex lg:items-center">
           <AnimatePresence mode="wait" initial={false}>
             {selected && (
               <motion.div
@@ -443,11 +417,11 @@ export const CloudCityMap: React.FC = () => {
                 tabIndex={-1}
                 role="region"
                 aria-label={selected.name}
-                initial={{ opacity: 0, x: isDesktop && !reduceMotion ? -32 : 0 }}
+                initial={{ opacity: 0, x: isDesktop && !reduceMotion ? -20 : 0 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.4, delay: isDesktop && !reduceMotion ? 0.25 : 0 }}
-                className="mt-4 lg:mt-0 w-full lg:w-[400px] lg:max-h-full overflow-y-auto pointer-events-auto rounded-3xl bg-glow border border-brand/20 p-6 shadow-[0_24px_60px_rgba(51,51,99,0.35)] outline-none"
+                exit={{ opacity: 0, transition: { duration: 0.14 } }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1], delay: isDesktop && !reduceMotion ? 0.2 : 0 }}
+                className="mt-4 lg:mt-0 w-full lg:w-[384px] lg:max-h-full overflow-y-auto pointer-events-auto rounded-2xl bg-glow border border-ink/10 p-6 shadow-[0_16px_40px_rgba(8,4,20,0.45)] outline-none"
               >
                 <DistrictPanel district={selected} onClose={closeDistrict} />
               </motion.div>

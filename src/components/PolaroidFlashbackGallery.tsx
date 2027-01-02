@@ -1,126 +1,160 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { playSound } from '../utils/audio';
-import { useScrollReveal } from '../hooks/useScrollReveal';
 
-export interface FlashbackPhoto {
+interface MemoryPhoto {
   id: string;
-  title: string;
+  alt: string;
   caption: string;
-  tag: string;
-  date: string;
   url: string;
-  stat: string;
 }
 
-const flashbackPhotos: FlashbackPhoto[] = [
+const flashbackPhotos: MemoryPhoto[] = [
   {
     id: 'photo-1',
-    title: '1,000+ Students Packed Main Stage',
-    caption: 'Opening keynote kick-off with AWS community leaders and student builders across Maharashtra.',
-    tag: 'KEYNOTE ARENA',
-    date: '07 Feb 2026',
+    alt: 'Student developers gathered at the main stage crowd',
+    caption: 'Keynote Plaza crowd',
     url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=80',
-    stat: '1,000+ Builders',
   },
   {
     id: 'photo-2',
-    title: 'Live Architecture & Bedrock Sprint',
-    caption: 'Students deployed real production generative AI pipelines on AWS in under 90 minutes.',
-    tag: 'HANDS-ON WORKSHOPS',
-    date: '07 Feb 2026',
+    alt: 'Technical community session on stage',
+    caption: 'Technical stage session',
     url: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1400&q=80',
-    stat: '100% Hands-on',
   },
   {
     id: 'photo-3',
-    title: 'AWS Solutions Architects Mentorship',
-    caption: '1-on-1 architecture reviews and career guidance from principal engineers and community heroes.',
-    tag: 'MENTORSHIP',
-    date: '07 Feb 2026',
+    alt: 'Student builders collaborating during sessions',
+    caption: 'Builder table discussions',
     url: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=80',
-    stat: '20+ Mentors',
   },
   {
     id: 'photo-4',
-    title: 'Swag Kits & Community Celebrations',
-    caption: 'Official heavyweight event tees, stickers, breakfast, and buffet lunch for all attendees.',
-    tag: 'BUILDER SWAG',
-    date: '07 Feb 2026',
+    alt: 'Community builders networking together',
+    caption: 'Community hallway track',
     url: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1400&q=80',
-    stat: '100% Meals & Kits',
   },
 ];
 
-export const PolaroidFlashbackGallery: React.FC = () => {
+/* Twilight violet & paper airmail border matching the Cloud City palette */
+const airmailStripeStyle = {
+  backgroundImage:
+    'repeating-linear-gradient(-45deg, #59239C 0px, #59239C 12px, #F9F6FD 12px, #F9F6FD 22px, #9D91B8 22px, #9D91B8 34px, #F9F6FD 34px, #F9F6FD 44px)',
+};
+
+export function PolaroidFlashbackGallery() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const headerRef = useScrollReveal();
-  const galleryRef = useScrollReveal();
 
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % flashbackPhotos.length);
-    }, 3500);
+    }, 4200);
     return () => clearInterval(timer);
-  }, [currentIndex]);
+  }, []);
 
   const activePhoto = flashbackPhotos[currentIndex];
+  const padIndex = (n: number) => String(n + 1).padStart(2, '0');
 
   return (
-    <section id="community-memories" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
-      <div className="max-w-5xl mx-auto">
-
-        {/* Section Header */}
-        <div ref={headerRef} className="sr-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
-              COMMUNITY SCALE &amp; <span className="text-brand">MEMORIES</span>
+    <section
+      id="community-memories"
+      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-blueprint-grid"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="space-y-2">
+            <h2 className="font-anton text-4xl sm:text-5xl text-sky-ink tracking-[-0.01em] leading-[1.08]">
+              Moments from Cloud City
             </h2>
+            <p className="text-sm sm:text-base text-sky-muted">
+              Snapshots from previous AWS Student Community Day gatherings in Pune
+            </p>
           </div>
 
-          <div className="text-xs font-mono text-dusk">
-            {currentIndex + 1} of {flashbackPhotos.length}
-          </div>
+          <span className="text-xs font-mono text-sky-dim tabular self-start sm:self-end shrink-0">
+            {padIndex(currentIndex)} / {padIndex(flashbackPhotos.length - 1)}
+          </span>
         </div>
 
-        {/* Clean Modern Cinematic Photo Card */}
-        <div ref={galleryRef} className="sr-reveal relative rounded-3xl overflow-hidden bg-glow/90 border border-brand/20 shadow-[0_20px_50px_rgba(92,84,170,0.25)] backdrop-blur-xl">
+        {/* Auto-scrolling Vintage Postcard in twilight violet/paper palette */}
+        <div className="rounded-2xl bg-glow border border-white/15 overflow-hidden shadow-[0_16px_40px_rgba(8,4,20,0.45)]">
+          {/* Top diagonal twilight-violet airmail stripe */}
+          <div className="h-2.5 w-full" style={airmailStripeStyle} aria-hidden="true" />
 
-          {/* Main Visual */}
-          <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-black">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={activePhoto.id}
-                src={activePhoto.url}
-                alt={activePhoto.title}
-                initial={{ opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.25 }}
-                className="w-full h-full object-cover"
-              />
-            </AnimatePresence>
+          <div className="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch bg-glow">
+            {/* Left: Seamless overlapping crossfade photo frame */}
+            <div className="md:col-span-7 relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-ink/10 bg-night">
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={activePhoto.id}
+                  src={activePhoto.url}
+                  alt={activePhoto.alt}
+                  initial={{ opacity: 0, scale: 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              </AnimatePresence>
+            </div>
+
+            {/* Right: Divided postcard address & stamp face */}
+            <div className="md:col-span-5 md:border-l md:border-dashed md:border-ink/20 md:pl-6 flex flex-col justify-between py-1">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-xs font-mono text-brand-deep block">Postcard</span>
+                  <span className="text-xs font-mono text-dusk block mt-1">AWS SCD Pune</span>
+                </div>
+
+                {/* Circular postmark + postage stamp in brand violet */}
+                <div className="flex items-center gap-2 shrink-0">
+                  <svg
+                    viewBox="0 0 64 40"
+                    aria-hidden="true"
+                    className="w-12 h-8 text-dusk/60"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                  >
+                    <circle cx="18" cy="20" r="13" />
+                    <path d="M31 12 Q38 9 45 12 T59 12" />
+                    <path d="M31 20 Q38 17 45 20 T59 20" />
+                    <path d="M31 28 Q38 25 45 28 T59 28" />
+                  </svg>
+
+                  <div className="w-12 h-14 rounded-sm border border-brand-deep/60 p-1 bg-paper-muted flex items-center justify-center shrink-0">
+                    <div className="w-full h-full border border-dashed border-brand-deep/50 flex flex-col items-center justify-center text-[11px] font-mono text-brand-deep leading-tight tabular">
+                      <span>20</span>
+                      <span>27</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Ruled address lines */}
+              <div className="mt-8 space-y-3 text-sm text-plum">
+                <div className="border-b border-ink/15 pb-2 flex items-center justify-between gap-2">
+                  <span className="font-medium text-ink">{activePhoto.caption}</span>
+                  <span className="text-xs font-mono text-brand-deep tabular">
+                    #{padIndex(currentIndex)}
+                  </span>
+                </div>
+                <div className="border-b border-ink/12 pb-2 text-xs font-mono text-dusk">
+                  Dakkhan Banquet Hall
+                </div>
+                <div className="border-b border-ink/12 pb-2 text-xs font-mono text-dusk">
+                  AWS Student Builder Group · PICT
+                </div>
+                <div className="border-b border-ink/12 pb-2 text-xs font-mono text-dusk">
+                  Pune, Maharashtra
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Dot Indicators */}
-          <div className="p-3 bg-glow/80 border-t border-brand/20 flex items-center justify-center gap-2">
-            {flashbackPhotos.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => {
-                  playSound('click');
-                  setCurrentIndex(i);
-                }}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${currentIndex === i ? 'w-6 bg-brand shadow-[0_0_8px_#B97BF4]' : 'w-2 bg-lilac/50 hover:bg-lilac'
-                  }`}
-                aria-label={`Go to photo ${i + 1}`}
-              />
-            ))}
-          </div>
-
+          {/* Bottom diagonal twilight-violet airmail stripe */}
+          <div className="h-2.5 w-full" style={airmailStripeStyle} aria-hidden="true" />
         </div>
-
       </div>
     </section>
   );
-};
+}

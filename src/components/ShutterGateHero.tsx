@@ -1,5 +1,5 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { ChevronDown, Loader2, ArrowRight } from 'lucide-react';
+import React, { useRef, useEffect, useCallback, useState } from 'react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
 interface ShutterGateHeroProps {
@@ -8,56 +8,63 @@ interface ShutterGateHeroProps {
   onReplay?: () => void;
 }
 
-const TOTAL_FRAMES = 141;
+const TOTAL_FRAMES = 144;
+const FRAME_BASE = '/assets/gate-frames-v2/frame_';
+const GATE_POSTER_SRC = '/assets/cloud-city-gate-wide.jpg';
+
+const frameUrl = (index: number) =>
+  `${FRAME_BASE}${String(index + 1).padStart(3, '0')}.webp`;
 
 export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
   isUnlocked,
   onUnlock,
 }) => {
+  const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
-  const loadedFramesRef = useRef<boolean[]>(new Array(TOTAL_FRAMES).fill(false));
-  const [isFirstFrameLoaded, setIsFirstFrameLoaded] = useState(false);
-  const [loadProgress, setLoadProgress] = useState(0);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const promptRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
-  // Virtual progress tracking (0.0 to 1.0)
+  const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
+  const loadedRef = useRef<boolean[]>(new Array(TOTAL_FRAMES).fill(false));
+  const [firstFrameReady, setFirstFrameReady] = useState(false);
+
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
-  const currentFrameIdxRef = useRef(0);
+  const lastDrawnFrameRef = useRef(-1);
+  const autoOpeningRef = useRef(false);
   const rafIdRef = useRef<number | null>(null);
+  const unlockedRef = useRef(isUnlocked);
 
-  // React state for reactive UI elements
-  const [displayProgress, setDisplayProgress] = useState(0);
-  const [textOpacity, setTextOpacity] = useState(1);
-  const [portalOpacity, setPortalOpacity] = useState(1);
-  const [portalScale, setPortalScale] = useState(1);
+  useEffect(() => {
+    unlockedRef.current = isUnlocked;
+  }, [isUnlocked]);
 
-  // Helper to draw an image onto the canvas with high-quality cover scaling
-  const renderFrameToCanvas = useCallback((frameIdx: number) => {
+  // Draw target frame with cover scaling and slight top-anchored crop to keep the bottom corner clean
+  const drawFrame = useCallback((frameIdx: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
-    // Pick target image, or fallback to closest loaded image
-    let img: HTMLImageElement | undefined = imagesRef.current[frameIdx];
-    if (!img || !img.complete || !loadedFramesRef.current[frameIdx]) {
-      // Find nearest loaded frame
+    let img = imagesRef.current[frameIdx];
+    if (!img || !loadedRef.current[frameIdx]) {
+      // Nearest loaded fallback so scrubbing never blanks or stalls
       for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
         const left = frameIdx - offset;
         const right = frameIdx + offset;
-        if (left >= 0 && loadedFramesRef.current[left] && imagesRef.current[left]?.complete) {
+        if (left >= 0 && loadedRef.current[left] && imagesRef.current[left]) {
           img = imagesRef.current[left];
           break;
         }
-        if (right < TOTAL_FRAMES && loadedFramesRef.current[right] && imagesRef.current[right]?.complete) {
+        if (right < TOTAL_FRAMES && loadedRef.current[right] && imagesRef.current[right]) {
           img = imagesRef.current[right];
           break;
         }
       }
     }
 
-    if (!img || !img.complete || img.naturalWidth === 0) return;
+    if (!img || !img.naturalWidth) return;
 
     const cw = canvas.width;
     const ch = canvas.height;
@@ -71,7 +78,7 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
 
     if (canvasRatio > imgRatio) {
       drawH = cw / imgRatio;
-      drawY = (ch - drawH) / 2;
+      drawY = (ch - drawH) * 0.42; // keeps full archway + sky centered nicely
     } else {
       drawW = ch * imgRatio;
       drawX = (cw - drawW) / 2;
@@ -79,178 +86,198 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
 
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.clearRect(0, 0, cw, ch);
     ctx.drawImage(img, drawX, drawY, drawW, drawH);
   }, []);
 
-  // Resize canvas to window inner dimensions with high-DPI scaling
-  const handleResize = useCallback(() => {
+  const resizeCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(window.innerWidth * dpr);
     canvas.height = Math.round(window.innerHeight * dpr);
-    renderFrameToCanvas(currentFrameIdxRef.current);
-  }, [renderFrameToCanvas]);
+    const frameIdx = Math.max(0, lastDrawnFrameRef.current);
+    drawFrame(frameIdx);
+  }, [drawFrame]);
 
-  // Preload frames sequentially / in parallel
+  // Preload frame 0 immediately, then decode remaining frames in parallel batches
   useEffect(() => {
-    let isCancelled = false;
-    let loadedCount = 0;
-    const images: HTMLImageElement[] = new Array(TOTAL_FRAMES);
+    let cancelled = false;
 
-    const checkLoaded = (idx: number) => {
-      if (isCancelled) return;
-      loadedFramesRef.current[idx] = true;
-      loadedCount++;
-      setLoadProgress(Math.round((loadedCount / TOTAL_FRAMES) * 100));
+    const loadOne = (idx: number): Promise<void> =>
+      new Promise((resolve) => {
+        if (cancelled) return resolve();
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = frameUrl(idx);
+        const finish = () => {
+          if (cancelled) return resolve();
+          imagesRef.current[idx] = img;
+          loadedRef.current[idx] = true;
+          if (idx === 0) {
+            setFirstFrameReady(true);
+            resizeCanvas();
+            lastDrawnFrameRef.current = 0;
+            drawFrame(0);
+          }
+          resolve();
+        };
+        img.onload = () => {
+          if (typeof img.decode === 'function') {
+            img.decode().then(finish).catch(finish);
+          } else {
+            finish();
+          }
+        };
+        img.onerror = () => resolve();
+      });
 
-      if (idx === 0) {
-        setIsFirstFrameLoaded(true);
-        handleResize();
+    const preloadAll = async () => {
+      await loadOne(0);
+      const batchSize = 12;
+      for (let start = 1; start < TOTAL_FRAMES; start += batchSize) {
+        if (cancelled) break;
+        const batch: Promise<void>[] = [];
+        for (let i = start; i < Math.min(start + batchSize, TOTAL_FRAMES); i++) {
+          batch.push(loadOne(i));
+        }
+        await Promise.all(batch);
       }
     };
 
-    // 1. Prioritize loading frame 0 immediately
-    const f0 = new Image();
-    f0.src = '/assets/gate-frames/frame_000.webp';
-    f0.onload = () => checkLoaded(0);
-    images[0] = f0;
-
-    // 2. Load remaining frames in batches
-    for (let i = 1; i < TOTAL_FRAMES; i++) {
-      const img = new Image();
-      img.src = `/assets/gate-frames/frame_${i.toString().padStart(3, '0')}.webp`;
-      img.onload = () => checkLoaded(i);
-      images[i] = img;
-    }
-
-    imagesRef.current = images;
-
-    window.addEventListener('resize', handleResize);
-    handleResize();
+    preloadAll();
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
     return () => {
-      isCancelled = true;
-      window.removeEventListener('resize', handleResize);
+      cancelled = true;
+      window.removeEventListener('resize', resizeCanvas);
     };
-  }, [handleResize]);
+  }, [drawFrame, resizeCanvas]);
 
-  const updateScrubRef = useRef<() => void>(() => { });
+  // Apply progress directly to DOM & canvas (zero React re-renders per frame)
+  const applyProgress = useCallback(
+    (p: number) => {
+      const clamped = Math.min(Math.max(p, 0), 1);
 
-  // Main animation / scrub loop
-  const updateScrub = useCallback(() => {
-    // Silky lerp interpolation for 60fps responsiveness
-    const diff = targetProgressRef.current - currentProgressRef.current;
-    currentProgressRef.current += diff * 0.14;
+      // Map [0..0.92] across all 144 crisp frames
+      const frameProgress = Math.min(clamped / 0.92, 1);
+      const targetFrame = Math.min(
+        Math.round(frameProgress * (TOTAL_FRAMES - 1)),
+        TOTAL_FRAMES - 1
+      );
 
-    const p = Math.min(Math.max(currentProgressRef.current, 0), 1);
-    setDisplayProgress(p);
+      if (targetFrame !== lastDrawnFrameRef.current) {
+        lastDrawnFrameRef.current = targetFrame;
+        drawFrame(targetFrame);
+      }
 
-    // 1. Text Opacity: Fade out "Welcome to Cloud City" during initial scroll (0.0 to 0.18)
-    if (p <= 0.18) {
-      setTextOpacity(Math.max(0, 1 - p / 0.18));
-    } else {
-      setTextOpacity(0);
-    }
+      // Smooth cross-fade directly from starry night frames into the Cloud City hero
+      const fadeT = Math.max(0, (clamped - 0.7) / 0.27);
+      const containerOpacity = Math.max(0, 1 - fadeT * fadeT);
 
-    // 2. Gate Frame Sequencing:
-    // From 0.0 to 0.86, smoothly cycle through all 141 frames so the doors open 100% all the way
-    let targetFrame = 0;
-    if (p <= 0.86) {
-      targetFrame = Math.min(Math.floor((p / 0.86) * (TOTAL_FRAMES - 1)), TOTAL_FRAMES - 1);
-    } else {
-      // Gates are fully parted off-screen, hold on final frame
-      targetFrame = TOTAL_FRAMES - 1;
-    }
+      // Title & prompt fade cleanly during initial scroll
+      const copyOpacity = Math.max(0, 1 - clamped / 0.18);
+      const copyShiftY = -Math.min(clamped / 0.18, 1) * 12;
 
-    if (targetFrame !== currentFrameIdxRef.current) {
-      currentFrameIdxRef.current = targetFrame;
-      renderFrameToCanvas(targetFrame);
-    }
+      if (copyRef.current) {
+        copyRef.current.style.opacity = `${copyOpacity}`;
+        copyRef.current.style.transform = `translate3d(0, ${copyShiftY}px, 0)`;
+        copyRef.current.style.pointerEvents = copyOpacity > 0.08 ? 'auto' : 'none';
+      }
+      if (promptRef.current) {
+        promptRef.current.style.opacity = `${copyOpacity}`;
+        promptRef.current.style.pointerEvents = copyOpacity > 0.08 ? 'auto' : 'none';
+      }
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${clamped})`;
+      }
+      if (rootRef.current) {
+        rootRef.current.style.opacity = `${containerOpacity}`;
+      }
+    },
+    [drawFrame]
+  );
 
-    // 3. Seamless Dissolve to Homepage (0.86 to 1.0):
-    // Smooth camera scale and dissolve as user flies through the open portal
-    if (p >= 0.86) {
-      const transProgress = (p - 0.86) / 0.14; // 0 to 1
-      setPortalOpacity(Math.max(0, 1 - transProgress));
-      setPortalScale(1 + transProgress * 0.15);
-    } else {
-      setPortalOpacity(1);
-      setPortalScale(1);
-    }
-
-    // 4. Complete entrance when fully through
-    if (p >= 0.985 && !isUnlocked) {
-      onUnlock();
-      return;
-    }
-
-    // Continue loop if not settled
-    if (!isUnlocked) {
-      rafIdRef.current = requestAnimationFrame(() => updateScrubRef.current());
-    }
-  }, [isUnlocked, onUnlock, renderFrameToCanvas]);
-
-  useEffect(() => {
-    updateScrubRef.current = updateScrub;
-  });
-
-  // Start / restart RAF loop
-  useEffect(() => {
-    if (!isUnlocked) {
-      targetProgressRef.current = 0;
-      currentProgressRef.current = 0;
-      currentFrameIdxRef.current = 0;
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      rafIdRef.current = requestAnimationFrame(updateScrub);
-      return () => {
-        if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
-      };
-    }
-  }, [isUnlocked, updateScrub]);
-
-  // Event Listeners: Wheel, Touch & Key delta interception
+  // Main 60fps animation loop
   useEffect(() => {
     if (isUnlocked) return;
 
-    // Prevent body scrolling while gate is closed
+    targetProgressRef.current = 0;
+    currentProgressRef.current = 0;
+    lastDrawnFrameRef.current = -1;
+    autoOpeningRef.current = false;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    applyProgress(0);
+
+    const step = () => {
+      if (autoOpeningRef.current) {
+        // ~1.8s smooth continuous canvas playback on click
+        targetProgressRef.current = Math.min(1, targetProgressRef.current + 0.0115);
+      }
+
+      const diff = targetProgressRef.current - currentProgressRef.current;
+      const lerp = autoOpeningRef.current ? 0.18 : 0.15;
+      currentProgressRef.current += diff * lerp;
+
+      if (Math.abs(diff) < 0.0004 && targetProgressRef.current === 1) {
+        currentProgressRef.current = 1;
+      }
+
+      applyProgress(currentProgressRef.current);
+
+      if (currentProgressRef.current >= 0.97 && !unlockedRef.current) {
+        onUnlock();
+        return;
+      }
+
+      rafIdRef.current = requestAnimationFrame(step);
+    };
+
+    rafIdRef.current = requestAnimationFrame(step);
+    return () => {
+      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+    };
+  }, [isUnlocked, onUnlock, applyProgress]);
+
+  // Input listeners: wheel, touch, keyboard
+  useEffect(() => {
+    if (isUnlocked) return;
+
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // 1. Mouse Wheel Delta
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      const sensitivity = 0.0012; // Natural, responsive feel
-      const next = targetProgressRef.current + e.deltaY * sensitivity;
-      targetProgressRef.current = Math.min(Math.max(next, 0), 1.0);
+      autoOpeningRef.current = false;
+      const next = targetProgressRef.current + e.deltaY * 0.00095;
+      targetProgressRef.current = Math.min(Math.max(next, 0), 1);
     };
 
-    // 2. Touch Gestures for mobile
     let touchStartY = 0;
     const handleTouchStart = (e: TouchEvent) => {
       touchStartY = e.touches[0].clientY;
     };
-
     const handleTouchMove = (e: TouchEvent) => {
       e.preventDefault();
-      const currentY = e.touches[0].clientY;
-      const diff = touchStartY - currentY;
-      touchStartY = currentY;
-
-      const touchSensitivity = 0.0035;
-      const next = targetProgressRef.current + diff * touchSensitivity;
-      targetProgressRef.current = Math.min(Math.max(next, 0), 1.0);
+      autoOpeningRef.current = false;
+      const diff = touchStartY - e.touches[0].clientY;
+      touchStartY = e.touches[0].clientY;
+      const next = targetProgressRef.current + diff * 0.003;
+      targetProgressRef.current = Math.min(Math.max(next, 0), 1);
     };
 
-    // 3. Keyboard Arrow Keys
     const handleKeyDown = (e: KeyboardEvent) => {
       if (['ArrowDown', 'PageDown', ' '].includes(e.key)) {
         e.preventDefault();
-        targetProgressRef.current = Math.min(targetProgressRef.current + 0.12, 1.0);
+        autoOpeningRef.current = false;
+        targetProgressRef.current = Math.min(targetProgressRef.current + 0.1, 1);
       } else if (['ArrowUp', 'PageUp'].includes(e.key)) {
         e.preventDefault();
-        targetProgressRef.current = Math.max(targetProgressRef.current - 0.12, 0);
+        autoOpeningRef.current = false;
+        targetProgressRef.current = Math.max(targetProgressRef.current - 0.1, 0);
+      } else if (e.key === 'Enter') {
+        playSound('click');
+        autoOpeningRef.current = true;
       }
     };
 
@@ -268,13 +295,11 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
     };
   }, [isUnlocked]);
 
-  // Auto-enter trigger on click / button press
   const handleAutoEnter = () => {
     playSound('click');
-    targetProgressRef.current = 1.0;
+    autoOpeningRef.current = true;
   };
 
-  // Instant skip
   const handleDirectSkip = () => {
     playSound('click');
     onUnlock();
@@ -286,102 +311,95 @@ export const ShutterGateHero: React.FC<ShutterGateHeroProps> = ({
 
   return (
     <div
-      style={{
-        opacity: portalOpacity,
-        transform: `scale(${portalScale})`,
-      }}
-      className="fixed inset-0 z-50 w-screen h-screen overflow-hidden bg-night select-none pointer-events-auto transition-transform duration-75"
+      ref={rootRef}
+      className="fixed inset-0 z-50 w-screen h-screen overflow-hidden select-none pointer-events-auto bg-[#120C24]"
     >
-      {/* 1. Canvas Frame Scrub Player (True 60fps Hardware-Accelerated) */}
+      {/* Instant static frame 0 shown before canvas paints its first WebP frame */}
+      {!firstFrameReady && (
+        <img
+          src={GATE_POSTER_SRC}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+          className="absolute inset-0 w-full h-full object-cover object-[50%_42%] scale-[1.06] origin-[50%_24%] pointer-events-none"
+        />
+      )}
+
+      {/* Zero-lag 60fps pre-decoded WebP frame canvas */}
       <canvas
         ref={canvasRef}
-        className="w-full h-full block object-cover pointer-events-none"
+        style={{
+          transform: 'scale(1.06)',
+          transformOrigin: '50% 24%',
+        }}
+        className="w-full h-full block pointer-events-none"
       />
 
-      {/* Loading state indicator before first frame renders */}
-      {!isFirstFrameLoaded && (
-        <div className="absolute inset-0 bg-gradient-to-b from-sky via-mist to-blush flex flex-col items-center justify-center text-brand-deep gap-3 z-0">
-          <Loader2 className="w-8 h-8 animate-spin text-brand" />
-          <span className="text-xs font-mono uppercase tracking-[0.25em]">
-            Connecting to Portal...
-          </span>
-        </div>
-      )}
-
-      {/* Ambient ethereal tints & vignette */}
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/60 via-transparent to-brand-deep/40 pointer-events-none" />
-      <div className="absolute inset-0 bg-radial from-transparent via-brand-deep/15 to-brand-deep/50 pointer-events-none" />
-
-      {/* 2. Centered Ethereal Portal Typography */}
+      {/* Top scrim for strong headline contrast */}
       <div
-        style={{
-          opacity: textOpacity,
-          pointerEvents: textOpacity > 0.05 ? 'auto' : 'none',
-        }}
-        className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center z-20 transition-opacity duration-150"
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[40%] bg-gradient-to-b from-night/65 via-night/25 to-transparent pointer-events-none z-10"
+      />
+
+      {/* Prominent gate headline */}
+      <div
+        ref={copyRef}
+        style={{ willChange: 'opacity, transform' }}
+        className="absolute inset-x-0 top-[6svh] sm:top-[8svh] flex flex-col items-center px-4 text-center z-20"
       >
-        <div className="max-w-3xl mx-auto">
-
-          {/* Large Bold Heading */}
-          <h1 className="font-anton text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-glow drop-shadow-[0_4px_30px_rgba(1,0,2,0.85)] leading-tight">
-            Welcome to Cloud City
-          </h1>
-
-        </div>
+        <p
+          style={{ textShadow: '0 2px 14px rgba(18, 12, 36, 0.7)' }}
+          className="text-xs sm:text-sm font-mono font-medium text-white tabular mb-2 tracking-wide"
+        >
+          AWS Student Community Day · Pune · 7 Feb 2027
+        </p>
+        <h1
+          style={{ textShadow: '0 6px 32px rgba(18, 12, 36, 0.72)' }}
+          className="font-gate font-bold text-5xl sm:text-7xl lg:text-8xl text-white leading-[1.0]"
+        >
+          Cloud City 2027
+        </h1>
       </div>
 
-      {/* 3. Animated Scroll Prompt at Bottom */}
+      {/* Scroll / click prompt */}
       <div
-        style={{
-          opacity: textOpacity,
-          pointerEvents: textOpacity > 0.05 ? 'auto' : 'none',
-        }}
-        className="absolute bottom-6 sm:bottom-10 left-0 right-0 flex flex-col items-center justify-center z-20 transition-opacity duration-150"
+        ref={promptRef}
+        style={{ willChange: 'opacity' }}
+        className="absolute bottom-6 left-0 right-0 flex flex-col items-center justify-center z-20"
       >
         <button
+          type="button"
           onClick={handleAutoEnter}
-          className="group flex flex-col items-center gap-2 cursor-pointer bg-transparent border-0 outline-none p-2"
+          className="group inline-flex items-center gap-2.5 h-10 px-5 rounded-xl bg-night/80 hover:bg-night backdrop-blur-md border border-white/15 text-sky-ink text-sm font-medium transition-colors duration-150 cursor-pointer"
         >
-          <span className="text-xs sm:text-sm font-mono font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase text-glow group-hover:text-blush transition-colors drop-shadow">
-            Scroll down to enter
-          </span>
-
-          <div className="w-8 h-8 rounded-full bg-brand/80 border border-lilac/60 flex items-center justify-center text-glow shadow-lg group-hover:bg-glow group-hover:text-brand-deep transition-all animate-bounce">
-            <ChevronDown className="w-4 h-4" />
-          </div>
+          <span>Scroll or click to enter</span>
+          <ChevronDown
+            className="w-4 h-4 text-sky-muted group-hover:text-sky-ink transition-transform duration-150 group-hover:translate-y-0.5"
+            strokeWidth={1.5}
+          />
         </button>
-
-        <span className="text-[10px] font-mono text-mist/80 mt-0.5">
-          (or click to enter directly)
-        </span>
       </div>
 
-      {/* 4. Top Right Quick Skip Button */}
+      {/* Top right skip control */}
       <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30">
         <button
+          type="button"
           onClick={handleDirectSkip}
-          className="px-3.5 sm:px-4 py-1.5 rounded-full bg-brand-deep/80 hover:bg-brand border border-lilac/50 text-glow text-xs font-mono tracking-wider cursor-pointer backdrop-blur-md transition-all shadow-md inline-flex items-center gap-1.5"
+          className="h-9 px-3.5 rounded-lg bg-night/75 hover:bg-night backdrop-blur-md border border-white/15 text-sky-muted hover:text-sky-ink text-xs font-medium inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer"
         >
-          <span>Skip Intro</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <span>Skip intro</span>
+          <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
         </button>
       </div>
 
-      {/* 5. Subtle Progress Bar along Bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-brand-deep/40 z-30 pointer-events-none">
+      {/* Progress hairline */}
+      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white/15 z-30 pointer-events-none">
         <div
-          style={{ width: `${displayProgress * 100}%` }}
-          className="h-full bg-gradient-to-r from-brand via-lilac to-blush transition-all duration-75"
+          ref={progressBarRef}
+          style={{ transform: 'scaleX(0)', transformOrigin: '0% 50%' }}
+          className="h-full w-full bg-lilac"
         />
       </div>
-
-      {/* Background Frame Preload Tracker (subtle, non-intrusive) */}
-      {loadProgress < 100 && (
-        <div className="absolute bottom-1.5 right-4 z-30 pointer-events-none text-[9px] font-mono text-mist/50 tracking-wider">
-          STREAMING PORTAL: {loadProgress}%
-        </div>
-      )}
-
     </div>
   );
 };

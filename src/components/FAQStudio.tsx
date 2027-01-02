@@ -1,122 +1,113 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { playSound } from '../utils/audio';
-import { useScrollReveal } from '../hooks/useScrollReveal';
 
-interface FAQEntry {
-  q: string;
-  a: string;
+interface FAQItem {
+  question: string;
+  answer: string;
   tag: string;
 }
 
-const faqs: FAQEntry[] = [
+const faqs: FAQItem[] = [
   {
-    q: 'Who can attend AWS Student Community Day 2027?',
-    a: 'Cloud City is open to all students, developers, and cloud enthusiasts! Whether you are a first-year student, final-year graduate, self-taught builder, or hackathon enthusiast from PICT or any college across India, you are warmly welcomed.',
-    tag: 'ELIGIBILITY',
+    tag: 'Eligibility',
+    question: 'Who is invited to attend AWS Student Community Day Pune 2027?',
+    answer:
+      'Every curious builder, undergraduate, postgraduate, developer, or self-taught learner is welcome. Whether you are deploying your first static website or building cloud-native AI systems, Cloud City is built for all skill levels.',
   },
   {
-    q: 'Do I need prior AWS or cloud computing experience?',
-    a: 'Not at all! Our agenda is specifically architected for student builders. We feature foundational workshops, live step-by-step code walkthroughs, and mentor-assisted sessions so you can deploy your first cloud architecture on the spot.',
-    tag: 'PREREQUISITES',
+    tag: 'Verification',
+    question: 'Is a valid College Student ID mandatory?',
+    answer:
+      'Yes, attendees registering under student passes must bring a valid physical or digital College or University ID card during badge check-in at Welcome Gate alongside their QR pass.',
   },
   {
-    q: 'What hardware should I bring on summit day?',
-    a: 'Bring your laptop, charger, and valid college ID or PRN proof. High-speed 1,000 Mbps Wi-Fi, power connectivity, and sandbox AWS credits are provided.',
-    tag: 'LOGISTICS',
+    tag: 'Hardware',
+    question: 'Do I need to carry a laptop to the event?',
+    answer:
+      'We recommend bringing a laptop if you want to try live walkthroughs or interactive challenges at Cloud Arcade booths. Otherwise, notebooks and phones work great for Keynote Plaza talks.',
   },
   {
-    q: 'Are food, refreshments, and lunch included in the pass?',
-    a: 'Yes, 100%! Every ticket tier includes welcome morning breakfast with South Indian delicacies, hot filter coffee breaks, and a lavish multi-course buffet lunch at Dakkhan Banquet Hall.',
-    tag: 'HOSPITALITY',
+    tag: 'Dining',
+    question: 'Is food included in the registration pass?',
+    answer:
+      'Yes. Every ticket includes a complimentary lunch break at Dining Commons so you can recharge, step away from sessions, and network comfortably with fellow students and speakers.',
   },
   {
-    q: 'How does the Live Hackathon & Challenge Arena work?',
-    a: 'The Live Hackathon takes place in the afternoon inside Arcade Alley. You can compete in teams of 2–4 builders to solve realistic cloud crisis and optimization challenges. Top teams win trophies, bounties, and cloud credits.',
-    tag: 'HACKATHON',
+    tag: 'Activities',
+    question: 'What happens at Cloud Arcade and group check-in?',
+    answer:
+      'Cloud Arcade features interactive cloud demos, architecture quizzes, and quick technical challenges between main stage talks. Groups of 3 or more can book the Group pass (₹300 per seat) to save ₹50 each and check in together.',
   },
   {
-    q: 'When and how will certificates and swag be delivered?',
-    a: 'Physical swag kits (heavyweight cotton tee, holographic sticker pack, smart badge) are handed to you in person at the morning check-in counter. Verifiable digital credentials are sent via AWS SBG PICT directly to your registered email.',
-    tag: 'CREDENTIALS',
+    tag: 'Swag kit',
+    question: 'How do check-in badges and builder swag distribution work?',
+    answer:
+      'Scan your digital QR pass at Welcome Gate upon arrival to pick up your event badge. Official Cloud City builder swag kits are distributed at the end of the event during closing wrap-up.',
   },
 ];
 
-export const FAQStudio: React.FC = () => {
-  const [openIndices, setOpenIndices] = useState<number[]>([0]);
-  const headerRef = useScrollReveal();
-  const faqsRef = useScrollReveal();
-
-  const toggle = (idx: number) => {
-    playSound('click');
-    setOpenIndices((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
-  };
+export function FAQStudio() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq-studio" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
-      <div className="max-w-3xl mx-auto">
-        
-        {/* Header */}
-        <div ref={headerRef} className="sr-reveal text-center max-w-xl mx-auto mb-8 sm:mb-10">
-          <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
-            FREQUENTLY ASKED <span className="text-brand">QUESTIONS</span>
+    <section
+      id="faq-studio"
+      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-blueprint-grid"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-10 max-w-xl space-y-2">
+          <h2 className="font-anton text-4xl sm:text-5xl text-sky-ink tracking-[-0.01em] leading-[1.08]">
+            Frequently asked questions
           </h2>
-
-          <p className="text-sm sm:text-base text-plum mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
-            Key details regarding passes, venue logistics, hackathons, and student admissions.
+          <p className="text-sm sm:text-base text-sky-muted">
+            Quick answers on passes, arrival, lunch, and closing swag pickup
           </p>
         </div>
 
-        {/* Clean Centered Accordion Stack (Spacious & Modern) */}
-        <div ref={faqsRef} className="sr-reveal space-y-3">
+        <div className="space-y-3">
           {faqs.map((faq, idx) => {
-            const isOpen = openIndices.includes(idx);
+            const isOpen = openIndex === idx;
             return (
               <div
-                key={idx}
-                className="rounded-2xl border border-brand/20 bg-glow/80 overflow-hidden shadow-sm transition-all hover:border-brand/60 backdrop-blur-md"
+                key={faq.question}
+                className={`rounded-2xl bg-glow border transition-colors duration-150 ${
+                  isOpen ? 'border-lilac' : 'border-ink/10 hover:border-ink/20'
+                }`}
               >
                 <button
                   type="button"
-                  onClick={() => toggle(idx)}
-                  className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer hover:bg-lilac/10 transition-colors"
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  aria-expanded={isOpen}
+                  className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <div>
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-lilac/20 text-brand-deep border border-brand/25 uppercase inline-block mb-1.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 min-w-0">
+                    <span className="self-start sm:self-center shrink-0 w-24 text-xs font-mono text-dusk">
                       {faq.tag}
                     </span>
-                    <h3 className="font-anton text-base sm:text-lg text-ink leading-snug">
-                      {faq.q}
-                    </h3>
+                    <span className="text-sm sm:text-base font-medium text-ink leading-snug">
+                      {faq.question}
+                    </span>
                   </div>
-
-                  <div
-                    className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 mt-1 transition-all duration-200 ${
-                      isOpen 
-                        ? 'rotate-180 bg-brand text-glow shadow-[0_0_10px_rgba(124,75,201,0.5)]' 
-                        : 'bg-lilac/10 text-plum'
+                  <ChevronDown
+                    className={`w-4 h-4 text-dusk shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-brand-deep' : ''
                     }`}
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
+                    strokeWidth={1.5}
+                  />
                 </button>
 
-                {isOpen && (
-                  <div 
-                    className="px-5 pb-5 pt-2 text-xs sm:text-sm text-plum leading-relaxed font-normal border-t border-brand/20 bg-lilac/10" 
-                    style={{ fontFamily: "'Inter', sans-serif" }}
-                  >
-                    {faq.a}
+                <div className="faq-panel" data-open={isOpen}>
+                  <div>
+                    <div className="px-5 sm:px-6 pb-5 pt-4 text-sm text-plum leading-relaxed border-t border-ink/8 sm:pl-[calc(1.5rem+6rem+1rem)]">
+                      {faq.answer}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
         </div>
-
       </div>
     </section>
   );
-};
+}

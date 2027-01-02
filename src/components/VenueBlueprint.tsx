@@ -1,108 +1,186 @@
-import React from 'react';
-import { 
-  Navigation, 
-  Bus, 
-  Train, 
-  Plane
-} from 'lucide-react';
-import { playSound } from '../utils/audio';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useState } from 'react';
+import { MapPin, Bus, Train, Plane, ArrowUpRight } from 'lucide-react';
 
-export const VenueBlueprint: React.FC = () => {
-  const headerRef = useScrollReveal();
-  const venueRef = useScrollReveal();
+interface TransitRoute {
+  id: string;
+  shortLabel: string;
+  time: string;
+  modes: string;
+  corridor: string;
+  steps: { title: string; detail: string }[];
+  mapsDirectionsUrl: string;
+  icon: typeof Bus;
+}
 
-  const transitOptions = [
-    { title: 'Swargate Bus Station', time: '~15-20 Mins', icon: Bus },
-    { title: 'Pune Railway Station', time: '~30-40 Mins', icon: Train },
-    { title: 'Pune Airport (PNQ)', time: '~45-55 Mins', icon: Plane },
-  ];
+const transitRoutes: TransitRoute[] = [
+  {
+    id: 'swargate',
+    shortLabel: 'Swargate',
+    time: '15–20 min',
+    modes: 'PMPML bus or auto (₹80–₹120)',
+    corridor: 'Satara Road → Bharati Vidyapeeth → Katraj',
+    steps: [
+      { title: 'Swargate ST / PMPML stand', detail: 'Board a Katraj-bound PMPML bus or auto from Satara Rd.' },
+      { title: 'Satara Road corridor', detail: 'Direct stretch past Bharati Vidyapeeth toward Katraj.' },
+      { title: 'Dakkhan Banquet Hall', detail: 'Short turn off the Katraj-Ambegaon corridor on arrival.' },
+    ],
+    mapsDirectionsUrl:
+      'https://www.google.com/maps/dir/?api=1&origin=Swargate+Bus+Stand+Pune&destination=Dakkhan+Banquet+Hall+Katraj+Pune',
+    icon: Bus,
+  },
+  {
+    id: 'railway',
+    shortLabel: 'Pune Station',
+    time: '30–40 min',
+    modes: 'Cab, auto, or direct PMPML',
+    corridor: 'Camp → Swargate → Satara Rd / NH-48',
+    steps: [
+      { title: 'Pune Junction exit', detail: 'Prepaid auto, cab zone, or direct Katraj PMPML bay.' },
+      { title: 'Via Swargate and Satara Rd', detail: 'Follow MG Road or Bajirao Rd onto Satara Road.' },
+      { title: 'Dakkhan Banquet Hall', detail: 'Continue south past Katraj Dairy toward Ambegaon Bk.' },
+    ],
+    mapsDirectionsUrl:
+      'https://www.google.com/maps/dir/?api=1&origin=Pune+Railway+Station&destination=Dakkhan+Banquet+Hall+Katraj+Pune',
+    icon: Train,
+  },
+  {
+    id: 'airport',
+    shortLabel: 'Airport (PNQ)',
+    time: '45–55 min',
+    modes: 'Highway cab or airport taxi',
+    corridor: 'Lohegaon → Katraj–Dehu Rd Bypass',
+    steps: [
+      { title: 'Lohegaon terminal arrivals', detail: 'Pick up an airport cab or rideshare outside the gates.' },
+      { title: 'Katraj–Dehu Rd Bypass', detail: 'Follow the outer bypass route toward Katraj Chowk.' },
+      { title: 'Dakkhan Banquet Hall', detail: 'Exit at Katraj–Ambegaon Bk to reach the venue.' },
+    ],
+    mapsDirectionsUrl:
+      'https://www.google.com/maps/dir/?api=1&origin=Pune+International+Airport&destination=Dakkhan+Banquet+Hall+Katraj+Pune',
+    icon: Plane,
+  },
+];
+
+export function VenueBlueprint() {
+  const [selectedRouteId, setSelectedRouteId] = useState<string>('swargate');
+  const activeRoute = transitRoutes.find((r) => r.id === selectedRouteId) || transitRoutes[0];
 
   return (
-    <section id="venue-blueprint" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
+    <section
+      id="venue-blueprint"
+      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-blueprint-grid"
+    >
       <div className="max-w-6xl mx-auto">
-        
-        {/* Header */}
-        <div ref={headerRef} className="sr-reveal text-center max-w-2xl mx-auto mb-8">
-          <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
-            VENUE &amp; <span className="text-brand">ACCESSIBILITY</span>
+        <div className="mb-10 max-w-xl space-y-2">
+          <h2 className="font-anton text-4xl sm:text-5xl text-sky-ink tracking-[-0.01em] leading-[1.08]">
+            Getting to Cloud City
           </h2>
-
-          <p className="text-sm sm:text-base text-plum mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
-            Located on the southern bypass highway with rapid access across Pune transit corridors.
+          <p className="text-sm sm:text-base text-sky-muted">
+            Transit routes to Dakkhan Banquet Hall from Pune&apos;s main hubs
           </p>
         </div>
 
-        {/* Unified Venue & Map Grid */}
-        <div ref={venueRef} className="sr-reveal grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          
-          {/* Left Column: Venue Details (6 cols) */}
-          <div className="lg:col-span-6 p-6 sm:p-8 rounded-3xl bg-glow/90 border border-brand/20 shadow-[0_12px_35px_rgba(92,84,170,0.25)] backdrop-blur-xl flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left: Boarding-pass style directions card */}
+          <div className="lg:col-span-6 rounded-2xl bg-glow border border-ink/10 p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <h3 className="font-anton text-2xl sm:text-3xl text-ink">
-                Dakkhan Banquet Hall
-              </h3>
-              <p className="text-xs sm:text-sm text-plum mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>
-                Ambegaon | Katraj Corridor, Pune, Maharashtra
-              </p>
+              <div className="pb-5 border-b border-dashed border-ink/20">
+                <h3 className="font-anton text-3xl text-ink leading-none">
+                  Dakkhan Banquet Hall
+                </h3>
+                <p className="text-sm text-dusk mt-2">
+                  Ambegaon · Katraj corridor, Pune, Maharashtra
+                </p>
+              </div>
 
-              {/* Transit Benchmarks */}
-              <div className="space-y-2.5 pt-5 mt-5 border-t border-brand/20">
-                {transitOptions.map((opt, idx) => {
-                  const Icon = opt.icon;
+              {/* Horizontal 3-column hub selector */}
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {transitRoutes.map((route) => {
+                  const Icon = route.icon;
+                  const isSelected = route.id === activeRoute.id;
                   return (
-                    <div
-                      key={idx}
-                      className="flex items-center justify-between p-3 rounded-xl bg-lilac/10 border border-brand/20"
+                    <button
+                      key={route.id}
+                      type="button"
+                      onClick={() => setSelectedRouteId(route.id)}
+                      className={`min-w-0 px-2.5 py-2.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer flex flex-col items-start gap-1 text-left ${
+                        isSelected
+                          ? 'bg-brand-deep text-glow'
+                          : 'bg-paper-muted hover:bg-ink/8 text-ink'
+                      }`}
                     >
-                      <div className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 text-brand shrink-0" />
-                        <span className="text-xs font-semibold text-ink" style={{ fontFamily: "'Inter', sans-serif" }}>
-                          {opt.title}
-                        </span>
-                      </div>
-                      <span className="text-[10px] font-mono font-bold text-brand-deep bg-lilac/20 px-2 py-0.5 rounded border border-brand/25">
-                        {opt.time}
+                      <span className="inline-flex items-center gap-1.5 min-w-0 max-w-full">
+                        <Icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
+                        <span className="truncate">{route.shortLabel}</span>
                       </span>
-                    </div>
+                      <span
+                        className={`font-mono tabular text-[11px] pl-5 whitespace-nowrap ${
+                          isSelected ? 'text-glow/85' : 'text-dusk'
+                        }`}
+                      >
+                        {route.time}
+                      </span>
+                    </button>
                   );
                 })}
               </div>
+
+              <div className="mt-5 pb-4 border-b border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+                <span className="font-medium text-brand-deep">{activeRoute.corridor}</span>
+                <span className="text-dusk font-mono">{activeRoute.modes}</span>
+              </div>
+
+              <ol className="mt-5 space-y-4">
+                {activeRoute.steps.map((step, index) => (
+                  <li key={step.title} className="flex items-start gap-3">
+                    <span
+                      className={`w-6 h-6 rounded-md text-xs font-mono tabular flex items-center justify-center shrink-0 mt-0.5 ${
+                        index === activeRoute.steps.length - 1
+                          ? 'bg-brand-deep text-glow'
+                          : 'bg-paper-muted text-plum'
+                      }`}
+                    >
+                      {index + 1}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-ink leading-snug">{step.title}</p>
+                      <p className="text-xs sm:text-sm text-dusk mt-0.5 leading-relaxed">
+                        {step.detail}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
 
-            {/* Directions Button */}
-            <div className="pt-6 mt-6 border-t border-brand/20">
+            <div className="mt-8 pt-5 border-t border-dashed border-ink/20">
               <a
-                href="https://maps.google.com/?q=Dakkhan+Banquet+Hall+Katraj+Pune"
+                href={activeRoute.mapsDirectionsUrl}
                 target="_blank"
-                rel="noreferrer"
-                onClick={() => playSound('click')}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(124,75,201,0.35)] cursor-pointer transition-transform hover:scale-[1.01]"
+                rel="noopener noreferrer"
+                className="w-full h-11 px-5 rounded-xl bg-brand-deep hover:bg-brand text-glow font-medium text-sm transition-colors duration-150 flex items-center justify-center gap-2"
               >
-                <Navigation className="w-4 h-4" />
-                <span>Open in Google Maps</span>
+                <MapPin className="w-4 h-4" strokeWidth={1.5} />
+                <span>Open directions from {activeRoute.shortLabel}</span>
+                <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
               </a>
             </div>
           </div>
 
-          {/* Right Column: Google Maps Embed (6 cols) */}
-          <div className="lg:col-span-6 relative rounded-3xl overflow-hidden border border-brand/20 shadow-[0_12px_35px_rgba(92,84,170,0.25)] bg-glow/90 min-h-[340px]">
-            <iframe
-              title="Dakkhan Banquet Hall Location"
-              src="https://maps.google.com/maps?q=Dakkhan+Banquet+Hall+Katraj+Ambegaon+Pune&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={false}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full grayscale-[0.2] contrast-[1.05]"
-            />
+          {/* Right: Embedded Google Map */}
+          <div className="lg:col-span-6 rounded-2xl bg-glow border border-ink/10 p-3 flex flex-col">
+            <div className="flex-1 min-h-[360px] lg:min-h-full rounded-xl overflow-hidden border border-ink/10 bg-paper-muted">
+              <iframe
+                title="Dakkhan Banquet Hall Location"
+                src="https://maps.google.com/maps?q=Dakkhan+Banquet+Hall+Katraj+Ambegaon+Pune&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                style={{ colorScheme: 'light' }}
+                className="w-full h-full min-h-[360px] border-0 bg-paper-muted"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );
-};
+}

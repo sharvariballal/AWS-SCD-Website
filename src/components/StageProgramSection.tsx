@@ -1,140 +1,139 @@
-import React from 'react';
-import {
-  Coffee,
-  Terminal,
-  Award,
-  Zap,
-  Users,
-  Clock
-} from 'lucide-react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { Clock, Mic, Cpu, Cloud, Utensils, Shield, Gamepad2, Gift } from 'lucide-react';
 
-export const StageProgramSection: React.FC = () => {
-  const headerRef = useScrollReveal();
-  const timelineRef = useScrollReveal();
+const agendaPreviewSlots = [
+  {
+    slot: '01 · Arrival',
+    title: 'Welcome Gate check-in and attendee badging',
+    zone: 'Welcome Gate',
+    summary: 'Scan your digital QR ticket at entry, collect your badge, and head toward the main plaza.',
+    icon: Clock,
+  },
+  {
+    slot: '02 · Keynote',
+    title: 'Opening remarks and Cloud City keynote',
+    zone: 'Keynote Plaza',
+    summary: 'AWS SBG PICT community welcome followed by our opening keynote on real-world distributed systems.',
+    icon: Mic,
+  },
+  {
+    slot: '03 · Session',
+    title: 'Serverless architectures and event-driven workflows',
+    zone: 'Keynote Plaza',
+    summary: 'Low-latency applications, resilience patterns, and production cloud lessons.',
+    icon: Cloud,
+  },
+  {
+    slot: '04 · Session',
+    title: 'Containers, cloud-native infrastructure, and observability',
+    zone: 'Keynote Plaza',
+    summary: 'Scaling workloads reliably with container orchestration, monitoring, and deployment practices.',
+    icon: Cpu,
+  },
+  {
+    slot: '05 · Break',
+    title: 'Complimentary lunch break and networking',
+    zone: 'Dining Commons',
+    summary: 'Take a break from talks for lunch, hallway conversations, and speaker meet-and-greets.',
+    icon: Utensils,
+  },
+  {
+    slot: '06 · Arcade',
+    title: 'Cloud Arcade live demos and architecture stalls',
+    zone: 'Cloud Arcade',
+    summary: 'Interactive AWS service sandboxes, quick cloud quizzes, and architecture discussions with mentors.',
+    icon: Gamepad2,
+  },
+  {
+    slot: '07 · Session',
+    title: 'Applied generative AI and cloud security foundations',
+    zone: 'Keynote Plaza',
+    summary: 'Practical guardrails, secure IAM design, and student engineering workflows in the cloud.',
+    icon: Shield,
+  },
+  {
+    slot: '08 · Closing',
+    title: 'Closing notes and builder swag kit distribution',
+    zone: 'Welcome Gate',
+    summary: 'Final takeaways, community recognitions, and official Cloud City swag kit distribution at wrap-up.',
+    icon: Gift,
+  },
+];
 
-  const timelineEvents = [
-    {
-      time: '08:30 AM',
-      title: 'Ingress, Smart Badging & Breakfast',
-      desc: 'Check-in at Dakkhan Banquet Hall, claim physical builder swag kit, and morning South Indian breakfast & filter coffee.',
-      icon: Coffee,
-      tag: 'CHECK-IN',
-    },
-    {
-      time: '09:30 AM',
-      title: 'Opening Keynote: Cloud City 2027',
-      desc: 'Architecting next-gen scalable systems with AWS Community Heroes, Solutions Architects, and pioneering student founders.',
-      icon: Zap,
-      tag: 'KEYNOTE',
-    },
-    {
-      time: '11:30 AM',
-      title: 'Production Deep-Dives & GenAI Masterclass',
-      desc: 'Live architecture demonstrations, autonomous multimodal agents with Amazon Bedrock, and serverless optimization.',
-      icon: Terminal,
-      tag: 'MASTERCLASS',
-    },
-    {
-      time: '01:00 PM',
-      title: 'Compute Café Full Buffet Lunch',
-      desc: 'Lavish multi-course banquet lunch included with every pass, hallway track discussions, and mentor roundtables.',
-      icon: Users,
-      tag: 'NETWORKING',
-    },
-    {
-      time: '02:30 PM',
-      title: 'Arcade Alley & Architecture Challenge',
-      desc: 'Competitive architectural debugging sprint, challenge tracks with direct mentorship from Solutions Architects.',
-      icon: Terminal,
-      tag: 'HANDS-ON',
-    },
-    {
-      time: '05:00 PM',
-      title: 'Awards, Swag Drops & Closing Keynote',
-      desc: 'Announcing challenge bounties, cloud credits, digital certificates of attendance, and community celebration.',
-      icon: Award,
-      tag: 'AWARDS',
-    },
-  ];
-
+export function StageProgramSection() {
   return (
-    <section id="stage-program" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
-      <div className="max-w-5xl mx-auto">
-
-        {/* Section Header */}
-        <div ref={headerRef} className="sr-reveal mb-8">
-          <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
-            SUMMIT <span className="text-brand">AGENDA</span> &amp; TIMELINE
+    <section
+      id="stage-program"
+      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-blueprint-grid"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-10 space-y-2">
+          <h2 className="font-anton text-4xl sm:text-5xl text-sky-ink tracking-[-0.01em] leading-[1.08]">
+            Summit agenda
           </h2>
-          <p className="text-sm sm:text-base text-plum mt-2 max-w-xl" style={{ fontFamily: "'Inter', sans-serif" }}>
-            A curated single-track masterclass program engineered with zero scheduling conflicts.
+          <p className="text-sm sm:text-base text-sky-muted max-w-xl">
+            Full session line-up and exact slot timings are being finalized for launch
           </p>
         </div>
 
-        {/* Timeline View with Blurred Overlay & Coming Soon Pop-up */}
-        <div ref={timelineRef} className="sr-reveal relative">
+        {/* Blurred schedule preview rows + original yellow railway station signboard */}
+        <div className="relative">
           <div
             aria-hidden="true"
-            className="space-y-3 blur-[6px] select-none pointer-events-none opacity-80"
+            className="flex flex-col gap-3 select-none pointer-events-none blur-[4px] opacity-60"
           >
-            {timelineEvents.map((item, idx) => {
+            {agendaPreviewSlots.map((item) => {
               const Icon = item.icon;
               return (
                 <div
-                  key={idx}
-                  className="group relative p-4 sm:p-5 rounded-2xl bg-glow/80 border border-brand/20 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  key={item.title}
+                  className="w-full rounded-xl bg-glow border border-ink/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
-                  {/* Left: Time & Icon */}
-                  <div className="flex items-center gap-3.5 sm:w-56 shrink-0">
-                    <div className="w-10 h-10 rounded-xl bg-lilac/20 border border-brand/25 text-brand flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="font-mono text-sm font-black text-brand tracking-tight">
-                        {item.time}
-                      </div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-dusk">
-                        {item.tag}
-                      </span>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 min-w-0 flex-1">
+                    <span className="inline-flex items-center gap-2 text-xs font-mono text-brand-deep tabular shrink-0 sm:w-32">
+                      <Icon className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                      {item.slot}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-sm sm:text-base font-medium text-ink truncate">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-dusk truncate mt-0.5">{item.summary}</p>
                     </div>
                   </div>
-
-                  {/* Middle: Title & 1-line Description */}
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-anton text-lg sm:text-xl text-ink tracking-tight mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-plum line-clamp-2 leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
-                      {item.desc}
-                    </p>
-                  </div>
+                  <span className="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-md bg-paper-muted text-xs font-mono text-plum">
+                    {item.zone}
+                  </span>
                 </div>
               );
             })}
           </div>
 
-          {/* Centered Coming Soon Pop-up */}
-          <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
-            <div className="relative w-full max-w-md rounded-3xl bg-glow/95 border border-brand/30 shadow-[0_20px_50px_rgba(92,84,170,0.3)] backdrop-blur-xl p-7 sm:p-9 text-center overflow-hidden">
-              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-brand-deep via-brand to-lilac" />
-              <div className="w-12 h-12 rounded-2xl bg-lilac/20 border border-brand/25 text-brand flex items-center justify-center mx-auto mb-4 shadow-[0_0_16px_rgba(124,75,201,0.25)]">
-                <Clock className="w-6 h-6" />
+          {/* Earlier yellow railway station style COMING SOON signboard */}
+          <div className="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div className="pointer-events-auto select-none flex flex-col items-center">
+              <div className="relative rounded-2xl bg-[#F5B81D] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+                <div className="relative rounded-xl border-[5px] border-[#1A1A1A] bg-[#F5B81D] px-9 sm:px-14 py-6 sm:py-8 text-center">
+                  {/* Small corner bolt rivets */}
+                  <span className="absolute top-2.5 left-2.5 w-2 h-2 rounded-full bg-[#1A1A1A]/75" aria-hidden="true" />
+                  <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-[#1A1A1A]/75" aria-hidden="true" />
+                  <span className="absolute bottom-2.5 left-2.5 w-2 h-2 rounded-full bg-[#1A1A1A]/75" aria-hidden="true" />
+                  <span className="absolute bottom-2.5 right-2.5 w-2 h-2 rounded-full bg-[#1A1A1A]/75" aria-hidden="true" />
+
+                  <div className="font-sans font-black text-4xl sm:text-6xl tracking-tight text-[#1A1A1A] uppercase leading-[0.95]">
+                    COMING
+                    <br />
+                    SOON
+                  </div>
+
+                  <div className="mt-3 pt-2 border-t-2 border-[#1A1A1A]/25 text-xs font-mono font-bold text-[#1A1A1A] uppercase tracking-[0.18em]">
+                    CLOUD CITY JN. · AGENDA
+                  </div>
+                </div>
               </div>
-              <span className="inline-block text-[10px] font-mono font-bold tracking-[0.2em] uppercase px-3 py-1 rounded-full bg-lilac/20 text-brand-deep border border-brand/25 mb-3">
-                Summit Schedule
-              </span>
-              <h3 className="font-anton text-3xl sm:text-4xl text-ink tracking-tight uppercase mb-2">
-                Coming <span className="text-brand">Soon</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-plum leading-relaxed" style={{ fontFamily: "'Inter', sans-serif" }}>
-                We&apos;re finalizing our lineup of speakers, workshops, and sessions. Check back soon for the full agenda.
-              </p>
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );
-};
+}

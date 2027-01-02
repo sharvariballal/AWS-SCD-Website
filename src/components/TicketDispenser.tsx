@@ -1,189 +1,192 @@
-import React from 'react';
-import {
-  Check,
-  ShieldCheck,
-  Package,
-  Utensils,
-  Award,
-  ArrowRight,
-  Lock
-} from 'lucide-react';
-import { TICKETING_CONFIG } from '../config/ticketing';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useState } from 'react';
+import { Check, Users, ArrowRight, Utensils, Gift, Ticket } from 'lucide-react';
 
 interface TicketDispenserProps {
-  onRegisterClick: (passType: string) => void;
+  onRegisterClick: (passName: string) => void;
 }
 
-export const TicketDispenser: React.FC<TicketDispenserProps> = ({ onRegisterClick }) => {
-  const headerRef = useScrollReveal();
-  const cardsRef = useScrollReveal();
+interface PassTier {
+  id: string;
+  name: string;
+  label: string;
+  price: string;
+  priceUnit: string;
+  savingsText?: string;
+  description: string;
+  perks: string[];
+  featured: boolean;
+  cta: string;
+  passTypeVal: string;
+}
 
-  const handleBook = (tier: string, isLive: boolean) => {
-    if (!isLive) {
-      alert('This pass tier is opening soon! Please check back shortly.');
-      return;
-    }
-    if (TICKETING_CONFIG.provider === 'konfhub' && TICKETING_CONFIG.konfhubEventUrl) {
-      window.open(TICKETING_CONFIG.konfhubEventUrl, '_blank');
-      return;
-    }
-    onRegisterClick(tier);
+const passTiers: PassTier[] = [
+  {
+    id: 'regular',
+    name: 'Regular pass',
+    label: 'Individual seat',
+    price: '₹350',
+    priceUnit: 'per seat',
+    description:
+      'Access to all main stage keynotes, technical sessions, Cloud Arcade booths, and community networking.',
+    perks: [
+      'Full main stage and keynotes access',
+      'Complimentary lunch break',
+      'Official swag kit at closing',
+      'AWS digital badge and attendance certificate',
+    ],
+    featured: false,
+    cta: 'Book regular pass',
+    passTypeVal: 'Regular Pass (₹350)',
+  },
+  {
+    id: 'group',
+    name: 'Group pass',
+    label: 'Teams of 3 or more',
+    price: '₹300',
+    priceUnit: 'per seat (3+)',
+    savingsText: 'Save ₹50 per seat',
+    description:
+      'Register with classmates, lab mates, or your college cloud club squad with a minimum of 3 builders.',
+    perks: [
+      'Full main stage and keynotes access',
+      'Complimentary lunch break',
+      'Official swag kit at closing',
+      'Coordinated team check-in and seating',
+    ],
+    featured: true,
+    cta: 'Book group pass',
+    passTypeVal: 'Group Pass (₹300)',
+  },
+];
+
+const includedBenefits = [
+  {
+    icon: Ticket,
+    title: 'Full summit access',
+    desc: 'All keynotes, technical talks, and Cloud Arcade demos',
+  },
+  {
+    icon: Utensils,
+    title: 'Complimentary lunch',
+    desc: 'Lunch break with fellow builders between sessions',
+  },
+  {
+    icon: Gift,
+    title: 'Closing swag kit',
+    desc: 'Badge at entry plus your builder kit at wrap-up',
+  },
+];
+
+export function TicketDispenser({ onRegisterClick }: TicketDispenserProps) {
+  const [groupHint, setGroupHint] = useState(false);
+
+  const handleBookClick = (tier: PassTier) => {
+    setGroupHint(tier.id === 'group');
+    onRegisterClick(tier.passTypeVal);
   };
 
-  const passTiers = [
-    {
-      id: 'regular',
-      name: 'Regular Pass',
-      tag: 'INDIVIDUAL',
-      price: '₹369',
-      originalPrice: '₹549',
-      status: '',
-      isLive: true,
-      featured: true,
-      perks: [
-        'Full Day All-District Summit Access',
-        'Multi-Course Banquet Buffet & Breakfast',
-        'Official Cloud City Builder Swag Kit',
-        'Verifiable Digital Certificate of Attendance',
-      ],
-    },
-    {
-      id: 'group',
-      name: 'Group Pass',
-      tag: 'SQUAD // 3+ BUILDERS',
-      price: '₹330',
-      originalPrice: '₹499',
-      status: '',
-      isLive: true,
-      featured: false,
-      perks: [
-        'Discounted Team Admission (3+ Members)',
-        'Multi-Course Banquet Buffet & Breakfast',
-        'Official Cloud City Builder Swag Kit',
-        'Verifiable Digital Certificate of Attendance',
-      ],
-    },
-  ];
-
   return (
-    <section id="ticket-dispenser" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
+    <section
+      id="ticket-dispenser"
+      className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-blueprint-grid"
+    >
       <div className="max-w-6xl mx-auto">
-
-        {/* Header */}
-        <div ref={headerRef} className="sr-reveal text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <h2 className="font-anton text-3xl sm:text-5xl text-ink tracking-tight">
-            CLAIM YOUR <span className="text-brand">SUMMIT</span> PASS
+        <div className="mb-10 max-w-xl space-y-2">
+          <h2 className="font-anton text-4xl sm:text-5xl text-sky-ink tracking-[-0.01em] leading-[1.08]">
+            Claim your boarding pass
           </h2>
-
-          <p className="text-sm sm:text-base text-plum mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
-            Subsidized student admission. Every pass includes full masterclasses, hot meals, and official swag.
+          <p className="text-sm sm:text-base text-sky-muted">
+            Pick an individual seat or book 3+ seats to save ₹50 each
           </p>
         </div>
 
-        {/* Clean 2-Card Pass Layout */}
-        <div ref={cardsRef} className="sr-reveal grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto mb-8">
+        {/* Two equal-height boarding pass cards inside the single twilight violet ramp */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {passTiers.map((tier) => (
             <div
               key={tier.id}
-              className={`relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 backdrop-blur-xl ${tier.featured
-                ? 'bg-glow/95 border-2 border-brand shadow-[0_0_35px_rgba(124,75,201,0.2)] md:-translate-y-2'
-                : 'bg-glow/70 border border-brand/20 hover:border-brand/50'
-                }`}
+              className={`relative flex flex-col justify-between rounded-2xl bg-glow text-ink p-6 sm:p-8 border-2 ${
+                tier.featured ? 'border-lilac' : 'border-transparent'
+              }`}
             >
-              {/* Featured Badge */}
-              {tier.featured && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-brand text-glow font-mono text-[10px] font-black uppercase tracking-wider shadow-md">
-                  RECOMMENDED
-                </div>
-              )}
-
               <div>
-                {/* Tier Meta */}
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-brand/20">
-                  <span className="text-[10px] font-mono font-bold tracking-wider text-brand">
-                    {tier.tag}
-                  </span>
-                  {tier.status && (
-                    <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${tier.isLive
-                      ? 'bg-lilac/20 text-brand border border-brand/25'
-                      : 'bg-lilac/10 text-dusk border border-brand/20'
-                      }`}>
-                      {tier.status}
+                <div className="min-h-6 flex items-center justify-between gap-2 mb-5">
+                  <span className="text-xs font-mono text-dusk">{tier.label}</span>
+                  {tier.savingsText ? (
+                    <span className="px-2.5 py-0.5 rounded-md bg-brand-deep/10 text-brand-deep text-xs font-mono tabular">
+                      {tier.savingsText}
                     </span>
-                  )}
+                  ) : null}
                 </div>
 
-                <h3 className="font-anton text-2xl text-ink tracking-tight mb-2">
-                  {tier.name}
-                </h3>
-
-                {/* Price Display */}
-                <div className="flex items-baseline gap-2 mb-6">
-                  <span className="font-mono text-3xl sm:text-4xl font-black text-brand">
-                    {tier.price}
-                  </span>
-                  <span className="font-mono text-sm text-dusk line-through">
-                    {tier.originalPrice}
-                  </span>
-                  <span className="text-[11px] font-mono text-dusk">/ attendee</span>
+                <div className="flex items-baseline justify-between gap-4 pb-5 mb-5 border-b border-dashed border-ink/20">
+                  <h3 className="font-anton text-3xl text-ink leading-none">{tier.name}</h3>
+                  <div className="text-right shrink-0">
+                    <span className="text-3xl font-medium text-ink font-mono tabular">
+                      {tier.price}
+                    </span>
+                    <span className="block text-xs text-dusk mt-1">{tier.priceUnit}</span>
+                  </div>
                 </div>
 
-                {/* Inclusions List */}
-                <div className="space-y-2.5 mb-6">
-                  {tier.perks.map((perk, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs text-plum" style={{ fontFamily: "'Inter', sans-serif" }}>
-                      <Check className="w-4 h-4 text-brand shrink-0 mt-0.5" />
+                <p className="text-sm text-plum leading-relaxed mb-6">{tier.description}</p>
+
+                <ul className="space-y-3 mb-8">
+                  {tier.perks.map((perk) => (
+                    <li key={perk} className="flex items-start gap-2.5 text-sm text-plum">
+                      <Check
+                        className="w-4 h-4 text-brand-deep shrink-0 mt-0.5"
+                        strokeWidth={1.5}
+                      />
                       <span>{perk}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              {/* Action Button */}
-              <div>
-                <button
-                  onClick={() => handleBook(`${tier.name} (${tier.price})`, tier.isLive)}
-                  className={`w-full py-3.5 rounded-xl font-mono text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition-all cursor-pointer ${tier.isLive
-                    ? 'bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow shadow-[0_0_20px_rgba(124,75,201,0.4)] hover:scale-[1.02]'
-                    : 'bg-lilac/10 text-dusk border border-brand/20 hover:bg-lilac/20'
-                    }`}
-                >
-                  {tier.isLive ? (
-                    <>
-                      <span>Book {tier.name} — {tier.price}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  ) : (
-                    <>
-                      <Lock className="w-3.5 h-3.5" />
-                      <span>Opens Soon</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => handleBookClick(tier)}
+                className="mt-auto w-full h-11 px-5 rounded-xl font-medium text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer bg-brand-deep hover:bg-brand text-glow"
+              >
+                <span>{tier.cta}</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              </button>
             </div>
           ))}
         </div>
 
-        {/* Minimal Inclusions Strip (Spacious & Clean) */}
-        <div className="p-4 rounded-2xl bg-glow/60 border border-brand/20 backdrop-blur-md">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-            {[
-              { icon: Award, label: 'All-Day Pass & Workshops' },
-              { icon: Utensils, label: 'Breakfast & Full Buffet Lunch' },
-              { icon: Package, label: 'Official Swag Kit & Badge' },
-              { icon: ShieldCheck, label: 'Verifiable Digital Certificate' },
-            ].map(({ icon: Icon, label }, idx) => (
-              <div key={idx} className="flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-plum">
-                <Icon className="w-4 h-4 text-brand shrink-0" />
-                <span style={{ fontFamily: "'Inter', sans-serif" }}>{label}</span>
-              </div>
-            ))}
+        {groupHint && (
+          <div className="mt-4 px-4 py-3 rounded-xl bg-surface border border-white/12 text-sm text-sky-ink flex items-center gap-2.5">
+            <Users className="w-4 h-4 text-lilac shrink-0" strokeWidth={1.5} />
+            <span>Select 3 or more Group passes at checkout to apply the ₹300 per seat rate</span>
+          </div>
+        )}
+
+        {/* Included benefits strip */}
+        <div className="mt-6 rounded-2xl bg-surface border border-white/10 p-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-white/10">
+            {includedBenefits.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className={`flex items-start gap-3 ${idx > 0 ? 'pt-5 md:pt-0 md:pl-6' : ''}`}
+                >
+                  <Icon
+                    className="w-4 h-4 text-lilac shrink-0 mt-1"
+                    strokeWidth={1.5}
+                  />
+                  <div>
+                    <h4 className="text-sm font-medium text-sky-ink">{item.title}</h4>
+                    <p className="text-xs text-sky-muted leading-relaxed mt-1">{item.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-
       </div>
     </section>
   );
-};
+}

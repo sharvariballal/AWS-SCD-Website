@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  ArrowRight, 
-  Calendar, 
-  MapPin, 
-  Layers, 
-  Ticket,
-  CheckCircle2
-} from 'lucide-react';
+import { ArrowRight, Map, Ticket, QrCode } from 'lucide-react';
 
 interface InteractiveHeroStudioProps {
   onRegisterClick: (passType?: string) => void;
@@ -18,7 +11,7 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
   useEffect(() => {
     const target = new Date('2027-02-07T09:00:00+05:30').getTime();
     const tick = () => {
-      const now = new Date().getTime();
+      const now = Date.now();
       const diff = target - now;
       if (diff > 0) {
         setTimeLeft({
@@ -35,141 +28,133 @@ export const InteractiveHeroStudio: React.FC<InteractiveHeroStudioProps> = ({ on
   }, []);
 
   return (
-    <section id="hero-studio" className="relative pt-24 sm:pt-28 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      
-      <div className="max-w-7xl mx-auto relative z-10">
-        
-        {/* Sleek Minimal Meta Strip (Replaces the clunky rounded box) */}
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-mono text-plum mb-6">
-          <div className="flex items-center gap-2 text-brand font-bold">
-            <span className="w-2 h-2 rounded-full bg-brand shadow-[0_0_8px_#B97BF4] animate-pulse" />
-            <Calendar className="w-3.5 h-3.5" />
-            <span>Sunday, 07 February 2027</span>
-          </div>
-          <span className="text-brand/40 hidden sm:inline">|</span>
-          <div className="flex items-center gap-1.5 text-plum">
-            <MapPin className="w-3.5 h-3.5 text-brand" />
-            <span>Dakkhan Banquet Hall, Pune</span>
-          </div>
-        </div>
+    <section
+      id="hero-studio"
+      className="relative min-h-[calc(100svh-4rem)] flex items-center pt-28 pb-16 sm:pt-32 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-blueprint-grid"
+    >
+      <div className="max-w-6xl mx-auto w-full relative z-10">
+        {/* Event meta strip with active blinking green indicator */}
+        <p className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-mono text-sky-dim tabular mb-6">
+          <span
+            aria-hidden="true"
+            className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse shrink-0"
+          />
+          <span>Sunday, 7 Feb 2027 · Dakkhan Banquet Hall, Pune · AWS SBG PICT</span>
+        </p>
 
-        {/* Hero Grid: 7:5 Two-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
-          {/* Left Column */}
-          <div className="lg:col-span-7 space-y-5">
-            
-            <h1 className="font-anton text-5xl sm:text-7xl lg:text-8xl text-ink tracking-tight leading-[1.0]">
-              STEP INTO{' '}
-              <span className="bg-gradient-to-r from-brand-deep to-brand bg-clip-text text-transparent">
-                CLOUD CITY.
-              </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: headline + actions */}
+          <div className="lg:col-span-6 space-y-6">
+            <h1 className="font-anton text-5xl sm:text-6xl lg:text-7xl text-sky-ink leading-[1.03] tracking-[-0.02em]">
+              Step into <span className="text-lilac">Cloud City</span>
               <br />
-              BUILD{' '}
-              <span className="text-brand">REAL</span>{' '}
-              SKILLS.
+              Build real skills
             </h1>
 
-            <p className="text-base sm:text-lg text-plum leading-relaxed max-w-xl" style={{ fontFamily: "'Inter', sans-serif" }}>
-              Western India's premier student cloud summit. 1,000+ builders, AWS Community Heroes, and hands-on production labs under one roof.
+            <p className="text-base sm:text-lg text-sky-muted leading-relaxed max-w-lg">
+              Student-run cloud conference in Pune with keynotes, live architecture demos, and Cloud Arcade sessions under one roof
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <button
-                onClick={() => onRegisterClick('Regular Pass (₹369)')}
-                className="px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2.5 cursor-pointer bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow shadow-[0_0_25px_rgba(124,75,201,0.45)] hover:shadow-[0_0_35px_rgba(124,75,201,0.65)] hover:scale-105 active:scale-95 transition-all"
-                style={{ fontFamily: "'Inter', sans-serif" }}
+                type="button"
+                onClick={() => onRegisterClick('Regular Pass (₹350)')}
+                className="h-12 px-6 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer bg-glow hover:bg-paper-muted text-ink active:scale-[0.98] transition-[background-color,transform] duration-150"
               >
-                <Ticket className="w-4 h-4 text-glow" />
-                <span>Claim Regular Pass — ₹369</span>
-                <ArrowRight className="w-4 h-4 text-glow" />
+                <Ticket className="w-4 h-4" strokeWidth={1.5} />
+                <span>Claim pass</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </button>
 
               <a
                 href="#city-interactive-map"
-                className="px-6 py-3.5 rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer bg-lilac/10 hover:bg-lilac/20 text-plum border border-brand/20 hover:border-brand/60 backdrop-blur-md transition-all hover:scale-105"
-                style={{ fontFamily: "'Inter', sans-serif" }}
+                className="h-12 px-6 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2 bg-surface hover:bg-white/10 text-sky-ink border border-white/12 transition-colors duration-150"
               >
-                <Layers className="w-4 h-4 text-brand" />
-                <span>Explore City Map</span>
+                <Map className="w-4 h-4 text-sky-muted" strokeWidth={1.5} />
+                <span>Explore city map</span>
               </a>
             </div>
-
-            {/* Inclusions Highlights */}
-            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-plum">
-              {[
-                { icon: CheckCircle2, color: 'text-brand', label: 'Full Day Summit Access' },
-                { icon: CheckCircle2, color: 'text-brand', label: 'Buffet Lunch & High-Tea' },
-                { icon: CheckCircle2, color: 'text-brand', label: 'Official Swag Kit & Certificate' },
-              ].map(({ icon: Icon, color, label }) => (
-                <span key={label} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lilac/10 border border-brand/20" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  <Icon className={`w-3.5 h-3.5 ${color}`} />
-                  <span>{label}</span>
-                </span>
-              ))}
-            </div>
-
           </div>
 
-          {/* Right Column: Pass & Countdown Card */}
-          <div className="lg:col-span-5">
-            <div className="p-6 sm:p-7 rounded-3xl bg-glow/90 border border-brand/20 shadow-[0_20px_50px_rgba(92,84,170,0.25)] backdrop-blur-xl relative overflow-hidden hover:border-brand/60 transition-all duration-500">
-              
-              {/* Top accent line */}
-              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-brand-deep via-brand to-lilac" />
+          {/* Right: Perforated Boarding Pass Moment */}
+          <div className="lg:col-span-6">
+            <div className="relative rounded-2xl bg-glow border border-white/15">
+              {/* Perforated notches matching page background */}
+              <div className="hidden sm:block ticket-notch-top right-[144px] translate-x-1/2" aria-hidden="true" />
+              <div className="hidden sm:block ticket-notch-bottom right-[144px] translate-x-1/2" aria-hidden="true" />
 
-              {/* Pass Tier Header */}
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-brand/20">
-                <h3 className="font-anton text-2xl text-ink uppercase tracking-tight">
-                  Regular Pass
-                </h3>
-              </div>
-
-              {/* Price */}
-              <div className="flex items-baseline gap-2.5 mb-5">
-                <span className="text-4xl sm:text-5xl font-black text-ink font-mono">₹369</span>
-                <span className="text-sm line-through text-dusk font-mono">₹549</span>
-              </div>
-
-              {/* Countdown Grid */}
-              <div className="mb-5 p-3.5 rounded-2xl bg-mist/70 border border-brand/20">
-                <div className="text-[11px] font-mono font-semibold text-dusk uppercase tracking-wider mb-2.5 flex items-center justify-between" style={{ fontFamily: "'Inter', sans-serif" }}>
-                  <span>Summit Starts In</span>
-                  <span className="text-brand">08:30 AM IST</span>
-                </div>
-                <div className="grid grid-cols-4 gap-2 text-center">
-                  {[
-                    { val: timeLeft.days, unit: 'DAYS' },
-                    { val: timeLeft.hours, unit: 'HRS' },
-                    { val: timeLeft.minutes, unit: 'MINS' },
-                    { val: timeLeft.seconds, unit: 'SECS' },
-                  ].map((item, idx) => (
-                    <div key={idx} className="p-2 rounded-xl bg-lilac/10 border border-brand/20">
-                      <div className="text-xl sm:text-2xl font-black text-ink font-mono">
-                        {String(item.val).padStart(2, '0')}
-                      </div>
-                      <div className="text-[9px] font-mono font-bold text-dusk mt-0.5">
-                        {item.unit}
-                      </div>
+              <div className="flex flex-col sm:flex-row">
+                {/* Main pass body */}
+                <div className="flex-1 p-6">
+                  <div className="flex items-start justify-between gap-4 pb-5 mb-5 border-b border-ink/10">
+                    <div>
+                      <p className="text-xs font-mono text-dusk">Regular pass</p>
+                      <h2 className="font-anton text-3xl text-ink leading-none mt-1.5">
+                        Cloud City 2027
+                      </h2>
                     </div>
-                  ))}
+                    <div className="text-right shrink-0">
+                      <span className="text-2xl font-medium text-ink font-mono tabular">₹350</span>
+                      <span className="block text-xs text-dusk">per seat</span>
+                    </div>
+                  </div>
+
+                  {/* Countdown grid */}
+                  <div className="mb-6 p-4 rounded-xl bg-paper-muted border border-ink/8">
+                    <div className="flex items-center justify-between text-xs text-dusk mb-3">
+                      <span>Doors open in</span>
+                      <span className="font-mono">ap-south-1</span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-2 text-center">
+                      {[
+                        { val: timeLeft.days, unit: 'Days' },
+                        { val: timeLeft.hours, unit: 'Hrs' },
+                        { val: timeLeft.minutes, unit: 'Min' },
+                        { val: timeLeft.seconds, unit: 'Sec' },
+                      ].map((item) => (
+                        <div
+                          key={item.unit}
+                          className="py-2.5 px-1 rounded-lg bg-glow border border-ink/8"
+                        >
+                          <div className="text-xl font-medium text-ink font-mono tabular leading-none">
+                            {String(item.val).padStart(2, '0')}
+                          </div>
+                          <div className="text-xs text-dusk mt-1.5">{item.unit}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onRegisterClick('Regular Pass (₹350)')}
+                    className="w-full h-11 rounded-xl bg-brand-deep hover:bg-brand text-glow font-medium text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer"
+                  >
+                    <span>Book seat</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  </button>
+                </div>
+
+                {/* Perforated tear-off stub */}
+                <div className="sm:w-[144px] shrink-0 border-t sm:border-t-0 sm:border-l border-dashed border-ink/20 bg-paper-muted rounded-b-2xl sm:rounded-bl-none sm:rounded-r-2xl p-5 flex sm:flex-col items-center justify-between gap-4">
+                  <div className="flex sm:flex-col items-center gap-2">
+                    <span className="w-7 h-7 rounded-lg bg-brand-deep text-glow flex items-center justify-center text-xs font-mono tabular">
+                      01
+                    </span>
+                    <span className="text-xs font-mono text-dusk">Admit one</span>
+                  </div>
+
+                  <div className="hidden sm:flex flex-col items-center p-2.5 rounded-lg bg-glow border border-ink/10">
+                    <QrCode className="w-12 h-12 text-ink" strokeWidth={1.5} />
+                    <span className="mt-1.5 text-xs font-mono text-dusk tabular">SCD-27</span>
+                  </div>
+
+                  <span className="text-xs font-mono text-brand-deep">7 Feb 2027</span>
                 </div>
               </div>
-
-              {/* CTA */}
-              <button
-                onClick={() => onRegisterClick('Regular Pass (₹369)')}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-deep to-brand hover:from-brand hover:to-brand text-glow font-mono font-black text-sm flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(124,75,201,0.35)] transition-all hover:scale-[1.02] cursor-pointer"
-              >
-                <span>Book Regular Pass (₹369)</span>
-              </button>
-
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

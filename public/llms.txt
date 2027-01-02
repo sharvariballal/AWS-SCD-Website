@@ -1,57 +1,52 @@
 # AWS Student Community Day 2027 (Cloud City) — AWS SBG PICT
 
-> AWS Student Community Day (SCD) 2027 — Cloud City is Western India's premier student cloud computing conference, organized by the AWS Student Builder Group at Pune Institute of Computer Technology (PICT) on Sunday, 7th February 2027 at Dakkhan Banquet Hall, Ambegoan | Katraj | Nahre, Pune, Maharashtra.
+> AWS Student Community Day (SCD) Pune — Cloud City is a student-led cloud computing conference organized by the AWS Student Builder Group at Pune Institute of Computer Technology (PICT) at Dakkhan Banquet Hall, Ambegaon | Katraj, Pune, Maharashtra.
 
 ## Overview
 
-Cloud City 2027 gathers 1,000+ student developers, cloud architects, DevOps engineers, and tech enthusiasts. The conference features a 60fps cinematic gate entrance, interactive metropolis experience districts, single-stage curated masterclasses, live cloud infrastructure demos, an afternoon Live Hackathon Arena, catering (welcome breakfast, buffet lunch, and high tea), official heavyweight swag kits, and verifiable digital certificates.
+Cloud City brings together student developers, cloud practitioners, DevOps engineers, and tech enthusiasts across Pune. The experience features a cinematic gate entrance, interactive Cloud City districts, single-stage keynotes and technical talks, hands-on Cloud Arcade demos, a complimentary lunch break, official builder swag kits distributed at the end of the event, and digital certificates.
 
 ## Quick Facts
 
-- **Event:** AWS Student Community Day 2027 (Cloud City)
-- **Date:** Sunday, 7th February 2027
-- **Time:** 08:30 AM – 06:00 PM IST
-- **Venue:** Dakkhan Banquet Hall, Ambegoan | Katraj | Nahre, Pune, Maharashtra 411046
+- **Event:** AWS Student Community Day Pune 2027 (Cloud City)
+- **Venue:** Dakkhan Banquet Hall, Ambegaon | Katraj, Pune, Maharashtra 411046
 - **Organizer:** AWS Student Builder Group, Pune Institute of Computer Technology (PICT)
 - **Primary Website:** https://awssbgpict.in
 - **Official Ticketing Portal:** https://konfhub.com/aws-scd-pune-2027
 - **Support & Inquiries:** support@aws-sbg-pict.in
 
-## Interactive Experience Districts
+## Cloud City Districts
 
-- **Compute District (EC2 & Kubernetes):** Multi-cluster Amazon EKS autoscaling, high-throughput container clusters, and node virtualization.
-- **Serverless District (Lambda & EventBridge):** Zero-cold-start architectures, event-driven pipelines, and async processing grids.
-- **AI & Vector Grid (Bedrock & SageMaker):** Generative AI agents, graph-based autonomous pipelines, and RAG knowledge retrievers.
-- **SecOps & Governance District:** Zero-trust cloud postures, automated IAM remediation, and compliance guards.
+- **Keynote Plaza:** Main auditorium stage hosting keynotes, deep-dive talks, and panel discussions.
+- **Cloud Arcade:** Interactive cloud zone with live architecture demos, quizzes, and technical challenges.
+- **Welcome Gate:** QR ticket scanning and attendee badge check-in upon arrival; end-of-event swag kit pickup at closing.
+- **Dining Commons:** Dining and networking hall where attendees enjoy a complimentary lunch break between sessions.
 
 ## Passes & Ticketing
 
-Every ticket pass includes full-day access, South Indian breakfast, buffet lunch, high tea, heavyweight t-shirt, smart badge, sticker kit, and verifiable certificate:
+Every pass includes full-day summit admission, a complimentary lunch break, digital attendance badge, and an official builder swag kit distributed at the end of the event:
 
-- [Regular Pass](https://konfhub.com/aws-scd-pune-2027): ₹369 — Individual admission pass with complete universal summit access.
-- [Group Pass](https://konfhub.com/aws-scd-pune-2027): ₹330 per person — Squad booking for teams of 3 or more builders.
+- [Regular Pass](https://konfhub.com/aws-scd-pune-2027): ₹350 — Individual admission pass with full summit access.
+- [Group Pass](https://konfhub.com/aws-scd-pune-2027): ₹300 per person — Recommended squad pass for teams of 3 or more builders.
 
-## Key Program Highlights
+## Program Status
 
-- **Grand Auditorium Stage:** Single-stage master program ensuring zero schedule conflicts between keynotes and panels.
-- **Live Hackathon & Challenge Arena:** Real-time team competition (2-4 builders) tackling cloud resilience and architecture challenges for bounties and credits.
-- **Call for Speakers (CFP):** Open community CFP welcoming student researchers, engineers, and open-source creators.
-- **Community Memories Archive:** Digital camera flashback reel showcasing previous edition milestones.
+- **Stage & Agenda:** Speaker lineup and detailed session timings are Coming Soon.
+- **Community Memories Archive:** Photo reel showcasing moments from past AWS Student Community Day Pune editions.
 
 ## Venue & Accessibility
 
 - **Hall:** Dakkhan Banquet Hall
-- **Location:** Ambegoan | Katraj | Nahre, Pune, Maharashtra 411046
-- **Transit:** Quick connectivity from Katraj Bus Depot, Swargate Bus Station, and Mumbai-Bangalore Highway (NH-4).
-- **Amenities:** Air-conditioned main auditorium, 1,000 Mbps developer Wi-Fi, dedicated charging stations, and on-site parking.
+- **Location:** Ambegaon | Katraj, Pune, Maharashtra 411046
+- **Transit Directions:** Interactive commuter routes available from Swargate Bus Station (~15–20 mins), Pune Railway Station (~30–40 mins), and Pune Airport (~45–55 mins).
 
 ## Frequently Asked Questions (FAQ)
 
 - **Who can attend?** All students, developers, and cloud enthusiasts from PICT and colleges across India.
-- **Prerequisites?** No prior AWS experience required; sessions cater to foundational and advanced builders.
-- **Hardware needed?** Laptop, charger, and student ID / PRN proof.
-- **Food & Catering?** 100% included (breakfast, coffee breaks, and buffet lunch).
+- **Prerequisites?** No prior AWS experience required; sessions cater to foundational and intermediate builders.
+- **Food & Break?** Every pass includes a complimentary lunch break at Dining Commons to recharge and network.
+- **Swag Kit?** Check-in badges are collected at Welcome Gate upon arrival; official builder swag kits are distributed at the end of the event.
 
 ## Optional & Unabridged Context
 
-- [Full LLM Documentation](https://awssbgpict.in/full-llms.txt): Unabridged, comprehensive documentation covering all summit details, district mappings, CFP guidelines, sponsor rosters, and community conduct.
+- [Full LLM Documentation](https://awssbgpict.in/full-llms.txt): Complete documentation covering Cloud City districts, commuter directions, passes, and community conduct.

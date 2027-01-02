@@ -19,7 +19,7 @@ export function App() {
   const [isGateUnlocked, setIsGateUnlocked] = useState(false);
   const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
   const [isCodeOfConductOpen, setIsCodeOfConductOpen] = useState(false);
-  const [selectedPass, setSelectedPass] = useState<string>('Regular Pass (₹369)');
+  const [selectedPass, setSelectedPass] = useState<string>('Regular Pass (₹350)');
 
   const handleOpenRegistration = (passType?: string) => {
     // If KonfHub is configured, redirect directly to KonfHub checkout
@@ -40,7 +40,7 @@ export function App() {
 
   return (
     <div
-      className={`min-h-screen bg-mist text-ink font-sans selection:bg-lilac selection:text-ink relative ${
+      className={`min-h-screen bg-mist text-sky-ink font-sans selection:bg-lilac selection:text-ink relative ${
         !isGateUnlocked ? 'h-screen overflow-hidden' : 'overflow-x-hidden'
       }`}
     >
@@ -57,7 +57,7 @@ export function App() {
       {/* 3. Sticky Glassmorphic Navigation Bar from main */}
       {isGateUnlocked && (
         <Navbar
-          onRegisterClick={() => handleOpenRegistration('Regular Pass (₹369)')}
+          onRegisterClick={() => handleOpenRegistration('Regular Pass (₹350)')}
           onReplayGate={() => {
             setIsGateUnlocked(false);
             window.scrollTo({ top: 0, behavior: 'instant' });
@@ -70,12 +70,12 @@ export function App() {
 
       {/* 5. Main Content Area: The Home Page (Unlocked after gate sequence finishes) */}
       <main
-        className={`relative z-10 sm:pr-[76px] min-[1400px]:pr-0 transition-opacity duration-700 ${
+        className={`relative z-10 sm:pr-[72px] min-[1400px]:pr-0 transition-opacity duration-500 ${
           !isGateUnlocked ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
         }`}
       >
         {/* Summit Announcement Billboard & Countdown */}
-        <InteractiveHeroStudio onRegisterClick={(pass) => handleOpenRegistration(pass || 'Regular Pass (₹369)')} />
+        <InteractiveHeroStudio onRegisterClick={(pass) => handleOpenRegistration(pass || 'Regular Pass (₹350)')} />
 
         {/* Living Isometric Metropolis Vector Map & 4 Experience Districts */}
         <CloudCityMap />

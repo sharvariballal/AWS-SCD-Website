@@ -6,27 +6,28 @@ interface SBGLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
-export const SBGLogo: React.FC<SBGLogoProps> = ({ 
-  variant = 'emblem', 
+export const SBGLogo: React.FC<SBGLogoProps> = ({
+  variant = 'emblem',
   className = '',
-  size = 'md' 
+  size = 'md',
 }) => {
   const sizeMap = {
-    sm: { imgH: 'h-6', container: 'p-1 rounded-lg', text: 'text-xs' },
-    md: { imgH: 'h-9', container: 'p-1.5 rounded-xl', text: 'text-sm' },
-    lg: { imgH: 'h-12', container: 'p-2 rounded-2xl', text: 'text-base' },
-    xl: { imgH: 'h-16', container: 'p-2.5 rounded-2xl', text: 'text-lg' },
+    sm: { imgH: 'h-5', container: 'p-1 rounded-lg', text: 'text-sm' },
+    md: { imgH: 'h-7', container: 'p-1.5 rounded-lg', text: 'text-base' },
+    lg: { imgH: 'h-10', container: 'p-2 rounded-xl', text: 'text-lg' },
+    xl: { imgH: 'h-14', container: 'p-2 rounded-xl', text: 'text-xl' },
   };
 
   const currentSize = sizeMap[size];
 
-  // Pure emblem on black background with zero extra letter clutter
   if (variant === 'emblem' || variant === 'full') {
     return (
-      <div className={`inline-flex items-center justify-center shrink-0 bg-black border border-neutral-800 ${currentSize.container} shadow-sm ${className}`}>
+      <div
+        className={`inline-flex items-center justify-center shrink-0 bg-night border border-white/12 ${currentSize.container} ${className}`}
+      >
         <img
           src="/brand/sbg-emblem-black.png"
-          alt="Club Logo"
+          alt="AWS SBG PICT"
           className={`${currentSize.imgH} w-auto object-contain`}
           loading="eager"
         />
@@ -34,23 +35,22 @@ export const SBGLogo: React.FC<SBGLogoProps> = ({
     );
   }
 
-  // 'inline' variant: Pure Black Emblem + clean title
   return (
-    <div className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}>
-      <div className={`inline-flex items-center justify-center bg-black border border-neutral-800 ${currentSize.container} shadow-sm`}>
+    <div className={`inline-flex items-center gap-3 shrink-0 ${className}`}>
+      <div
+        className={`inline-flex items-center justify-center bg-night border border-white/12 ${currentSize.container}`}
+      >
         <img
           src="/brand/sbg-emblem-black.png"
-          alt="Club Logo"
+          alt="AWS SBG PICT"
           className={`${currentSize.imgH} w-auto object-contain`}
         />
       </div>
       <div className="flex flex-col leading-tight">
-        <span className={`font-black tracking-tight text-ink ${currentSize.text}`}>
+        <span className={`font-anton tracking-normal text-sky-ink ${currentSize.text}`}>
           Cloud City
         </span>
-        <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-brand-deep">
-          PICT Pune
-        </span>
+        <span className="text-xs font-mono text-sky-dim">AWS SBG PICT</span>
       </div>
     </div>
   );
